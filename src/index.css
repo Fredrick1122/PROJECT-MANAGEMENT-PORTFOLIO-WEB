@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
   --color-navy: #0e1424;
@@ -22,6 +23,11 @@
     color: #0e1424;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+
+  html.dark {
+    background-color: #0b101d;
+    color: #f1f5f9;
   }
 
   body {

@@ -1,6 +1,3 @@
-import headshotHero from '../assets/images/headshot-hero.jpg';
-import headshotAbout from '../assets/images/headshot-about.jpg';
-
 // Project 1: Client Operations Hub (real ClickUp screenshots from Client_Operations_Hub_Portfolio.pdf)
 import hub01Dashboard from '../assets/images/hub-01-dashboard.jpg';
 import hub02LeadsPipeline from '../assets/images/hub-02-leads-pipeline.jpg';
@@ -39,6 +36,10 @@ import logoMonday from '../assets/logos/monday.png';
 import logoTrello from '../assets/logos/trello.svg';
 import logoNotion from '../assets/logos/notion.svg';
 import logoAirtable from '../assets/logos/airtable.svg';
+import logoAzureDevOps from '../assets/logos/azure-devops.svg';
+import logoMsProject from '../assets/logos/microsoft-project.svg';
+import logoSlack from '../assets/logos/slack.svg';
+import logoMiro from '../assets/logos/miro.svg';
 
 import type { RoutePath } from '../hooks/useHashRoute';
 
@@ -65,15 +66,65 @@ export const PROJECT_FILTERS: ProjectCategory[] = [
   'Event planning',
 ];
 
-// Set to public asset URL when Gabriel-Lamptey-CV.pdf is attached.
-// Currently null because Gabriel-Lamptey-CV.pdf was not included in the attached files.
-export const CV_ASSET_PATH: string | null = null;
+export const CV_ASSET_PATH =
+  '/assets/aistudio/Gabriel_Lamptey_CV_-_Gabriel_Lamptey_282739bf.pdf';
 export const CV_DOWNLOAD_FILENAME = 'Gabriel-Lamptey-CV.pdf';
+
+export const IT_PM_CV_ASSET_PATH =
+  '/assets/aistudio/Gabriel_Nii_Lante_Lamptey__PMP_IT_Project_Manager_Digital_Transformation_PMO___Agile_Delivery__-_Gabriel_Lamptey_d5ab2dfc.pdf';
+export const IT_PM_CV_DOWNLOAD_FILENAME = 'Gabriel-Lamptey-IT-PM-PMO-CV.pdf';
+
+export const PMP_CERT_ASSET_PATH =
+  '/assets/aistudio/IMG_6744_-_Gabriel_Lamptey_a05445e1.jpeg';
+export const PMP_CERT_DOWNLOAD_FILENAME = 'Gabriel-Lamptey-PMP-Certificate.jpeg';
+
 export const PORTFOLIO_PDF_FILENAME = 'Gabriel-Lamptey-Portfolio.pdf';
 
+export const PMP_CERTIFICATE_ITEM: ScreenshotItem = {
+  id: 'pmp-certificate',
+  src: PMP_CERT_ASSET_PATH,
+  alt: 'Official Project Management Institute PMP certificate issued to Gabriel Nii Lante Lamptey, certification number 4372425',
+  caption:
+    'Project Management Professional (PMP®) — PMI #4372425 · Granted May 6, 2026 · Expires May 6, 2029',
+};
+
+export const DOCUMENTS = [
+  {
+    id: 'cv-scrum-master',
+    title: 'Scrum Master & Technical PM CV',
+    format: 'PDF · 2 pages',
+    description:
+      'Focuses on Scrum Master, Agile delivery, ClickUp implementation, and technical project management.',
+    url: CV_ASSET_PATH,
+    filename: CV_DOWNLOAD_FILENAME,
+  },
+  {
+    id: 'cv-it-pm',
+    title: 'IT Project Manager & PMO CV',
+    format: 'PDF · 3 pages',
+    description:
+      'Focuses on IT project management, digital transformation, PMO governance, and core banking delivery.',
+    url: IT_PM_CV_ASSET_PATH,
+    filename: IT_PM_CV_DOWNLOAD_FILENAME,
+  },
+  {
+    id: 'cert-pmp',
+    title: 'PMP® Official Certificate',
+    format: 'JPEG · PMI #4372425',
+    description:
+      'Project Management Institute certificate granted May 6, 2026 and valid through May 6, 2029.',
+    url: PMP_CERT_ASSET_PATH,
+    filename: PMP_CERT_DOWNLOAD_FILENAME,
+  },
+];
+
 export interface ProjectSummary {
-  id: 'client-operations-hub' | 'nexustech' | 'summitworks';
-  route: RoutePath;
+  id:
+    | 'client-operations-hub'
+    | 'nexustech'
+    | 'summitworks'
+    | 'signs-and-wonders-crusade-2026';
+  route: string;
   label: string;
   dateLabel: string;
   title: string;
@@ -134,8 +185,8 @@ export const PROFILE = {
     'Accra, Ghana',
     'Open to remote and hybrid',
   ],
-  heroImage: headshotHero,
-  aboutImage: headshotAbout,
+  heroImage: '/assets/aistudio/WhatsApp_Image_2026-12-24_at_12.02.15_PM_ac24d6fb.jpeg',
+  aboutImage: '/assets/aistudio/WhatsApp_Image_2026-12-23_at_9.11.25_PM_3_ed2542f7.jpeg',
   aboutParagraphs: [
     'I am a PMP-certified Project Manager and Scrum Master focused on IT project management, technical project management, Agile delivery, and digital transformation. My work centers on turning complex initiatives into organized delivery systems through practical planning, backlog management, stakeholder coordination, risk management, scheduling, dashboards, and cross-functional team coordination.',
     'Across technology, finance, events, and education, I support teams of 10–25 using Agile, Scrum, Kanban, Waterfall, and Hybrid approaches. I am pursuing Project Manager, IT Project Manager, Technical Project Manager, Digital Project Manager, and Scrum Master roles in Ghana and international remote markets.',
@@ -165,7 +216,13 @@ export const EXPERIENCE_ITEMS = [
   },
   {
     label: 'Certification',
-    value: 'Project Management Professional (PMP)',
+    value:
+      'Project Management Professional (PMP®), PMI #4372425 (May 2026 – May 2029); ClickUp Expert Certification',
+  },
+  {
+    label: 'Education',
+    value:
+      'BSc Computer Engineering, Ghana Communication Technology University (2013–2017)',
   },
   {
     label: 'Industries',
@@ -200,6 +257,10 @@ export const TOOL_ITEMS = [
   { name: 'Trello', logo: logoTrello, fallbackInitials: 'Tr', color: '#0052CC' },
   { name: 'Notion', logo: logoNotion, fallbackInitials: 'No', color: '#000000' },
   { name: 'Airtable', logo: logoAirtable, fallbackInitials: 'At', color: '#18BFFF' },
+  { name: 'Azure DevOps', logo: logoAzureDevOps, fallbackInitials: 'Az', color: '#0078D4' },
+  { name: 'Microsoft 365 Project', logo: logoMsProject, fallbackInitials: 'MP', color: '#217346' },
+  { name: 'Slack', logo: logoSlack, fallbackInitials: 'Sl', color: '#4A154B' },
+  { name: 'Miro', logo: logoMiro, fallbackInitials: 'Mi', color: '#050038' },
 ];
 
 export const PROJECTS: ProjectSummary[] = [
@@ -252,6 +313,25 @@ export const PROJECTS: ProjectSummary[] = [
       'Project plan for a 300-attendee conference in Accra.',
     toolTags: ['ClickUp', 'Gantt chart', 'Dashboards', 'Risk register'],
     categories: ['ClickUp', 'Event planning'],
+  },
+  {
+    id: 'signs-and-wonders-crusade-2026',
+    route: '/projects/signs-and-wonders-crusade-2026',
+    label: 'Portfolio case study',
+    dateLabel: 'July 2026',
+    title: 'Signs & Wonders Crusade 2026',
+    shortTitle: 'Signs & Wonders Crusade',
+    oneLineSummary:
+      'Coordinated 21 volunteer committees across a 5-night public crusade for First Love Church in Accra.',
+    toolTags: ['ClickUp', 'Event Planning', 'Logistics', 'Stakeholder Tracking'],
+    categories: ['ClickUp', 'Event planning'],
+    coverImage: '/assets/aistudio/WhatsApp_Image_2026-12-24_at_1.29.32_PM_3def314d.jpeg',
+    coverAlt:
+      'First Love Church Signs and Wonders Crusade 2026 official banner: July 21–25, 2026 at Madina Estate, Court Park',
+    caseStudyPdf: {
+      url: '/assets/aistudio/Signs_and_Wonders_Crusade_2026_Case_Study_7a290c35.pdf',
+      filename: 'Signs-and-Wonders-Crusade-2026-Case-Study.pdf',
+    },
   },
 ];
 
@@ -681,6 +761,147 @@ export const PROJECT_SUMMIT = {
   ],
 };
 
+export const PROJECT_CRUSADE = {
+  organization: 'First Love Church',
+  role: 'Crusade Project Coordinator / Volunteer Programme Manager (First Love Church)',
+  eventDate: 'July 21–25, 2026',
+  location: 'Madina Estate Court Park, Accra',
+  videoUrl: 'https://www.youtube.com/watch?v=LUZHsPgswg8',
+  videoFile: '/assets/aistudio/WhatsApp_Video_2026-12-24_at_1.36.43_PM_7e5abd47.mp4',
+  tools: ['ClickUp', 'Project planning tools', 'Communication & collaboration platforms'],
+  objective:
+    'Coordinate the planning and delivery of a 5-night public crusade for First Love Church involving 21 volunteer committees, operational activities, transportation, and logistics on a fixed date that could not move.',
+  responsibilities: [
+    'Reported into the 22-member Mission Control Committee and organized all 21 committees into four functional clusters to clarify ownership.',
+    'Built a single ClickUp Committee Activity Tracker covering committees, owners, due dates, and priorities instead of scattered WhatsApp threads.',
+    'Coordinated project scheduling, task tracking, and budget preparation support across event workstreams.',
+    'Executed an 18-day recovery push using direct, personalized WhatsApp follow-ups and Mission Control escalation rules.',
+    'Coordinated transportation coverage, logistics, communications, and event readiness across multiple locations and all five event nights.',
+  ],
+  challenge:
+    'Coordinating 21 independently run volunteer committees, aligning responsibilities, managing event logistics, and coordinating transportation and budget planning across the event. Roughly 18 days before opening night, two-thirds of the ~60 tracked action items were overdue or not yet started against a fixed public date.',
+  biggestChallengeOvercome:
+    'Coordinating transportation coverage and logistics across multiple locations and event days, while recovering task completion from 33% to 91% (30 of 33 tracked items in the live tracker) in 18 days.',
+  approach:
+    'Grouped the 21 committees under four functional clusters reporting to Mission Control, centralized assignments in one ClickUp tracker with list, board, Gantt, calendar, and dashboard views, and ran daily individualized follow-ups with clear escalation thresholds for overdue High/Urgent items.',
+  keyFigures: [
+    { value: '21 of 21', label: 'Committees delivered on scope' },
+    { value: '2,638', label: 'Total attendance (5 nights)' },
+    { value: '+119%', label: 'Night 1 to Night 5 growth' },
+    { value: '33% → 91%', label: 'Task completion in 18 days' },
+    { value: '5 Nights', label: 'Jul 21–25, 2026' },
+  ] as KeyFigure[],
+  keyFiguresNote:
+    'Real volunteer programme management for First Love Church at Madina Estate Court Park, Accra. 91% reflects 30 of 33 tracked tasks complete in the exported live ClickUp tracker snapshot.',
+  scopeItems: [
+    'Committee coordination',
+    'Project scheduling',
+    'Budget planning',
+    'Logistics',
+    'Transportation',
+    'Communications',
+    'Event readiness',
+  ],
+  clusters: [
+    {
+      name: 'Program & Worship',
+      count: 8,
+      committees: [
+        'Prayer',
+        'Ushering',
+        'Sheep Seeking',
+        'Greater Love Gospel Choir',
+        'Dancing Stars',
+        'Film Stars',
+        'Worship Stars',
+        'Service Management',
+      ],
+    },
+    {
+      name: 'Mobilisation & Publicity',
+      count: 7,
+      committees: [
+        'Bacenta',
+        'Social Media',
+        'Posters & Banners',
+        'Publicity & Outreach',
+        'Area Awareness',
+        'Radio & TV',
+        'Telepastors',
+      ],
+    },
+    {
+      name: 'Logistics & Safety',
+      count: 4,
+      committees: [
+        'Arrivals & Shuttle Bus',
+        'Security',
+        'Logistics & Setup',
+        'Crowd Control',
+      ],
+    },
+    {
+      name: 'Care & Admin',
+      count: 2,
+      committees: ['Welfare & Hospitality', 'Treasury'],
+    },
+  ],
+  attendance: [
+    { night: 'Night 1', date: 'Jul 21', count: 349 },
+    { night: 'Night 2', date: 'Jul 22', count: 426 },
+    { night: 'Night 3', date: 'Jul 23', count: 457 },
+    { night: 'Night 4', date: 'Jul 24', count: 641 },
+    { night: 'Night 5', date: 'Jul 25', count: 765 },
+  ],
+  escalationRules: [
+    {
+      when: 'A task passes its due date and is still open',
+      then: 'Send a personalized WhatsApp message to that task’s committee chair naming the specific item.',
+    },
+    {
+      when: 'A High or Urgent task is 3+ days overdue',
+      then: 'Escalate directly to the Mission Control Committee, not just the chair.',
+    },
+    {
+      when: 'A committee chair goes quiet after one follow-up',
+      then: 'Send a second, more direct message within 48 hours, with no open-ended waiting.',
+    },
+  ],
+  deliverables: [
+    'Four-cluster committee governance structure organizing 21 committees under a 22-member Mission Control Committee.',
+    'Centralized ClickUp Committee Activity Tracker with list, board, Gantt rollup, and July 2026 calendar views.',
+    'Risk-visibility dashboards tracking tasks by assignee and priority breakdown (Urgent, High, Normal).',
+    '18-day recovery plan lifting tracked task completion from 33% to 91% (30 of 33 tasks complete at close).',
+    '5-night public crusade delivered on schedule with 2,638 total attendees (349 opening night to 765 closing night).',
+  ],
+  limits: [
+    'This was volunteer programme management for First Love Church, not a paid commercial client engagement.',
+    'Escalation follow-ups were executed manually via personalized WhatsApp messages against the tracker, not as native ClickUp automations.',
+    'The initial 18-days-out review tracked ~60 action items across all committees (33% complete); the exported live ClickUp snapshot reflects 33 tracked tasks (30 complete, 91%).',
+    'Itemized budgets and personal contact details are omitted here; download the 10-page case study PDF for full documented evidence.',
+  ],
+  screenshots: [
+    {
+      id: 'crusade-banner',
+      src: '/assets/aistudio/WhatsApp_Image_2026-12-24_at_1.29.32_PM_3def314d.jpeg',
+      alt: 'Official First Love Church Signs and Wonders Crusade 2026 banner for July 21 to 25, 2026 at Madina Estate, Court Park',
+      caption: 'Official event banner for Signs & Wonders Crusade 2026 — July 21–25, 2026 at Madina Estate Court Park.',
+    },
+    {
+      id: 'crusade-crowd',
+      src: '/assets/aistudio/WhatsApp_Image_2026-12-24_at_1.36.06_PM_ebbed99f.jpeg',
+      alt: 'Night-time crowd seated before the lit outdoor stage and tents during Signs and Wonders Crusade 2026 at Madina Estate Court Park',
+      caption: 'Attendance on-site during Signs & Wonders Crusade 2026 at Madina Estate Court Park.',
+    },
+    {
+      id: 'crusade-ministration',
+      src: '/assets/aistudio/WhatsApp_Image_2026-12-24_at_1.35.44_PM_63f244a4.jpeg',
+      alt: 'Speaker ministering on stage at the First Love Church podium during Signs and Wonders Crusade 2026',
+      caption: 'Live ministration on stage during Signs & Wonders Crusade 2026, with First Love Church branding visible on the podium.',
+    },
+  ] as ScreenshotItem[],
+};
+
 export const ALL_HUB_LIGHTBOX: ScreenshotItem[] = [
   ...PROJECT_HUB.screenshots.dashboard,
   ...PROJECT_HUB.screenshots.pipeline,
@@ -698,4 +919,8 @@ export const ALL_NEXUS_LIGHTBOX: ScreenshotItem[] = [
   ...PROJECT_NEXUS.screenshots.sprintBoard,
   ...PROJECT_NEXUS.screenshots.dependency,
   ...PROJECT_NEXUS.screenshots.automations,
+];
+
+export const ALL_CRUSADE_LIGHTBOX: ScreenshotItem[] = [
+  ...PROJECT_CRUSADE.screenshots,
 ];

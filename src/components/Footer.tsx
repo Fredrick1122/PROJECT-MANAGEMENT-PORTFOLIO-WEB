@@ -1,12 +1,14 @@
 import { Mail, Phone, MapPin, ArrowUpRight, Download } from 'lucide-react';
-import {
-  PROFILE,
-  CV_ASSET_PATH,
-  CV_DOWNLOAD_FILENAME,
-} from '../data/portfolio';
+import { usePortfolioContent } from '../context/ContentContext';
+import { sanitizeHref } from '../lib/security';
 import { DownloadPortfolioButton } from './DownloadPortfolioButton';
 
 export function Footer() {
+  const { content } = usePortfolioContent();
+  const { profile, documents } = content;
+  const primaryCv = documents.find((d) => d.docKey === 'cv-scrum-master');
+  const itPmCv = documents.find((d) => d.docKey === 'cv-it-pm');
+
   return (
     <footer id="contact" className="bg-navy text-white scroll-mt-16">
       <div className="max-w-[1200px] mx-auto px-5 sm:px-8 py-16 sm:py-20">
@@ -20,19 +22,29 @@ export function Footer() {
             </p>
             <div className="mt-6 flex items-start gap-2.5 text-sm text-slate-300">
               <MapPin className="w-4 h-4 text-teal-accent shrink-0 mt-0.5" aria-hidden="true" />
-              <span>{PROFILE.contact.location}</span>
+              <span>{profile.contactLocation}</span>
             </div>
 
             <div className="mt-8 flex flex-wrap items-start gap-3">
               <DownloadPortfolioButton variant="footer" />
-              {CV_ASSET_PATH && (
+              {primaryCv && (
                 <a
-                  href={CV_ASSET_PATH}
-                  download={CV_DOWNLOAD_FILENAME}
+                  href={sanitizeHref(primaryCv.fileUrl)}
+                  download={primaryCv.downloadFilename}
                   className="inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-[10px] border border-white/25 text-white text-sm font-semibold hover:border-teal-accent hover:text-teal-accent whitespace-nowrap"
                 >
                   <Download className="w-4 h-4 shrink-0" aria-hidden="true" />
                   <span>Download CV</span>
+                </a>
+              )}
+              {itPmCv && (
+                <a
+                  href={sanitizeHref(itPmCv.fileUrl)}
+                  download={itPmCv.downloadFilename}
+                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-[10px] border border-white/25 text-white text-sm font-semibold hover:border-teal-accent hover:text-teal-accent whitespace-nowrap"
+                >
+                  <Download className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <span>IT PM &amp; PMO CV</span>
                 </a>
               )}
             </div>
@@ -40,7 +52,7 @@ export function Footer() {
 
           <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
             <a
-              href={`mailto:${PROFILE.contact.email}`}
+              href={sanitizeHref(`mailto:${profile.contactEmail}`)}
               className="group bg-navy-card border border-white/10 rounded-xl p-5 hover:border-teal-accent/60 flex flex-col justify-between min-h-[112px]"
             >
               <div className="flex items-center justify-between">
@@ -50,13 +62,13 @@ export function Footer() {
               <div className="mt-4">
                 <div className="text-xs text-slate-400">Email</div>
                 <div className="text-sm font-medium text-white break-all mt-0.5">
-                  {PROFILE.contact.email}
+                  {profile.contactEmail}
                 </div>
               </div>
             </a>
 
             <a
-              href={PROFILE.contact.linkedin}
+              href={sanitizeHref(profile.contactLinkedin)}
               target="_blank"
               rel="noopener noreferrer"
               className="group bg-navy-card border border-white/10 rounded-xl p-5 hover:border-teal-accent/60 flex flex-col justify-between min-h-[112px]"
@@ -70,15 +82,15 @@ export function Footer() {
               <div className="mt-4">
                 <div className="text-xs text-slate-400">LinkedIn</div>
                 <div className="text-sm font-medium text-white mt-0.5">
-                  linkedin.com/in/gabriel-lamptey
+                  {profile.contactLinkedin.replace(/^https?:\/\/(www\.)?/, '')}
                 </div>
               </div>
             </a>
 
-            {PROFILE.contact.phones.map((phone, idx) => (
+            {profile.contactPhones.map((phone, idx) => (
               <a
                 key={phone.href}
-                href={phone.href}
+                href={sanitizeHref(phone.href)}
                 className="group bg-navy-card border border-white/10 rounded-xl p-5 hover:border-teal-accent/60 flex flex-col justify-between min-h-[112px]"
               >
                 <div className="flex items-center justify-between">
@@ -99,8 +111,8 @@ export function Footer() {
         </div>
 
         <div className="mt-14 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-400">
-          <p>© {new Date().getFullYear()} {PROFILE.fullName}. All rights reserved.</p>
-          <p>Portfolio site · Static presentation, no external tracking or forms.</p>
+          <p>© {new Date().getFullYear()} {profile.fullName}. All rights reserved.</p>
+          <p>Portfolio site · Published projects &amp; verified credentials.</p>
         </div>
       </div>
     </footer>

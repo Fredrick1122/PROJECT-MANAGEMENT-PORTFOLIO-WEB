@@ -6,13 +6,12 @@ import {
   ALL_NEXUS_LIGHTBOX,
   type ScreenshotItem,
 } from '../../data/portfolio';
-import type { RoutePath } from '../../hooks/useHashRoute';
 import { ProjectShell } from '../ProjectShell';
 import { ScreenshotFrame } from '../ScreenshotFrame';
 import { LightboxModal } from '../LightboxModal';
 
 interface NexusTechPageProps {
-  onNavigate: (path: RoutePath, section?: string) => void;
+  onNavigate: (path: string, section?: string) => void;
 }
 
 export function NexusTechPage({ onNavigate }: NexusTechPageProps) {
@@ -50,10 +49,10 @@ export function NexusTechPage({ onNavigate }: NexusTechPageProps) {
         <div className="space-y-16">
           {/* 1. Executive Dashboard */}
           <div>
-            <h3 className="text-lg sm:text-xl font-bold text-navy">
+            <h3 className="text-lg sm:text-xl font-bold text-navy dark:text-white">
               01. Executive dashboard
             </h3>
-            <p className="mt-2 text-sm sm:text-[15px] text-slate-secondary max-w-[65ch]">
+            <p className="mt-2 text-sm sm:text-[15px] text-slate-secondary dark:text-slate-300 max-w-[65ch]">
               Single-screen reporting showing 16 total tasks (15 open, 1 completed, 1 overdue), status and priority charts, due tasks, and written project health context.
             </p>
             <div className="mt-5">
@@ -65,10 +64,10 @@ export function NexusTechPage({ onNavigate }: NexusTechPageProps) {
 
           {/* 2. Workload and Priorities */}
           <div>
-            <h3 className="text-lg sm:text-xl font-bold text-navy">
+            <h3 className="text-lg sm:text-xl font-bold text-navy dark:text-white">
               02. Workload and priorities
             </h3>
-            <p className="mt-2 text-sm sm:text-[15px] text-slate-secondary max-w-[65ch]">
+            <p className="mt-2 text-sm sm:text-[15px] text-slate-secondary dark:text-slate-300 max-w-[65ch]">
               Status breakdown across 16 tasks (8 To Do, 5 Backlog, 1 In Progress, 1 In Review, 1 Done) alongside priority distribution (1 Urgent, 4 High, 1 Normal).
             </p>
             <div className="mt-5">
@@ -80,11 +79,11 @@ export function NexusTechPage({ onNavigate }: NexusTechPageProps) {
 
           {/* 3. Health Report (AMBER) */}
           <div>
-            <h3 className="text-lg sm:text-xl font-bold text-navy">
+            <h3 className="text-lg sm:text-xl font-bold text-navy dark:text-white">
               03. Health report &amp; priority tasks
             </h3>
-            <p className="mt-2 text-sm sm:text-[15px] text-slate-secondary max-w-[65ch]">
-              Overall status is manually assessed as <span className="font-semibold text-navy">AMBER — At Risk</span> in a Notes card because a database access delay threatens the Sprint 1 goal.
+            <p className="mt-2 text-sm sm:text-[15px] text-slate-secondary dark:text-slate-300 max-w-[65ch]">
+              Overall status is manually assessed as <span className="font-semibold text-navy dark:text-white">AMBER — At Risk</span> in a Notes card because a database access delay threatens the Sprint 1 goal.
             </p>
             <div className="mt-5 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
               <div className="lg:col-span-5">
@@ -108,17 +107,17 @@ export function NexusTechPage({ onNavigate }: NexusTechPageProps) {
 
           {/* 4. Architecture Cards */}
           <div>
-            <h3 className="text-lg sm:text-xl font-bold text-navy">
+            <h3 className="text-lg sm:text-xl font-bold text-navy dark:text-white">
               04. System architecture
             </h3>
-            <p className="mt-2 text-sm sm:text-[15px] text-slate-secondary max-w-[65ch]">
+            <p className="mt-2 text-sm sm:text-[15px] text-slate-secondary dark:text-slate-300 max-w-[65ch]">
               Four connected ClickUp layers keep product planning, engineering execution, reporting, and delivery controls aligned.
             </p>
             <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
               {PROJECT_NEXUS.architectureCards.map((card) => (
                 <div
                   key={card.title}
-                  className="bg-white rounded-xl border border-slate-200 p-5 flex flex-col"
+                  className="bg-white dark:bg-navy-card rounded-xl border border-slate-200 dark:border-white/10 p-5 flex flex-col"
                 >
                   <span
                     className="w-7 h-7 rounded-full bg-purple-accent text-white text-xs font-semibold flex items-center justify-center tabular-nums"
@@ -126,10 +125,10 @@ export function NexusTechPage({ onNavigate }: NexusTechPageProps) {
                   >
                     {card.number}
                   </span>
-                  <h4 className="mt-4 text-base font-semibold text-navy">
+                  <h4 className="mt-4 text-base font-semibold text-navy dark:text-white">
                     {card.title}
                   </h4>
-                  <p className="mt-2 text-sm text-slate-secondary leading-relaxed">
+                  <p className="mt-2 text-sm text-slate-secondary dark:text-slate-300 leading-relaxed">
                     {card.description}
                   </p>
                 </div>
@@ -139,10 +138,10 @@ export function NexusTechPage({ onNavigate }: NexusTechPageProps) {
 
           {/* 5. Workflow Stepper */}
           <div>
-            <h3 className="text-lg sm:text-xl font-bold text-navy">
+            <h3 className="text-lg sm:text-xl font-bold text-navy dark:text-white">
               05. Delivery workflow
             </h3>
-            <p className="mt-2 text-sm sm:text-[15px] text-slate-secondary max-w-[65ch]">
+            <p className="mt-2 text-sm sm:text-[15px] text-slate-secondary dark:text-slate-300 max-w-[65ch]">
               Six stages guiding product work from backlog classification through sprint execution and stakeholder reporting.
             </p>
             <div className="mt-5 bg-navy rounded-xl p-5 sm:p-6 border border-white/10">
@@ -177,10 +176,10 @@ export function NexusTechPage({ onNavigate }: NexusTechPageProps) {
 
           {/* 6. Product Backlog */}
           <div>
-            <h3 className="text-lg sm:text-xl font-bold text-navy">
+            <h3 className="text-lg sm:text-xl font-bold text-navy dark:text-white">
               06. Product backlog (5 items, 18 Story Points)
             </h3>
-            <p className="mt-2 text-sm sm:text-[15px] text-slate-secondary max-w-[65ch]">
+            <p className="mt-2 text-sm sm:text-[15px] text-slate-secondary dark:text-slate-300 max-w-[65ch]">
               Work items are categorized by type (Feature, Bug, Improvement, Technical Debt), prioritized, and estimated prior to sprint commitment.
             </p>
             <div className="mt-5">
@@ -193,10 +192,10 @@ export function NexusTechPage({ onNavigate }: NexusTechPageProps) {
           {/* 7. Sprint Board & Dependency */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <div className="lg:col-span-7">
-              <h3 className="text-lg sm:text-xl font-bold text-navy">
+              <h3 className="text-lg sm:text-xl font-bold text-navy dark:text-white">
                 07. Sprint board
               </h3>
-              <p className="mt-2 text-sm sm:text-[15px] text-slate-secondary">
+              <p className="mt-2 text-sm sm:text-[15px] text-slate-secondary dark:text-slate-300">
                 Sprint 1 board structured across To Do, In Progress, In Review, and Done, displaying Story Points on each task card.
               </p>
               <div className="mt-5">
@@ -207,10 +206,10 @@ export function NexusTechPage({ onNavigate }: NexusTechPageProps) {
             </div>
 
             <div className="lg:col-span-5">
-              <h3 className="text-lg sm:text-xl font-bold text-navy">
+              <h3 className="text-lg sm:text-xl font-bold text-navy dark:text-white">
                 08. Dependency visibility
               </h3>
-              <p className="mt-2 text-sm sm:text-[15px] text-slate-secondary">
+              <p className="mt-2 text-sm sm:text-[15px] text-slate-secondary dark:text-slate-300">
                 Build registration API is explicitly marked as waiting on database access provisioning.
               </p>
               <div className="mt-5">
@@ -223,10 +222,10 @@ export function NexusTechPage({ onNavigate }: NexusTechPageProps) {
 
           {/* 9. Automation Setup & Test Notifications */}
           <div>
-            <h3 className="text-lg sm:text-xl font-bold text-navy">
+            <h3 className="text-lg sm:text-xl font-bold text-navy dark:text-white">
               09. Automation setup &amp; test notifications
             </h3>
-            <p className="mt-2 text-sm sm:text-[15px] text-slate-secondary max-w-[65ch]">
+            <p className="mt-2 text-sm sm:text-[15px] text-slate-secondary dark:text-slate-300 max-w-[65ch]">
               Two ClickUp automations configured on Sprint Planning, accompanied by test notification evidence showing ClickBot assignment and reminder comments.
             </p>
             <div className="mt-5 grid grid-cols-1 lg:grid-cols-3 gap-5 items-start">

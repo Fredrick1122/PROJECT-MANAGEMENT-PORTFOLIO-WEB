@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Download } from 'lucide-react';
+import { usePortfolioContent } from '../context/ContentContext';
 
 interface DownloadPortfolioButtonProps {
   variant?: 'hero' | 'footer';
@@ -10,6 +11,7 @@ export function DownloadPortfolioButton({
   variant = 'hero',
   className = '',
 }: DownloadPortfolioButtonProps) {
+  const { content } = usePortfolioContent();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -19,7 +21,7 @@ export function DownloadPortfolioButton({
     setError(null);
     try {
       const { downloadPortfolioPdf } = await import('../pdf/downloadPortfolioPdf');
-      await downloadPortfolioPdf();
+      await downloadPortfolioPdf(content);
     } catch (err) {
       console.error('Failed to generate portfolio PDF:', err);
       setError('Could not generate the PDF. Please try again.');

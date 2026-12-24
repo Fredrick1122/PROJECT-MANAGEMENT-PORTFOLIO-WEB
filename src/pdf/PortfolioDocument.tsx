@@ -17,6 +17,7 @@ import {
   PROJECT_SUMMIT,
   PROJECTS,
 } from '../data/portfolio';
+import type { PortfolioContent } from '../types/content';
 
 let fontsRegistered = false;
 
@@ -137,16 +138,16 @@ const s = StyleSheet.create({
   },
   coverPhotoFrame: {
     width: 176,
-    height: 248,
+    height: 220,
     borderRadius: 10,
     overflow: 'hidden',
     borderWidth: 1,
     borderColor: '#334155',
-    backgroundColor: COLORS.navyCard,
+    backgroundColor: COLORS.white,
   },
   coverPhoto: {
     width: 176,
-    height: 248,
+    height: 220,
     objectFit: 'cover',
   },
   coverMetricsRow: {
@@ -266,7 +267,7 @@ const s = StyleSheet.create({
   divider: {
     height: 0.75,
     backgroundColor: COLORS.border,
-    marginVertical: 8,
+    marginVertical: 6.5,
   },
 
   // Delivery steps strip
@@ -313,7 +314,7 @@ const s = StyleSheet.create({
   },
   expRow: {
     flexDirection: 'row',
-    paddingVertical: 4.5,
+    paddingVertical: 3.6,
     paddingHorizontal: 10,
     borderBottomWidth: 0.75,
     borderBottomColor: COLORS.border,
@@ -340,8 +341,8 @@ const s = StyleSheet.create({
   toolsGrid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: 6,
-    marginTop: 4,
+    gap: 5,
+    marginTop: 3,
   },
   toolTile: {
     width: '23.8%',
@@ -349,24 +350,24 @@ const s = StyleSheet.create({
     borderWidth: 0.75,
     borderColor: COLORS.border,
     borderRadius: 6,
-    paddingVertical: 7,
-    paddingHorizontal: 6,
+    paddingVertical: 5,
+    paddingHorizontal: 5,
     alignItems: 'center',
     justifyContent: 'center',
   },
   toolLogoImg: {
-    width: 22,
-    height: 22,
+    width: 19,
+    height: 19,
     objectFit: 'contain',
-    marginBottom: 4,
+    marginBottom: 2.5,
   },
   toolFallbackBox: {
-    width: 22,
-    height: 22,
+    width: 19,
+    height: 19,
     borderRadius: 4,
     alignItems: 'center',
     justifyContent: 'center',
-    marginBottom: 4,
+    marginBottom: 2.5,
   },
   toolFallbackText: {
     fontSize: 7.5,
@@ -628,27 +629,56 @@ function RunningFooter() {
   );
 }
 
-export function PortfolioDocument({ assets }: { assets: PdfAssets }) {
+export function PortfolioDocument({
+  assets,
+  liveContent,
+}: {
+  assets: PdfAssets;
+  liveContent?: PortfolioContent;
+}) {
+  const activeProfile = liveContent
+    ? {
+        fullName: liveContent.profile.fullName,
+        title: liveContent.profile.title,
+        tagline: liveContent.profile.tagline,
+        badges: liveContent.profile.badges,
+        aboutParagraphs: liveContent.profile.aboutParagraphs,
+        targetRoles: liveContent.profile.targetRoles,
+        contact: {
+          email: liveContent.profile.contactEmail,
+          linkedin: liveContent.profile.contactLinkedin,
+          location: liveContent.profile.contactLocation,
+          phones: liveContent.profile.contactPhones,
+        },
+      }
+    : PROFILE;
+  const activeExperience = liveContent?.experience ?? EXPERIENCE_ITEMS;
+  const publishedProjects = liveContent?.projects ?? [];
+  const projectCount = publishedProjects.length > 0 ? publishedProjects.length : PROJECTS.length;
+  const extraProjects = publishedProjects.filter(
+    (p) => !['client-operations-hub', 'nexustech', 'summitworks'].includes(p.slug)
+  );
+
   return (
     <Document
-      title="Gabriel Lamptey | Project Manager & Scrum Master Portfolio"
-      author={PROFILE.fullName}
+      title={`${activeProfile.fullName} | Project Manager & Scrum Master Portfolio`}
+      author={activeProfile.fullName}
       subject="Project Management & Scrum Master Portfolio"
     >
       {/* PAGE 1: COVER */}
       <Page size="A4" style={s.coverPage}>
         <View>
           <View style={s.coverTopRow}>
-            <Text style={s.coverBrand}>GABRIEL LAMPTEY</Text>
+            <Text style={s.coverBrand}>{activeProfile.fullName.toUpperCase()}</Text>
             <Text style={s.coverDateTag}>Portfolio · December 2026</Text>
           </View>
 
           <View style={s.coverBody}>
             <View style={s.coverTextCol}>
-              <Text style={s.coverTitleKicker}>{PROFILE.title}</Text>
-              <Text style={s.coverName}>{PROFILE.fullName}</Text>
-              <Text style={s.coverTagline}>{PROFILE.tagline}</Text>
-              <Text style={s.coverBadges}>{PROFILE.badges.join('  ·  ')}</Text>
+              <Text style={s.coverTitleKicker}>{activeProfile.title}</Text>
+              <Text style={s.coverName}>{activeProfile.fullName}</Text>
+              <Text style={s.coverTagline}>{activeProfile.tagline}</Text>
+              <Text style={s.coverBadges}>{activeProfile.badges.join('  ·  ')}</Text>
             </View>
             <View style={s.coverPhotoFrame}>
               <Image src={assets.heroImage} style={s.coverPhoto} />
@@ -661,8 +691,10 @@ export function PortfolioDocument({ assets }: { assets: PdfAssets }) {
               <Text style={s.coverMetricLabel}>Project management experience · PMP Certified</Text>
             </View>
             <View style={s.coverMetricBox}>
-              <Text style={s.coverMetricVal}>3 Projects</Text>
-              <Text style={s.coverMetricLabel}>Portfolio builds &amp; planning case studies</Text>
+              <Text style={s.coverMetricVal}>
+                {projectCount} {projectCount === 1 ? 'Project' : 'Projects'}
+              </Text>
+              <Text style={s.coverMetricLabel}>Published portfolio builds &amp; case studies</Text>
             </View>
             <View style={s.coverMetricBox}>
               <Text style={s.coverMetricVal}>10–25</Text>
@@ -710,15 +742,15 @@ export function PortfolioDocument({ assets }: { assets: PdfAssets }) {
       {/* PAGE 2: ABOUT, HOW I DELIVER, EXPERIENCE, TOOLS */}
       <Page size="A4" style={s.page}>
         <Text style={s.subHeading}>Profile</Text>
-        <Text style={s.sectionHeading}>About Gabriel Lamptey</Text>
-        {PROFILE.aboutParagraphs.map((p, idx) => (
+        <Text style={s.sectionHeading}>About {activeProfile.fullName}</Text>
+        {activeProfile.aboutParagraphs.map((p, idx) => (
           <Text key={idx} style={[s.bodyText, { marginBottom: 6 }]}>
             {p}
           </Text>
         ))}
         <View style={[s.noticeBar, { marginTop: 4, marginBottom: 0 }]}>
           <Text style={s.noticeText}>
-            Target roles: {PROFILE.targetRoles.join('  ·  ')}
+            Target roles: {activeProfile.targetRoles.join('  ·  ')}
           </Text>
         </View>
 
@@ -741,12 +773,12 @@ export function PortfolioDocument({ assets }: { assets: PdfAssets }) {
         <Text style={s.subHeading}>Background</Text>
         <Text style={s.sectionHeading}>Experience summary</Text>
         <View style={s.expTable} wrap={false}>
-          {EXPERIENCE_ITEMS.map((item, idx) => (
+          {activeExperience.map((item, idx) => (
             <View
               key={item.label}
               style={[
                 s.expRow,
-                idx === EXPERIENCE_ITEMS.length - 1 ? s.expRowLast : {},
+                idx === activeExperience.length - 1 ? s.expRowLast : {},
               ]}
             >
               <Text style={s.expLabel}>{item.label}</Text>
@@ -1339,6 +1371,64 @@ export function PortfolioDocument({ assets }: { assets: PdfAssets }) {
 
         <RunningFooter />
       </Page>
+
+      {/* ADDITIONAL PUBLISHED PROJECTS (from Admin Dashboard / Supabase) */}
+      {extraProjects.map((proj) => (
+        <Page key={proj.id} size="A4" style={s.page}>
+          <View style={s.projBanner} wrap={false}>
+            <Text style={s.projKicker}>
+              {proj.label}  ·  {proj.dateLabel}
+            </Text>
+            <Text style={s.projTitle}>{proj.title}</Text>
+            <Text style={s.projSummary}>{proj.oneLineSummary}</Text>
+            <View style={s.projMetaRow}>
+              <View style={s.projMetaCol}>
+                <Text style={s.projMetaLabel}>Role</Text>
+                <Text style={s.projMetaVal}>{proj.role}</Text>
+              </View>
+              <View style={s.projMetaCol}>
+                <Text style={s.projMetaLabel}>Tools &amp; methods</Text>
+                <Text style={s.projMetaVal}>{proj.tools.join(' · ')}</Text>
+              </View>
+            </View>
+            {proj.keyFigures.length > 0 && (
+              <View style={s.kpiRow}>
+                {proj.keyFigures.slice(0, 5).map((fig) => (
+                  <View key={fig.label} style={s.kpiCard}>
+                    <Text style={s.kpiVal}>{fig.value}</Text>
+                    <Text style={s.kpiLabel}>{fig.label}</Text>
+                  </View>
+                ))}
+              </View>
+            )}
+          </View>
+          <Text style={s.subHeading}>Objective</Text>
+          <Text style={[s.bodyText, { marginBottom: 6 }]}>{proj.objective}</Text>
+          <Text style={s.subHeading}>Challenge</Text>
+          <Text style={[s.bodyText, { marginBottom: 6 }]}>{proj.challenge}</Text>
+          <Text style={s.subHeading}>Approach</Text>
+          <Text style={[s.bodyText, { marginBottom: 8 }]}>{proj.approach}</Text>
+          <Text style={s.subHeading}>{proj.deliverablesHeading || 'Deliverables'}</Text>
+          {proj.deliverables.map((item, idx) => (
+            <View key={idx} style={s.bulletRow}>
+              <Text style={s.bulletDot}>•</Text>
+              <Text style={[s.smallText, { flex: 1 }]}>{item}</Text>
+            </View>
+          ))}
+          {proj.limits.length > 0 && (
+            <View style={{ marginTop: 8 }}>
+              <Text style={s.subHeading}>What this does not claim</Text>
+              {proj.limits.map((lim, idx) => (
+                <View key={idx} style={s.bulletRow}>
+                  <Text style={[s.bulletDot, { color: COLORS.slateLight }]}>–</Text>
+                  <Text style={[s.smallText, { flex: 1 }]}>{lim}</Text>
+                </View>
+              ))}
+            </View>
+          )}
+          <RunningFooter />
+        </Page>
+      ))}
     </Document>
   );
 }

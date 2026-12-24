@@ -11,11 +11,10 @@ import {
   Info,
 } from 'lucide-react';
 import { PROJECTS, PROJECT_SUMMIT } from '../../data/portfolio';
-import type { RoutePath } from '../../hooks/useHashRoute';
 import { ProjectShell } from '../ProjectShell';
 
 interface SummitWorksPageProps {
-  onNavigate: (path: RoutePath, section?: string) => void;
+  onNavigate: (path: string, section?: string) => void;
 }
 
 const SCOPE_ICONS = {
@@ -32,7 +31,7 @@ const SCOPE_ICONS = {
 export function SummitWorksPage({ onNavigate }: SummitWorksPageProps) {
   const currentProject = PROJECTS[2];
   const prevProject = PROJECTS[1];
-  const nextProject = PROJECTS[0];
+  const nextProject = PROJECTS[3];
 
   return (
     <ProjectShell
@@ -57,19 +56,19 @@ export function SummitWorksPage({ onNavigate }: SummitWorksPageProps) {
     >
       <div className="space-y-14">
         {/* Notice that no summit screenshots were attached */}
-        <div className="bg-white border border-slate-200 rounded-xl p-5 flex items-start gap-3 text-sm text-slate-700 leading-relaxed">
-          <Info className="w-5 h-5 text-teal-text shrink-0 mt-0.5" aria-hidden="true" />
+        <div className="bg-white dark:bg-navy-card border border-slate-200 dark:border-white/10 rounded-xl p-5 flex items-start gap-3 text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+          <Info className="w-5 h-5 text-teal-text dark:text-teal-accent shrink-0 mt-0.5" aria-hidden="true" />
           <p>
-            No SummitWorks screenshot files (<code className="text-xs bg-surface-muted px-1.5 py-0.5 rounded">summit-*.jpg</code>) were attached. Rather than fabricating a Gantt chart, milestone names, individual risks, or budget lines, this page presents the verified scope and planning sequence directly from the case study record.
+            No SummitWorks screenshot files (<code className="text-xs bg-surface-muted dark:bg-[#0b101d] px-1.5 py-0.5 rounded">summit-*.jpg</code>) were attached. Rather than fabricating a Gantt chart, milestone names, individual risks, or budget lines, this page presents the verified scope and planning sequence directly from the case study record.
           </p>
         </div>
 
         {/* Scope Icon Cards */}
         <div>
-          <h3 className="text-lg sm:text-xl font-bold text-navy">
+          <h3 className="text-lg sm:text-xl font-bold text-navy dark:text-white">
             Project scope
           </h3>
-          <p className="mt-2 text-sm sm:text-[15px] text-slate-secondary max-w-[65ch]">
+          <p className="mt-2 text-sm sm:text-[15px] text-slate-secondary dark:text-slate-300 max-w-[65ch]">
             Eight planning workstream components documented for the March 25, 2027 conference in Accra.
           </p>
 
@@ -79,12 +78,12 @@ export function SummitWorksPage({ onNavigate }: SummitWorksPageProps) {
               return (
                 <div
                   key={item.key}
-                  className="bg-white rounded-xl border border-slate-200 p-5 flex items-center gap-3.5 shadow-[0_1px_3px_rgba(14,20,36,0.03)]"
+                  className="bg-white dark:bg-navy-card rounded-xl border border-slate-200 dark:border-white/10 p-5 flex items-center gap-3.5"
                 >
-                  <div className="w-10 h-10 rounded-lg bg-surface-muted flex items-center justify-center shrink-0">
-                    <Icon className="w-5 h-5 text-teal-text" aria-hidden="true" />
+                  <div className="w-10 h-10 rounded-lg bg-surface-muted dark:bg-[#0b101d] flex items-center justify-center shrink-0">
+                    <Icon className="w-5 h-5 text-teal-text dark:text-teal-accent" aria-hidden="true" />
                   </div>
-                  <div className="text-sm font-semibold text-navy leading-snug">
+                  <div className="text-sm font-semibold text-navy dark:text-white leading-snug">
                     {item.title}
                   </div>
                 </div>
@@ -95,10 +94,10 @@ export function SummitWorksPage({ onNavigate }: SummitWorksPageProps) {
 
         {/* Actions Process Graphic */}
         <div>
-          <h3 className="text-lg sm:text-xl font-bold text-navy">
+          <h3 className="text-lg sm:text-xl font-bold text-navy dark:text-white">
             Key planning actions
           </h3>
-          <p className="mt-2 text-sm sm:text-[15px] text-slate-secondary max-w-[65ch]">
+          <p className="mt-2 text-sm sm:text-[15px] text-slate-secondary dark:text-slate-300 max-w-[65ch]">
             Five core actions taken to bring schedule, dependencies, risks, and dashboards into one ClickUp project plan.
           </p>
 

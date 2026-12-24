@@ -1,10 +1,7 @@
 import { createElement, type ReactElement } from 'react';
 import { pdf, type DocumentProps } from '@react-pdf/renderer';
-import {
-  PROFILE,
-  TOOL_ITEMS,
-  PORTFOLIO_PDF_FILENAME,
-} from '../data/portfolio';
+import { PORTFOLIO_PDF_FILENAME } from '../data/portfolio';
+import type { PortfolioContent } from '../types/content';
 import {
   PortfolioDocument,
   registerPortfolioFonts,
@@ -15,7 +12,7 @@ import manropeRegular from '../assets/fonts/Manrope-400.ttf';
 import manropeSemibold from '../assets/fonts/Manrope-600.ttf';
 import manropeBold from '../assets/fonts/Manrope-700.ttf';
 
-// Direct static ES imports of raster screenshots used in the PDF
+// Fallback bundled screenshots for the built-in 8-page PDF layout
 import hub01 from '../assets/images/hub-01-dashboard.jpg';
 import hub02 from '../assets/images/hub-02-leads-pipeline.jpg';
 import hub04 from '../assets/images/hub-04-onboarding-tracker.jpg';
@@ -30,14 +27,17 @@ import nexus07 from '../assets/images/nexus-07-product-backlog.jpg';
 import nexus08 from '../assets/images/nexus-08-sprint-board.jpg';
 import nexus09 from '../assets/images/nexus-09-dependency.jpg';
 
-/**
- * Converts any SVG or PNG logo URL to a crisp raster PNG data URL so
- * @react-pdf/renderer renders official brand logos cleanly in color.
- */
+function toAbsoluteUrl(src: string): string {
+  if (!src) return '';
+  if (/^https?:|^data:/.test(src)) return src;
+  return new URL(src, window.location.origin).href;
+}
+
 async function rasterizeImageToPng(
   srcUrl: string,
   size = 160
 ): Promise<string | null> {
+  if (!srcUrl) return null;
   return new Promise((resolve) => {
     const img = new window.Image();
     img.crossOrigin = 'anonymous';
@@ -57,23 +57,22 @@ async function rasterizeImageToPng(
         const scale = Math.min(size / w, size / h);
         const dw = w * scale;
         const dh = h * scale;
-        const dx = (size - dw) / 2;
-        const dy = (size - dh) / 2;
-        ctx.drawImage(img, dx, dy, dw, dh);
+        ctx.drawImage(img, (size - dw) / 2, (size - dh) / 2, dw, dh);
         resolve(canvas.toDataURL('image/png'));
       } catch {
         resolve(null);
       }
     };
     img.onerror = () => resolve(null);
-    img.src = srcUrl;
+    img.src = toAbsoluteUrl(srcUrl);
   });
 }
 
-async function prepareAssets(): Promise<PdfAssets> {
+async function prepareAssets(content?: PortfolioContent): Promise<PdfAssets> {
+  const tools = content?.tools ?? [];
   const toolLogos = await Promise.all(
-    TOOL_ITEMS.map(async (tool) => {
-      const pngDataUrl = await rasterizeImageToPng(tool.logo, 160);
+    tools.map(async (tool) => {
+      const pngDataUrl = await rasterizeImageToPng(tool.logoUrl, 160);
       return {
         name: tool.name,
         src: pngDataUrl,
@@ -83,8 +82,9 @@ async function prepareAssets(): Promise<PdfAssets> {
     })
   );
 
+  const heroSrc = content?.profile.heroImageUrl ?? '';
   return {
-    heroImage: PROFILE.heroImage,
+    heroImage: toAbsoluteUrl(heroSrc),
     toolLogos,
     hub01,
     hub02,
@@ -101,14 +101,17 @@ async function prepareAssets(): Promise<PdfAssets> {
   };
 }
 
-export async function downloadPortfolioPdf(): Promise<void> {
+export async function downloadPortfolioPdf(content?: PortfolioContent): Promise<void> {
   registerPortfolioFonts({
     regular: manropeRegular,
     semibold: manropeSemibold,
     bold: manropeBold,
   });
-  const assets = await prepareAssets();
-  const doc = createElement(PortfolioDocument, { assets }) as unknown as ReactElement<DocumentProps>;
+  const assets = await prepareAssets(content);
+  const doc = createElement(PortfolioDocument, {
+    assets,
+    liveContent: content,
+  }) as unknown as ReactElement<DocumentProps>;
   const blob = await pdf(doc).toBlob();
 
   const objectUrl = URL.createObjectURL(blob);
@@ -120,6 +123,5 @@ export async function downloadPortfolioPdf(): Promise<void> {
   link.click();
   document.body.removeChild(link);
 
-  // Release object URL after download starts
   setTimeout(() => URL.revokeObjectURL(objectUrl), 10000);
 }

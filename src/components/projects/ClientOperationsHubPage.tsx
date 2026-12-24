@@ -5,13 +5,12 @@ import {
   ALL_HUB_LIGHTBOX,
   type ScreenshotItem,
 } from '../../data/portfolio';
-import type { RoutePath } from '../../hooks/useHashRoute';
 import { ProjectShell } from '../ProjectShell';
 import { ScreenshotFrame } from '../ScreenshotFrame';
 import { LightboxModal } from '../LightboxModal';
 
 interface ClientOperationsHubPageProps {
-  onNavigate: (path: RoutePath, section?: string) => void;
+  onNavigate: (path: string, section?: string) => void;
 }
 
 export function ClientOperationsHubPage({ onNavigate }: ClientOperationsHubPageProps) {
@@ -23,7 +22,7 @@ export function ClientOperationsHubPage({ onNavigate }: ClientOperationsHubPageP
   }, []);
 
   const currentProject = PROJECTS[0];
-  const prevProject = PROJECTS[2];
+  const prevProject = PROJECTS[3];
   const nextProject = PROJECTS[1];
 
   return (
@@ -50,10 +49,10 @@ export function ClientOperationsHubPage({ onNavigate }: ClientOperationsHubPageP
         <div className="space-y-16">
           {/* 1. Management Dashboard */}
           <div>
-            <h3 className="text-lg sm:text-xl font-bold text-navy">
+            <h3 className="text-lg sm:text-xl font-bold text-navy dark:text-white">
               01. Management dashboard
             </h3>
-            <p className="mt-2 text-sm sm:text-[15px] text-slate-secondary max-w-[65ch]">
+            <p className="mt-2 text-sm sm:text-[15px] text-slate-secondary dark:text-slate-300 max-w-[65ch]">
               Onboarding count, open sales pipeline ($8,600 sample data), agreed project value ($1,800 sample data), project register, and upcoming delivery tasks consolidated in one ClickUp view.
             </p>
             <div className="mt-5">
@@ -65,17 +64,17 @@ export function ClientOperationsHubPage({ onNavigate }: ClientOperationsHubPageP
 
           {/* 2. Leads Pipeline */}
           <div>
-            <h3 className="text-lg sm:text-xl font-bold text-navy">
+            <h3 className="text-lg sm:text-xl font-bold text-navy dark:text-white">
               02. Leads pipeline
             </h3>
-            <p className="mt-2 text-sm sm:text-[15px] text-slate-secondary max-w-[65ch]">
+            <p className="mt-2 text-sm sm:text-[15px] text-slate-secondary dark:text-slate-300 max-w-[65ch]">
               Six pipeline stages tracking every inquiry from initial capture through won or lost outcome. BrightPath Academy (sample data) links directly to its onboarding and delivery records.
             </p>
-            <div className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-2 text-xs font-medium text-navy">
+            <div className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-2 text-xs font-medium text-navy dark:text-white">
               {PROJECT_HUB.pipelineStages.map((stage, i) => (
                 <span key={stage} className="inline-flex items-center gap-2">
                   {i > 0 && <span className="text-slate-400" aria-hidden="true">→</span>}
-                  <span className="px-2.5 py-1 rounded-md bg-white border border-slate-200">
+                  <span className="px-2.5 py-1 rounded-md bg-white dark:bg-navy-card border border-slate-200 dark:border-white/10">
                     {stage}
                   </span>
                 </span>
@@ -100,18 +99,18 @@ export function ClientOperationsHubPage({ onNavigate }: ClientOperationsHubPageP
 
           {/* 3. Onboarding Tracker & Seven-Step Checklist */}
           <div>
-            <h3 className="text-lg sm:text-xl font-bold text-navy">
+            <h3 className="text-lg sm:text-xl font-bold text-navy dark:text-white">
               03. Onboarding tracker &amp; seven-step checklist
             </h3>
-            <p className="mt-2 text-sm sm:text-[15px] text-slate-secondary max-w-[65ch]">
+            <p className="mt-2 text-sm sm:text-[15px] text-slate-secondary dark:text-slate-300 max-w-[65ch]">
               Moves each new client through six onboarding statuses, pairing custom client and service fields with a standardized seven-step checklist.
             </p>
 
-            <div className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-2 text-xs font-medium text-navy">
+            <div className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-2 text-xs font-medium text-navy dark:text-white">
               {PROJECT_HUB.onboardingStatuses.map((status, i) => (
                 <span key={status} className="inline-flex items-center gap-2">
                   {i > 0 && <span className="text-slate-400" aria-hidden="true">→</span>}
-                  <span className="px-2.5 py-1 rounded-md bg-white border border-slate-200">
+                  <span className="px-2.5 py-1 rounded-md bg-white dark:bg-navy-card border border-slate-200 dark:border-white/10">
                     {status}
                   </span>
                 </span>
@@ -135,11 +134,11 @@ export function ClientOperationsHubPage({ onNavigate }: ClientOperationsHubPageP
             </div>
 
             {/* Exact 7 steps from Client_Operations_Hub_Portfolio.pdf page 9 */}
-            <div className="mt-6 bg-white rounded-xl border border-slate-200 p-6">
-              <h4 className="text-sm font-semibold text-teal-text">
+            <div className="mt-6 bg-white dark:bg-navy-card rounded-xl border border-slate-200 dark:border-white/10 p-6">
+              <h4 className="text-sm font-semibold text-teal-text dark:text-teal-accent">
                 Seven-step onboarding checklist (from workspace configuration)
               </h4>
-              <ol className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-navy">
+              <ol className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-navy dark:text-slate-100">
                 {PROJECT_HUB.onboardingChecklist.map((step, i) => (
                   <li key={step} className="flex items-start gap-3">
                     <span
@@ -157,10 +156,10 @@ export function ClientOperationsHubPage({ onNavigate }: ClientOperationsHubPageP
 
           {/* 4. Delivery Timeline */}
           <div>
-            <h3 className="text-lg sm:text-xl font-bold text-navy">
+            <h3 className="text-lg sm:text-xl font-bold text-navy dark:text-white">
               04. Delivery timeline with eight dependent subtasks
             </h3>
-            <p className="mt-2 text-sm sm:text-[15px] text-slate-secondary max-w-[65ch]">
+            <p className="mt-2 text-sm sm:text-[15px] text-slate-secondary dark:text-slate-300 max-w-[65ch]">
               Active Client Projects timeline sequenced with dependencies for the illustrative BrightPath Academy website development project (due December 22, 2026; $1,800 sample value).
             </p>
             <div className="mt-5">
@@ -168,11 +167,11 @@ export function ClientOperationsHubPage({ onNavigate }: ClientOperationsHubPageP
                 <ScreenshotFrame key={shot.id} item={shot} onOpen={openScreenshot} />
               ))}
             </div>
-            <div className="mt-5 bg-white rounded-xl border border-slate-200 p-6">
-              <h4 className="text-sm font-semibold text-teal-text">
+            <div className="mt-5 bg-white dark:bg-navy-card rounded-xl border border-slate-200 dark:border-white/10 p-6">
+              <h4 className="text-sm font-semibold text-teal-text dark:text-teal-accent">
                 Eight sequenced delivery subtasks
               </h4>
-              <ol className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm text-slate-700">
+              <ol className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm text-slate-700 dark:text-slate-200">
                 {PROJECT_HUB.deliverySubtasks.map((task, i) => (
                   <li key={task} className="flex items-start gap-2.5">
                     <span className="font-semibold text-purple-accent tabular-nums shrink-0">
@@ -187,10 +186,10 @@ export function ClientOperationsHubPage({ onNavigate }: ClientOperationsHubPageP
 
           {/* 5. Two Automations */}
           <div>
-            <h3 className="text-lg sm:text-xl font-bold text-navy">
+            <h3 className="text-lg sm:text-xl font-bold text-navy dark:text-white">
               05. Two onboarding automations
             </h3>
-            <p className="mt-2 text-sm sm:text-[15px] text-slate-secondary max-w-[65ch]">
+            <p className="mt-2 text-sm sm:text-[15px] text-slate-secondary dark:text-slate-300 max-w-[65ch]">
               Status transitions automatically set follow-up timing and add team reminders so handovers are not left to memory.
             </p>
             <div className="mt-5 grid grid-cols-1 lg:grid-cols-2 gap-5">
@@ -202,10 +201,10 @@ export function ClientOperationsHubPage({ onNavigate }: ClientOperationsHubPageP
 
           {/* 6. SOP Library */}
           <div>
-            <h3 className="text-lg sm:text-xl font-bold text-navy">
+            <h3 className="text-lg sm:text-xl font-bold text-navy dark:text-white">
               06. SOP library (three procedures, version 1.0)
             </h3>
-            <p className="mt-2 text-sm sm:text-[15px] text-slate-secondary max-w-[65ch]">
+            <p className="mt-2 text-sm sm:text-[15px] text-slate-secondary dark:text-slate-300 max-w-[65ch]">
               Standard operating procedures live beside the work they govern. Each SOP is version 1.0, carries an 8 of 8 completed quality checklist, and is currently marked In Review with formal approval pending.
             </p>
 
@@ -213,18 +212,18 @@ export function ClientOperationsHubPage({ onNavigate }: ClientOperationsHubPageP
               {PROJECT_HUB.sops.map((sop) => (
                 <div
                   key={sop.id}
-                  className="bg-white rounded-xl border border-slate-200 p-5 flex flex-col justify-between"
+                  className="bg-white dark:bg-navy-card rounded-xl border border-slate-200 dark:border-white/10 p-5 flex flex-col justify-between"
                 >
                   <div>
-                    <div className="text-xs font-medium text-purple-accent tabular-nums">
+                    <div className="text-xs font-medium text-purple-accent dark:text-[#a599f5] tabular-nums">
                       {sop.id} · v{sop.version}
                     </div>
-                    <h4 className="mt-2 text-sm font-semibold text-navy leading-snug">
+                    <h4 className="mt-2 text-sm font-semibold text-navy dark:text-white leading-snug">
                       {sop.title}
                     </h4>
                   </div>
-                  <div className="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-secondary">
-                    Status: <span className="font-semibold text-navy">{sop.status}</span> · Formal approval pending
+                  <div className="mt-4 pt-3 border-t border-slate-100 dark:border-white/10 text-xs text-slate-secondary dark:text-slate-300">
+                    Status: <span className="font-semibold text-navy dark:text-white">{sop.status}</span> · Formal approval pending
                   </div>
                 </div>
               ))}

@@ -1,11 +1,14 @@
 import { useState, useEffect } from 'react';
-import { Menu, X, Download } from 'lucide-react';
-import type { RoutePath } from '../hooks/useHashRoute';
-import { CV_ASSET_PATH, CV_DOWNLOAD_FILENAME } from '../data/portfolio';
+import { Menu, X, Download, Sun, Moon } from 'lucide-react';
+import { usePortfolioContent } from '../context/ContentContext';
+import { sanitizeHref } from '../lib/security';
+import type { Theme } from '../hooks/useTheme';
 
 interface NavbarProps {
-  currentRoute: RoutePath;
-  onNavigate: (path: RoutePath, section?: string) => void;
+  isLanding: boolean;
+  theme: Theme;
+  onToggleTheme: () => void;
+  onNavigate: (path: string, section?: string) => void;
 }
 
 const NAV_LINKS = [
@@ -16,16 +19,19 @@ const NAV_LINKS = [
   { label: 'Contact', section: 'contact' },
 ];
 
-export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
+export function Navbar({ isLanding, theme, onToggleTheme, onNavigate }: NavbarProps) {
+  const { content } = usePortfolioContent();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string>('');
 
-  useEffect(() => {
-    setMobileOpen(false);
-  }, [currentRoute]);
+  const primaryCv = content.documents.find((d) => d.docKey === 'cv-scrum-master');
 
   useEffect(() => {
-    if (currentRoute !== '/') {
+    setMobileOpen(false);
+  }, [isLanding]);
+
+  useEffect(() => {
+    if (!isLanding) {
       setActiveSection('projects');
       return;
     }
@@ -55,7 +61,7 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
 
     elements.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
-  }, [currentRoute]);
+  }, [isLanding]);
 
   const handleLinkClick = (
     e: React.MouseEvent<HTMLAnchorElement>,
@@ -69,9 +75,9 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
 
   return (
     <header className="sticky top-0 z-40 bg-navy border-b border-white/10">
-      <div className="max-w-[1200px] mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-6">
+      <div className="max-w-[1200px] mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
         <a
-          href="#/"
+          href="/"
           onClick={(e) => {
             e.preventDefault();
             setMobileOpen(false);
@@ -80,7 +86,7 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
           }}
           className="text-base sm:text-[17px] font-semibold tracking-tight text-white hover:text-teal-accent whitespace-nowrap shrink-0"
         >
-          Gabriel Lamptey
+          {content.profile.shortName}
         </a>
 
         <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-6 lg:gap-7">
@@ -89,7 +95,7 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
             return (
               <a
                 key={item.section}
-                href={`#${item.section}`}
+                href={`/#${item.section}`}
                 onClick={(e) => handleLinkClick(e, item.section)}
                 aria-current={isActive ? 'location' : undefined}
                 className={`text-sm font-medium whitespace-nowrap shrink-0 py-1 border-b ${
@@ -104,19 +110,29 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
           })}
         </nav>
 
-        <div className="hidden md:flex items-center gap-3 shrink-0">
-          {CV_ASSET_PATH && (
+        <div className="hidden md:flex items-center gap-2.5 shrink-0">
+          <button
+            type="button"
+            onClick={onToggleTheme}
+            aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+            className="inline-flex items-center justify-center w-10 h-10 rounded-[10px] border border-white/20 text-slate-200 hover:border-teal-accent hover:text-teal-accent cursor-pointer shrink-0"
+          >
+            {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+          </button>
+
+          {primaryCv && (
             <a
-              href={CV_ASSET_PATH}
-              download={CV_DOWNLOAD_FILENAME}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-medium text-slate-200 hover:text-teal-accent whitespace-nowrap shrink-0"
+              href={sanitizeHref(primaryCv.fileUrl)}
+              download={primaryCv.downloadFilename}
+              className="inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-slate-200 hover:text-teal-accent whitespace-nowrap shrink-0"
             >
               <Download className="w-4 h-4 shrink-0" aria-hidden="true" />
               <span>Download CV</span>
             </a>
           )}
+
           <a
-            href="#contact"
+            href="/#contact"
             onClick={(e) => handleLinkClick(e, 'contact')}
             className="inline-flex items-center justify-center px-4 py-2 min-h-[40px] text-sm font-semibold rounded-[10px] bg-teal-accent text-navy hover:bg-[#56cfd6] whitespace-nowrap shrink-0"
           >
@@ -124,16 +140,27 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
           </a>
         </div>
 
-        <button
-          type="button"
-          onClick={() => setMobileOpen((prev) => !prev)}
-          aria-expanded={mobileOpen}
-          aria-controls="mobile-navigation"
-          aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
-          className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-[10px] text-slate-200 hover:text-white hover:bg-white/10 cursor-pointer"
-        >
-          {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-        </button>
+        <div className="md:hidden flex items-center gap-2">
+          <button
+            type="button"
+            onClick={onToggleTheme}
+            aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+            className="inline-flex items-center justify-center w-10 h-10 rounded-[10px] border border-white/20 text-slate-200 hover:border-teal-accent hover:text-teal-accent cursor-pointer"
+          >
+            {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-navigation"
+            aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+            className="inline-flex items-center justify-center w-11 h-11 rounded-[10px] text-slate-200 hover:text-white hover:bg-white/10 cursor-pointer"
+          >
+            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
+        </div>
       </div>
 
       {mobileOpen && (
@@ -148,7 +175,7 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
               return (
                 <li key={item.section}>
                   <a
-                    href={`#${item.section}`}
+                    href={`/#${item.section}`}
                     onClick={(e) => handleLinkClick(e, item.section)}
                     className={`flex items-center min-h-[44px] px-3 text-base font-medium rounded-[10px] ${
                       isActive
@@ -163,10 +190,10 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
             })}
           </ul>
           <div className="mt-3 pt-3 border-t border-white/10 flex flex-col gap-2">
-            {CV_ASSET_PATH && (
+            {primaryCv && (
               <a
-                href={CV_ASSET_PATH}
-                download={CV_DOWNLOAD_FILENAME}
+                href={sanitizeHref(primaryCv.fileUrl)}
+                download={primaryCv.downloadFilename}
                 className="flex items-center justify-center gap-2 min-h-[44px] w-full px-4 text-sm font-semibold rounded-[10px] border border-white/25 text-white hover:border-teal-accent hover:text-teal-accent"
               >
                 <Download className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -174,7 +201,7 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
               </a>
             )}
             <a
-              href="#contact"
+              href="/#contact"
               onClick={(e) => handleLinkClick(e, 'contact')}
               className="flex items-center justify-center min-h-[44px] w-full px-4 text-sm font-semibold rounded-[10px] bg-teal-accent text-navy hover:bg-[#56cfd6]"
             >
