@@ -13,6 +13,15 @@ const VALID_ROUTES = new Set<RoutePath>([
   '/projects/summitworks',
 ]);
 
+const KNOWN_SECTIONS = [
+  'about',
+  'deliver',
+  'experience',
+  'projects',
+  'tools',
+  'contact',
+];
+
 function parseHash(): { path: RoutePath; section?: string } {
   const raw = window.location.hash.replace(/^#/, '');
   if (!raw || raw === '/') {
@@ -23,14 +32,23 @@ function parseHash(): { path: RoutePath; section?: string } {
     return { path: raw as RoutePath };
   }
 
-  // Handle section links like #about, #projects, or #/about
   const normalized = raw.startsWith('/') ? raw.slice(1) : raw;
-  const knownSections = ['about', 'experience', 'projects', 'tools', 'contact'];
-  if (knownSections.includes(normalized)) {
+  if (KNOWN_SECTIONS.includes(normalized)) {
     return { path: '/', section: normalized };
   }
 
   return { path: '/' };
+}
+
+function jumpToSection(section?: string) {
+  if (section) {
+    const el = document.getElementById(section);
+    if (el) {
+      el.scrollIntoView({ behavior: 'auto', block: 'start' });
+      return;
+    }
+  }
+  window.scrollTo({ top: 0, behavior: 'auto' });
 }
 
 export function useHashRoute() {
@@ -42,12 +60,7 @@ export function useHashRoute() {
       window.location.hash = nextHash;
     } else {
       setRoute(path);
-      if (section) {
-        const el = document.getElementById(section);
-        el?.scrollIntoView({ behavior: 'smooth' });
-      } else {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
+      jumpToSection(section);
     }
   }, []);
 
@@ -55,24 +68,12 @@ export function useHashRoute() {
     const handleHashChange = () => {
       const parsed = parseHash();
       setRoute(parsed.path);
-      if (parsed.section) {
-        requestAnimationFrame(() => {
-          const el = document.getElementById(parsed.section!);
-          if (el) {
-            el.scrollIntoView({ behavior: 'smooth' });
-          }
-        });
-      } else {
-        window.scrollTo({ top: 0, behavior: 'auto' });
-      }
+      requestAnimationFrame(() => jumpToSection(parsed.section));
     };
 
-    // Normalize initial hash cleanly if a section anchor is already present
     const initial = parseHash();
     if (initial.section) {
-      requestAnimationFrame(() => {
-        document.getElementById(initial.section!)?.scrollIntoView({ behavior: 'auto' });
-      });
+      requestAnimationFrame(() => jumpToSection(initial.section));
     }
 
     window.addEventListener('hashchange', handleHashChange);

@@ -16,7 +16,7 @@
 
 @layer base {
   html {
-    scroll-behavior: smooth;
+    scroll-behavior: auto;
     font-family: var(--font-sans);
     background-color: #ffffff;
     color: #0e1424;
@@ -33,23 +33,6 @@
     outline: 2px solid #3fc1c9;
     outline-offset: 2px;
   }
-
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
-    *,
-    *::before,
-    *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
-    }
-    .marquee-track {
-      animation: none !important;
-      transform: none !important;
-    }
-  }
 }
 
 .tabular-nums {
@@ -58,59 +41,4 @@
 
 .text-balance {
   text-wrap: balance;
-}
-
-@keyframes marquee-scroll {
-  0% {
-    transform: translate3d(0, 0, 0);
-  }
-  100% {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
-.marquee-track {
-  display: flex;
-  width: max-content;
-  animation: marquee-scroll 34s linear infinite;
-  will-change: transform;
-}
-
-.marquee-wrapper:hover .marquee-track,
-.marquee-wrapper:focus-within .marquee-track {
-  animation-play-state: paused;
-}
-
-@keyframes hero-glow-drift {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) scale(1);
-    opacity: 0.24;
-  }
-  50% {
-    transform: translate3d(28px, -18px, 0) scale(1.08);
-    opacity: 0.34;
-  }
-}
-
-@keyframes hero-glow-drift-alt {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) scale(1);
-    opacity: 0.16;
-  }
-  50% {
-    transform: translate3d(-24px, 16px, 0) scale(1.06);
-    opacity: 0.26;
-  }
-}
-
-.hero-glow-primary {
-  animation: hero-glow-drift 16s ease-in-out infinite;
-  will-change: transform, opacity;
-}
-
-.hero-glow-secondary {
-  animation: hero-glow-drift-alt 20s ease-in-out infinite;
-  will-change: transform, opacity;
 }

@@ -11,7 +11,7 @@ export function ToolTile({ name, logo, fallbackInitials, color }: ToolTileProps)
   const [failed, setFailed] = useState(false);
 
   return (
-    <div className="bg-white rounded-xl border border-slate-200/80 shadow-[0_1px_3px_rgba(14,20,36,0.04)] p-6 flex flex-col items-center justify-center gap-3.5 text-center transition-shadow duration-200 hover:shadow-[0_6px_18px_rgba(14,20,36,0.06)]">
+    <div className="bg-white rounded-xl border border-slate-200 p-6 flex flex-col items-center justify-center gap-3.5 text-center">
       <div className="w-11 h-11 flex items-center justify-center">
         {failed ? (
           <span

@@ -64,7 +64,7 @@ export function LightboxModal({
         <button
           type="button"
           onClick={onClose}
-          className="inline-flex items-center justify-center w-11 h-11 rounded-[10px] bg-navy-card text-white hover:bg-white/15 border border-white/15 transition-colors cursor-pointer"
+          className="inline-flex items-center justify-center w-11 h-11 rounded-[10px] bg-navy-card text-white hover:bg-white/15 border border-white/15 cursor-pointer"
           aria-label="Close screenshot viewer"
         >
           <X className="w-5 h-5" />
@@ -80,7 +80,7 @@ export function LightboxModal({
           <button
             type="button"
             onClick={() => onNavigate((activeIndex - 1 + items.length) % items.length)}
-            className="hidden sm:inline-flex items-center justify-center w-11 h-11 rounded-[10px] bg-navy-card text-white hover:bg-white/15 border border-white/15 transition-colors shrink-0 mr-4 cursor-pointer"
+            className="hidden sm:inline-flex items-center justify-center w-11 h-11 rounded-[10px] bg-navy-card text-white hover:bg-white/15 border border-white/15 shrink-0 mr-4 cursor-pointer"
             aria-label="Previous screenshot"
           >
             <ChevronLeft className="w-5 h-5" />
@@ -99,7 +99,7 @@ export function LightboxModal({
           <button
             type="button"
             onClick={() => onNavigate((activeIndex + 1) % items.length)}
-            className="hidden sm:inline-flex items-center justify-center w-11 h-11 rounded-[10px] bg-navy-card text-white hover:bg-white/15 border border-white/15 transition-colors shrink-0 ml-4 cursor-pointer"
+            className="hidden sm:inline-flex items-center justify-center w-11 h-11 rounded-[10px] bg-navy-card text-white hover:bg-white/15 border border-white/15 shrink-0 ml-4 cursor-pointer"
             aria-label="Next screenshot"
           >
             <ChevronRight className="w-5 h-5" />

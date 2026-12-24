@@ -58,7 +58,7 @@ export function ProjectShell({
                 e.preventDefault();
                 onNavigate('/', 'projects');
               }}
-              className="inline-flex items-center gap-2 text-sm font-medium text-teal-accent hover:text-white transition-colors"
+              className="inline-flex items-center gap-2 text-sm font-medium text-teal-accent hover:text-white"
             >
               <ArrowLeft className="w-4 h-4" aria-hidden="true" />
               <span>Back to projects</span>
@@ -68,7 +68,7 @@ export function ProjectShell({
               <a
                 href={project.caseStudyPdf.url}
                 download={project.caseStudyPdf.filename}
-                className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[42px] rounded-[10px] bg-teal-accent text-navy text-sm font-semibold hover:bg-[#56cfd6] transition-colors whitespace-nowrap"
+                className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[42px] rounded-[10px] bg-teal-accent text-navy text-sm font-semibold hover:bg-[#56cfd6] whitespace-nowrap"
               >
                 <Download className="w-4 h-4" aria-hidden="true" />
                 <span>Download case study (PDF)</span>
@@ -273,10 +273,10 @@ export function ProjectShell({
                 e.preventDefault();
                 onNavigate(prevProject.route);
               }}
-              className="group bg-surface-muted/60 hover:bg-surface-muted border border-slate-200 rounded-xl p-5 flex items-center gap-4 transition-colors"
+              className="group bg-surface-muted/60 hover:bg-surface-muted border border-slate-200 rounded-xl p-5 flex items-center gap-4"
             >
               <ArrowLeft
-                className="w-5 h-5 text-teal-text shrink-0 transition-transform duration-200 group-hover:-translate-x-0.5"
+                className="w-5 h-5 text-teal-text shrink-0"
                 aria-hidden="true"
               />
               <div className="min-w-0">
@@ -293,7 +293,7 @@ export function ProjectShell({
                 e.preventDefault();
                 onNavigate(nextProject.route);
               }}
-              className="group bg-surface-muted/60 hover:bg-surface-muted border border-slate-200 rounded-xl p-5 flex items-center justify-end gap-4 text-right transition-colors"
+              className="group bg-surface-muted/60 hover:bg-surface-muted border border-slate-200 rounded-xl p-5 flex items-center justify-end gap-4 text-right"
             >
               <div className="min-w-0">
                 <div className="text-xs text-slate-secondary">Next project</div>
@@ -302,7 +302,7 @@ export function ProjectShell({
                 </div>
               </div>
               <ArrowRight
-                className="w-5 h-5 text-teal-text shrink-0 transition-transform duration-200 group-hover:translate-x-0.5"
+                className="w-5 h-5 text-teal-text shrink-0"
                 aria-hidden="true"
               />
             </a>

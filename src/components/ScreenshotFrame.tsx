@@ -20,11 +20,11 @@ export function ScreenshotFrame({ item, onOpen, compact = false }: ScreenshotFra
           src={item.src}
           alt={item.alt}
           loading="lazy"
-          className={`w-full h-auto object-contain block transition-opacity duration-200 group-hover:opacity-95 ${
+          className={`w-full h-auto object-contain block group-hover:opacity-95 ${
             compact ? 'max-h-[420px] mx-auto' : ''
           }`}
         />
-        <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md bg-navy/90 text-white text-xs font-medium border border-white/15 opacity-90 group-hover:opacity-100 transition-opacity">
+        <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md bg-navy/90 text-white text-xs font-medium border border-white/15 opacity-90 group-hover:opacity-100">
           <Maximize2 className="w-3.5 h-3.5 text-teal-accent" aria-hidden="true" />
           <span>Expand</span>
         </span>

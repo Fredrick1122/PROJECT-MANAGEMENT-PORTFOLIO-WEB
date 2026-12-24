@@ -89,12 +89,6 @@ export interface ProjectSummary {
   };
 }
 
-export const HERO_FIGURES = [
-  { value: 5, suffix: '', label: 'Years in project management' },
-  { value: 3, suffix: '', label: 'Portfolio projects' },
-  { value: 25, prefix: 'Up to ', suffix: '', label: 'Typical team size (10–25)' },
-];
-
 export const DELIVERY_STEPS = [
   {
     step: '01',
