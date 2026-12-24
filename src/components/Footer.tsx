@@ -1,0 +1,106 @@
+import { Mail, Phone, MapPin, ArrowUpRight, Download } from 'lucide-react';
+import {
+  PROFILE,
+  CV_ASSET_PATH,
+  CV_DOWNLOAD_FILENAME,
+} from '../data/portfolio';
+import { DownloadPortfolioButton } from './MotionPrimitives';
+
+export function Footer() {
+  return (
+    <footer id="contact" className="bg-navy text-white border-t border-white/10 scroll-mt-16">
+      <div className="max-w-[1200px] mx-auto px-5 sm:px-8 py-16 sm:py-20">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          <div className="lg:col-span-5">
+            <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-white text-balance">
+              Get in touch
+            </h2>
+            <p className="mt-4 text-base text-slate-300 leading-relaxed max-w-[46ch]">
+              Available for Project Manager, IT Project Manager, Technical Project Manager, Digital Project Manager, and Scrum Master opportunities, as well as consulting inquiries.
+            </p>
+            <div className="mt-6 flex items-start gap-2.5 text-sm text-slate-300">
+              <MapPin className="w-4 h-4 text-teal-accent shrink-0 mt-0.5" aria-hidden="true" />
+              <span>{PROFILE.contact.location}</span>
+            </div>
+
+            <div className="mt-7 flex flex-wrap items-start gap-3">
+              <DownloadPortfolioButton variant="footer" />
+              {CV_ASSET_PATH && (
+                <a
+                  href={CV_ASSET_PATH}
+                  download={CV_DOWNLOAD_FILENAME}
+                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-[10px] border border-white/25 text-white text-sm font-semibold hover:border-teal-accent hover:text-teal-accent transition-colors whitespace-nowrap"
+                >
+                  <Download className="w-4 h-4" aria-hidden="true" />
+                  <span>Download CV</span>
+                </a>
+              )}
+            </div>
+          </div>
+
+          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <a
+              href={`mailto:${PROFILE.contact.email}`}
+              className="group bg-navy-card border border-white/10 rounded-xl p-5 hover:border-teal-accent/60 transition-colors flex flex-col justify-between min-h-[112px]"
+            >
+              <div className="flex items-center justify-between">
+                <Mail className="w-5 h-5 text-teal-accent" aria-hidden="true" />
+                <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-teal-accent transition-colors" aria-hidden="true" />
+              </div>
+              <div className="mt-4">
+                <div className="text-xs text-slate-400">Email</div>
+                <div className="text-sm font-medium text-white break-all mt-0.5">
+                  {PROFILE.contact.email}
+                </div>
+              </div>
+            </a>
+
+            <a
+              href={PROFILE.contact.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group bg-navy-card border border-white/10 rounded-xl p-5 hover:border-teal-accent/60 transition-colors flex flex-col justify-between min-h-[112px]"
+            >
+              <div className="flex items-center justify-between">
+                <span className="text-sm font-bold text-teal-accent tracking-tight" aria-hidden="true">in</span>
+                <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-teal-accent transition-colors" aria-hidden="true" />
+              </div>
+              <div className="mt-4">
+                <div className="text-xs text-slate-400">LinkedIn</div>
+                <div className="text-sm font-medium text-white mt-0.5">
+                  linkedin.com/in/gabriel-lamptey
+                </div>
+              </div>
+            </a>
+
+            {PROFILE.contact.phones.map((phone, idx) => (
+              <a
+                key={phone.href}
+                href={phone.href}
+                className="group bg-navy-card border border-white/10 rounded-xl p-5 hover:border-teal-accent/60 transition-colors flex flex-col justify-between min-h-[104px]"
+              >
+                <div className="flex items-center justify-between">
+                  <Phone className="w-5 h-5 text-teal-accent" aria-hidden="true" />
+                  <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-teal-accent transition-colors" aria-hidden="true" />
+                </div>
+                <div className="mt-4">
+                  <div className="text-xs text-slate-400">
+                    {idx === 0 ? 'Phone (Primary)' : 'Phone (Alternative)'}
+                  </div>
+                  <div className="text-sm font-medium text-white tabular-nums mt-0.5">
+                    {phone.display}
+                  </div>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+
+        <div className="mt-14 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-400">
+          <p>© {new Date().getFullYear()} {PROFILE.fullName}. All rights reserved.</p>
+          <p>Portfolio site · Static presentation, no external tracking or forms.</p>
+        </div>
+      </div>
+    </footer>
+  );
+}
