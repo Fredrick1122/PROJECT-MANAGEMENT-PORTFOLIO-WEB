@@ -32,8 +32,8 @@ export function DownloadPortfolioButton({
 
   const buttonStyles =
     variant === 'hero'
-      ? 'inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-[10px] bg-transparent text-white text-sm font-semibold border border-white/25 hover:border-teal-accent hover:text-teal-accent disabled:opacity-70 disabled:cursor-wait whitespace-nowrap cursor-pointer'
-      : 'inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-[10px] bg-teal-accent text-navy text-sm font-semibold hover:bg-[#56cfd6] disabled:opacity-70 disabled:cursor-wait whitespace-nowrap cursor-pointer';
+      ? 'inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-[10px] bg-transparent text-bg text-sm font-semibold border border-[#E0E3F5]/25 hover:border-secondary hover:text-secondary disabled:opacity-70 disabled:cursor-wait whitespace-nowrap cursor-pointer'
+      : 'inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-[10px] bg-primary text-white text-sm font-semibold hover:bg-primary-hover disabled:opacity-70 disabled:cursor-wait whitespace-nowrap cursor-pointer';
 
   return (
     <div className={`inline-flex flex-col items-start gap-1.5 ${className}`}>
@@ -48,7 +48,7 @@ export function DownloadPortfolioButton({
         <span>{loading ? 'Preparing PDF…' : 'Download portfolio (PDF)'}</span>
       </button>
       {error && (
-        <p role="alert" className="text-xs text-amber-accent">
+        <p role="alert" className="text-xs text-highlight">
           {error}
         </p>
       )}

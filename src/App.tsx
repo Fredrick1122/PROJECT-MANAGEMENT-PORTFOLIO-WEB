@@ -58,12 +58,12 @@ function AppShell() {
       // Never expose unpublished/draft or missing projects
       if (idx === -1) {
         return (
-          <main className="bg-white flex-1 flex items-center">
+          <main className="bg-bg flex-1 flex items-center">
             <div className="max-w-[1200px] mx-auto px-5 sm:px-8 py-20 text-center">
-              <h1 className="text-2xl sm:text-3xl font-bold text-navy">
+              <h1 className="text-2xl sm:text-3xl font-bold text-ink">
                 Project not found
               </h1>
-              <p className="mt-3 text-base text-slate-secondary max-w-md mx-auto">
+              <p className="mt-3 text-base text-ink-muted max-w-md mx-auto">
                 The project page you requested is unavailable or has been removed.
               </p>
               <a
@@ -72,7 +72,7 @@ function AppShell() {
                   e.preventDefault();
                   navigate('/', 'projects');
                 }}
-                className="mt-8 inline-flex items-center gap-2 px-5 py-2.5 min-h-[44px] rounded-[10px] bg-teal-accent text-navy text-sm font-semibold hover:bg-[#56cfd6]"
+                className="mt-8 inline-flex items-center gap-2 px-5 py-2.5 min-h-[44px] rounded-[10px] bg-primary text-white text-sm font-semibold hover:bg-primary-hover"
               >
                 <ArrowLeft className="w-4 h-4" aria-hidden="true" />
                 <span>Back to projects</span>
@@ -117,10 +117,10 @@ function AppShell() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-navy overflow-x-hidden">
+    <div className="min-h-screen flex flex-col bg-bg text-ink overflow-x-hidden">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-teal-accent focus:text-navy focus:font-semibold"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-primary focus:text-white focus:font-semibold"
       >
         Skip to main content
       </a>

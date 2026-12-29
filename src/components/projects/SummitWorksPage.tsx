@@ -56,19 +56,19 @@ export function SummitWorksPage({ onNavigate }: SummitWorksPageProps) {
     >
       <div className="space-y-14">
         {/* Notice that no summit screenshots were attached */}
-        <div className="bg-white border border-slate-200 rounded-xl p-5 flex items-start gap-3 text-sm text-slate-700 leading-relaxed">
-          <Info className="w-5 h-5 text-teal-text shrink-0 mt-0.5" aria-hidden="true" />
+        <div className="bg-surface border border-border rounded-xl p-5 flex items-start gap-3 text-sm text-[#282B54] leading-relaxed">
+          <Info className="w-5 h-5 text-primary shrink-0 mt-0.5" aria-hidden="true" />
           <p>
-            No SummitWorks screenshot files (<code className="text-xs bg-surface-muted px-1.5 py-0.5 rounded">summit-*.jpg</code>) were attached. Rather than fabricating a Gantt chart, milestone names, individual risks, or budget lines, this page presents the verified scope and planning sequence directly from the case study record.
+            No SummitWorks screenshot files (<code className="text-xs bg-bg border border-border px-1.5 py-0.5 rounded text-ink">summit-*.jpg</code>) were attached. Rather than fabricating a Gantt chart, milestone names, individual risks, or budget lines, this page presents the verified scope and planning sequence directly from the case study record.
           </p>
         </div>
 
         {/* Scope Icon Cards */}
         <div>
-          <h3 className="text-lg sm:text-xl font-bold text-navy">
+          <h3 className="text-lg sm:text-xl font-bold text-ink">
             Project scope
           </h3>
-          <p className="mt-2 text-sm sm:text-[15px] text-slate-secondary max-w-[65ch]">
+          <p className="mt-2 text-sm sm:text-[15px] text-ink-muted max-w-[65ch]">
             Eight planning workstream components documented for the March 25, 2027 conference in Accra.
           </p>
 
@@ -78,12 +78,12 @@ export function SummitWorksPage({ onNavigate }: SummitWorksPageProps) {
               return (
                 <div
                   key={item.key}
-                  className="bg-white rounded-xl border border-slate-200 p-5 flex items-center gap-3.5"
+                  className="bg-surface rounded-xl border border-border p-5 flex items-center gap-3.5"
                 >
-                  <div className="w-10 h-10 rounded-lg bg-surface-muted flex items-center justify-center shrink-0">
-                    <Icon className="w-5 h-5 text-teal-text" aria-hidden="true" />
+                  <div className="w-10 h-10 rounded-lg bg-bg border border-border flex items-center justify-center shrink-0">
+                    <Icon className="w-5 h-5 text-primary" aria-hidden="true" />
                   </div>
-                  <div className="text-sm font-semibold text-navy leading-snug">
+                  <div className="text-sm font-semibold text-ink leading-snug">
                     {item.title}
                   </div>
                 </div>
@@ -94,35 +94,35 @@ export function SummitWorksPage({ onNavigate }: SummitWorksPageProps) {
 
         {/* Actions Process Graphic */}
         <div>
-          <h3 className="text-lg sm:text-xl font-bold text-navy">
+          <h3 className="text-lg sm:text-xl font-bold text-ink">
             Key planning actions
           </h3>
-          <p className="mt-2 text-sm sm:text-[15px] text-slate-secondary max-w-[65ch]">
+          <p className="mt-2 text-sm sm:text-[15px] text-ink-muted max-w-[65ch]">
             Five core actions taken to bring schedule, dependencies, risks, and dashboards into one ClickUp project plan.
           </p>
 
-          <div className="mt-6 bg-navy rounded-xl p-6 sm:p-7 border border-white/10">
+          <div className="mt-6 bg-ink rounded-xl p-6 sm:p-7 border border-[#E0E3F5]/15">
             <div className="grid grid-cols-1 md:grid-cols-5 gap-4 items-stretch">
               {PROJECT_SUMMIT.actionSteps.map((action, idx) => (
                 <div
                   key={action.step}
-                  className="bg-navy-card border border-white/10 rounded-[10px] p-4 flex flex-col justify-between"
+                  className="bg-navy-card border border-[#E0E3F5]/15 rounded-[10px] p-4 flex flex-col justify-between"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span
-                      className="w-7 h-7 rounded-full bg-purple-accent text-white text-xs font-semibold flex items-center justify-center tabular-nums"
+                      className="w-7 h-7 rounded-full bg-primary text-white text-xs font-semibold flex items-center justify-center tabular-nums"
                       aria-hidden="true"
                     >
                       {action.step}
                     </span>
                     {idx < PROJECT_SUMMIT.actionSteps.length - 1 && (
                       <ArrowRight
-                        className="hidden md:block w-4 h-4 text-teal-accent shrink-0"
+                        className="hidden md:block w-4 h-4 text-secondary shrink-0"
                         aria-hidden="true"
                       />
                     )}
                   </div>
-                  <p className="mt-4 text-sm font-medium text-white leading-snug">
+                  <p className="mt-4 text-sm font-medium text-bg leading-snug">
                     {action.label}
                   </p>
                 </div>

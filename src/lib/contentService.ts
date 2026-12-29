@@ -214,7 +214,7 @@ export async function loadPublishedContent(): Promise<PortfolioContent | null> {
             name: String(r.name),
             logoUrl: sanitizeImageSrc(String(r.logo_url || '')),
             fallbackInitials: String(r.fallback_initials || 'PM'),
-            color: /^#[0-9A-Fa-f]{6}$/.test(String(r.color || '')) ? String(r.color) : '#0E1424',
+            color: /^#[0-9A-Fa-f]{6}$/.test(String(r.color || '')) ? String(r.color) : '#14163A',
           }))
         : FALLBACK_CONTENT.tools;
 
@@ -327,7 +327,7 @@ export async function adminLoadAllContent(): Promise<PortfolioContent> {
       name: String(r.name),
       logoUrl: sanitizeImageSrc(String(r.logo_url || '')),
       fallbackInitials: String(r.fallback_initials || 'PM'),
-      color: /^#[0-9A-Fa-f]{6}$/.test(String(r.color || '')) ? String(r.color) : '#0E1424',
+      color: /^#[0-9A-Fa-f]{6}$/.test(String(r.color || '')) ? String(r.color) : '#14163A',
     })),
     documents: (docsRes.data ?? []).map((r) => ({
       id: String(r.id),
@@ -483,7 +483,7 @@ export async function adminSaveTools(items: ToolItem[]) {
       name: tool.name.trim(),
       logo_url: sanitizeImageSrc(tool.logoUrl),
       fallback_initials: tool.fallbackInitials.trim().slice(0, 4) || 'PM',
-      color: /^#[0-9A-Fa-f]{6}$/.test(tool.color) ? tool.color : '#0E1424',
+      color: /^#[0-9A-Fa-f]{6}$/.test(tool.color) ? tool.color : '#14163A',
     }))
   );
   if (error) throw new Error(error.message);

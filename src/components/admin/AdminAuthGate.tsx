@@ -308,46 +308,50 @@ export function AdminAuthGate({
   };
 
   return (
-    <div className="min-h-screen bg-surface-muted text-navy flex flex-col">
-      <header className="bg-navy border-b border-white/10">
+    <div className="min-h-screen bg-bg text-ink flex flex-col">
+      <header className="relative bg-ink border-b border-[#E0E3F5]/15">
         <div className="max-w-[1200px] mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
           <button
             type="button"
             onClick={onNavigateHome}
-            className="inline-flex items-center gap-2 text-sm font-medium text-teal-accent hover:text-white cursor-pointer"
+            className="inline-flex items-center gap-2 text-sm font-medium text-secondary hover:text-white cursor-pointer"
           >
             <ArrowLeft className="w-4 h-4 shrink-0" aria-hidden="true" />
             <span>Back to portfolio</span>
           </button>
         </div>
+        <div
+          className="absolute inset-x-0 bottom-0 h-[3px] bg-gradient-to-r from-[#4F46E5] to-[#06B6D4]"
+          aria-hidden="true"
+        />
       </header>
 
       <main className="flex-1 flex items-center justify-center px-5 py-12">
-        <div className="w-full max-w-[440px] bg-white border border-slate-200 rounded-xl p-6 sm:p-8">
-          <div className="flex items-center gap-2.5 text-teal-text text-xs font-semibold uppercase tracking-wider">
+        <div className="w-full max-w-[440px] bg-surface border border-border rounded-xl p-6 sm:p-8">
+          <div className="flex items-center gap-2.5 text-primary text-xs font-semibold uppercase tracking-wider">
             <Lock className="w-4 h-4 shrink-0" aria-hidden="true" />
             <span>Portfolio Admin</span>
           </div>
 
           {stage === 'checking' && (
-            <div className="py-10 text-center text-sm text-slate-secondary">
+            <div className="py-10 text-center text-sm text-ink-muted">
               Checking session security…
             </div>
           )}
 
           {stage === 'unconfigured' && (
             <div className="mt-4 space-y-4">
-              <h1 className="text-2xl font-bold tracking-tight text-navy">
+              <h1 className="text-2xl font-bold tracking-tight text-ink">
                 Supabase setup required
               </h1>
-              <p className="text-sm text-slate-secondary leading-relaxed">
+              <p className="text-sm text-ink-muted leading-relaxed">
                 Admin authentication requires <span className="font-mono text-xs">VITE_SUPABASE_URL</span> and{' '}
                 <span className="font-mono text-xs">VITE_SUPABASE_ANON_KEY</span> to be configured in your environment variables, plus the SQL migration and authorized admin users in Supabase.
               </p>
               <button
                 type="button"
                 onClick={onNavigateHome}
-                className="w-full inline-flex items-center justify-center px-5 py-2.5 min-h-[44px] rounded-[10px] bg-teal-accent text-navy text-sm font-semibold hover:bg-[#56cfd6] cursor-pointer"
+                className="w-full inline-flex items-center justify-center px-5 py-2.5 min-h-[44px] rounded-[10px] bg-primary text-white text-sm font-semibold hover:bg-primary-hover cursor-pointer"
               >
                 Return to public portfolio
               </button>
@@ -367,9 +371,9 @@ export function AdminAuthGate({
           {notice && (
             <div
               role="status"
-              className="mt-4 flex items-start gap-2.5 rounded-[10px] border border-teal-text/30 bg-surface-muted px-3.5 py-3 text-sm text-navy"
+              className="mt-4 flex items-start gap-2.5 rounded-[10px] border border-primary/30 bg-bg px-3.5 py-3 text-sm text-ink"
             >
-              <CheckCircle2 className="w-4 h-4 text-teal-text shrink-0 mt-0.5" aria-hidden="true" />
+              <CheckCircle2 className="w-4 h-4 text-primary shrink-0 mt-0.5" aria-hidden="true" />
               <span>{notice}</span>
             </div>
           )}
@@ -377,16 +381,16 @@ export function AdminAuthGate({
           {stage === 'login' && (
             <form onSubmit={handleSignIn} className="mt-5 space-y-4" noValidate>
               <div>
-                <h1 className="text-2xl font-bold tracking-tight text-navy">
+                <h1 className="text-2xl font-bold tracking-tight text-ink">
                   Sign in
                 </h1>
-                <p className="mt-1.5 text-sm text-slate-secondary">
+                <p className="mt-1.5 text-sm text-ink-muted">
                   Restricted to authorized portfolio administrators. Two-factor authentication is required.
                 </p>
               </div>
 
               <div>
-                <label htmlFor="admin-email" className="block text-sm font-medium text-navy mb-1.5">
+                <label htmlFor="admin-email" className="block text-sm font-medium text-ink mb-1.5">
                   Email
                 </label>
                 <input
@@ -396,12 +400,12 @@ export function AdminAuthGate({
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full px-3.5 py-2.5 min-h-[44px] rounded-[10px] border border-slate-300 bg-white text-navy text-sm focus-visible:outline-2 focus-visible:outline-teal-accent"
+                  className="w-full px-3.5 py-2.5 min-h-[44px] rounded-[10px] border border-border bg-surface text-ink text-sm focus-visible:border-primary focus-visible:outline-2 focus-visible:outline-primary/25"
                 />
               </div>
 
               <div>
-                <label htmlFor="admin-password" className="block text-sm font-medium text-navy mb-1.5">
+                <label htmlFor="admin-password" className="block text-sm font-medium text-ink mb-1.5">
                   Password
                 </label>
                 <input
@@ -411,14 +415,14 @@ export function AdminAuthGate({
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full px-3.5 py-2.5 min-h-[44px] rounded-[10px] border border-slate-300 bg-white text-navy text-sm focus-visible:outline-2 focus-visible:outline-teal-accent"
+                  className="w-full px-3.5 py-2.5 min-h-[44px] rounded-[10px] border border-border bg-surface text-ink text-sm focus-visible:border-primary focus-visible:outline-2 focus-visible:outline-primary/25"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={busy}
-                className="w-full inline-flex items-center justify-center px-5 py-2.5 min-h-[44px] rounded-[10px] bg-teal-accent text-navy text-sm font-semibold hover:bg-[#56cfd6] disabled:opacity-60 cursor-pointer"
+                className="w-full inline-flex items-center justify-center px-5 py-2.5 min-h-[44px] rounded-[10px] bg-primary text-white text-sm font-semibold hover:bg-primary-hover disabled:opacity-60 cursor-pointer"
               >
                 {busy ? 'Signing in…' : 'Sign in'}
               </button>
@@ -430,7 +434,7 @@ export function AdminAuthGate({
                   setNotice(null);
                   setStage('reset-request');
                 }}
-                className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-[10px] border border-slate-300 text-navy text-sm font-semibold hover:border-teal-text hover:text-teal-text cursor-pointer"
+                className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-[10px] border border-border text-ink text-sm font-semibold hover:border-primary hover:text-primary cursor-pointer"
               >
                 <KeyRound className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>Set or reset password</span>
@@ -441,16 +445,16 @@ export function AdminAuthGate({
           {stage === 'reset-request' && (
             <form onSubmit={handleResetRequest} className="mt-5 space-y-4" noValidate>
               <div>
-                <h1 className="text-2xl font-bold tracking-tight text-navy">
+                <h1 className="text-2xl font-bold tracking-tight text-ink">
                   Set or reset password
                 </h1>
-                <p className="mt-1.5 text-sm text-slate-secondary">
+                <p className="mt-1.5 text-sm text-ink-muted">
                   Enter the admin email to receive a one-time link to set a new password.
                 </p>
               </div>
 
               <div>
-                <label htmlFor="reset-email" className="block text-sm font-medium text-navy mb-1.5">
+                <label htmlFor="reset-email" className="block text-sm font-medium text-ink mb-1.5">
                   Email
                 </label>
                 <input
@@ -460,14 +464,14 @@ export function AdminAuthGate({
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full px-3.5 py-2.5 min-h-[44px] rounded-[10px] border border-slate-300 bg-white text-navy text-sm focus-visible:outline-2 focus-visible:outline-teal-accent"
+                  className="w-full px-3.5 py-2.5 min-h-[44px] rounded-[10px] border border-border bg-surface text-ink text-sm focus-visible:border-primary focus-visible:outline-2 focus-visible:outline-primary/25"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={busy}
-                className="w-full inline-flex items-center justify-center px-5 py-2.5 min-h-[44px] rounded-[10px] bg-teal-accent text-navy text-sm font-semibold hover:bg-[#56cfd6] disabled:opacity-60 cursor-pointer"
+                className="w-full inline-flex items-center justify-center px-5 py-2.5 min-h-[44px] rounded-[10px] bg-primary text-white text-sm font-semibold hover:bg-primary-hover disabled:opacity-60 cursor-pointer"
               >
                 {busy ? 'Sending link…' : 'Send setup / reset link'}
               </button>
@@ -479,7 +483,7 @@ export function AdminAuthGate({
                   setNotice(null);
                   setStage('login');
                 }}
-                className="w-full text-sm font-medium text-teal-text hover:underline py-2 cursor-pointer"
+                className="w-full text-sm font-medium text-primary hover:text-primary-hover hover:underline py-2 cursor-pointer"
               >
                 Back to sign in
               </button>
@@ -489,16 +493,16 @@ export function AdminAuthGate({
           {stage === 'reset-password' && (
             <form onSubmit={handleSetNewPassword} className="mt-5 space-y-4" noValidate>
               <div>
-                <h1 className="text-2xl font-bold tracking-tight text-navy">
+                <h1 className="text-2xl font-bold tracking-tight text-ink">
                   Choose a new password
                 </h1>
-                <p className="mt-1.5 text-sm text-slate-secondary">
+                <p className="mt-1.5 text-sm text-ink-muted">
                   Use at least 12 characters with an uppercase letter, lowercase letter, number, and symbol.
                 </p>
               </div>
 
               <div>
-                <label htmlFor="new-password" className="block text-sm font-medium text-navy mb-1.5">
+                <label htmlFor="new-password" className="block text-sm font-medium text-ink mb-1.5">
                   New password
                 </label>
                 <input
@@ -508,12 +512,12 @@ export function AdminAuthGate({
                   required
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
-                  className="w-full px-3.5 py-2.5 min-h-[44px] rounded-[10px] border border-slate-300 bg-white text-navy text-sm"
+                  className="w-full px-3.5 py-2.5 min-h-[44px] rounded-[10px] border border-border bg-surface text-ink text-sm focus-visible:border-primary focus-visible:outline-2 focus-visible:outline-primary/25"
                 />
               </div>
 
               <div>
-                <label htmlFor="confirm-password" className="block text-sm font-medium text-navy mb-1.5">
+                <label htmlFor="confirm-password" className="block text-sm font-medium text-ink mb-1.5">
                   Confirm new password
                 </label>
                 <input
@@ -523,14 +527,14 @@ export function AdminAuthGate({
                   required
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
-                  className="w-full px-3.5 py-2.5 min-h-[44px] rounded-[10px] border border-slate-300 bg-white text-navy text-sm"
+                  className="w-full px-3.5 py-2.5 min-h-[44px] rounded-[10px] border border-border bg-surface text-ink text-sm focus-visible:border-primary focus-visible:outline-2 focus-visible:outline-primary/25"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={busy}
-                className="w-full inline-flex items-center justify-center px-5 py-2.5 min-h-[44px] rounded-[10px] bg-teal-accent text-navy text-sm font-semibold hover:bg-[#56cfd6] disabled:opacity-60 cursor-pointer"
+                className="w-full inline-flex items-center justify-center px-5 py-2.5 min-h-[44px] rounded-[10px] bg-primary text-white text-sm font-semibold hover:bg-primary-hover disabled:opacity-60 cursor-pointer"
               >
                 {busy ? 'Saving password…' : 'Save new password'}
               </button>
@@ -544,16 +548,16 @@ export function AdminAuthGate({
               noValidate
             >
               <div>
-                <h1 className="text-2xl font-bold tracking-tight text-navy">
+                <h1 className="text-2xl font-bold tracking-tight text-ink">
                   Set up two-factor login
                 </h1>
-                <p className="mt-1.5 text-sm text-slate-secondary">
+                <p className="mt-1.5 text-sm text-ink-muted">
                   Scan this QR code with Google Authenticator, Authy, 1Password, or Microsoft Authenticator, then enter the 6-digit code.
                 </p>
               </div>
 
               {enrollQrCode && (
-                <div className="bg-white rounded-[10px] p-4 border border-slate-200 flex justify-center">
+                <div className="bg-surface rounded-[10px] p-4 border border-border flex justify-center">
                   <img
                     src={enrollQrCode}
                     alt="Authenticator setup QR code"
@@ -563,16 +567,16 @@ export function AdminAuthGate({
               )}
 
               {enrollSecret && (
-                <div className="rounded-[10px] bg-surface-muted border border-slate-200 p-3 text-xs">
-                  <div className="text-slate-secondary">Manual setup key</div>
-                  <div className="mt-1 font-mono text-navy break-all select-all">
+                <div className="rounded-[10px] bg-bg border border-border p-3 text-xs">
+                  <div className="text-ink-muted">Manual setup key</div>
+                  <div className="mt-1 font-mono text-ink break-all select-all">
                     {enrollSecret}
                   </div>
                 </div>
               )}
 
               <div>
-                <label htmlFor="enroll-totp" className="block text-sm font-medium text-navy mb-1.5">
+                <label htmlFor="enroll-totp" className="block text-sm font-medium text-ink mb-1.5">
                   6-digit verification code
                 </label>
                 <input
@@ -584,14 +588,14 @@ export function AdminAuthGate({
                   placeholder="123456"
                   value={totpCode}
                   onChange={(e) => setTotpCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
-                  className="w-full px-3.5 py-2.5 min-h-[44px] rounded-[10px] border border-slate-300 bg-white text-navy text-center text-lg tracking-[0.35em] font-mono tabular-nums"
+                  className="w-full px-3.5 py-2.5 min-h-[44px] rounded-[10px] border border-border bg-surface text-ink text-center text-lg tracking-[0.35em] font-mono tabular-nums focus-visible:border-primary focus-visible:outline-2 focus-visible:outline-primary/25"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={busy}
-                className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-[10px] bg-teal-accent text-navy text-sm font-semibold hover:bg-[#56cfd6] disabled:opacity-60 cursor-pointer"
+                className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-[10px] bg-primary text-white text-sm font-semibold hover:bg-primary-hover disabled:opacity-60 cursor-pointer"
               >
                 <ShieldCheck className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>{busy ? 'Verifying…' : 'Enable & verify 2FA'}</span>
@@ -600,7 +604,7 @@ export function AdminAuthGate({
               <button
                 type="button"
                 onClick={handleSignOut}
-                className="w-full inline-flex items-center justify-center gap-2 text-sm text-slate-secondary hover:text-navy py-2 cursor-pointer"
+                className="w-full inline-flex items-center justify-center gap-2 text-sm text-ink-muted hover:text-ink py-2 cursor-pointer"
               >
                 <LogOut className="w-4 h-4" aria-hidden="true" />
                 <span>Cancel &amp; sign out</span>
@@ -615,16 +619,16 @@ export function AdminAuthGate({
               noValidate
             >
               <div>
-                <h1 className="text-2xl font-bold tracking-tight text-navy">
+                <h1 className="text-2xl font-bold tracking-tight text-ink">
                   Two-factor verification
                 </h1>
-                <p className="mt-1.5 text-sm text-slate-secondary">
+                <p className="mt-1.5 text-sm text-ink-muted">
                   Enter the current 6-digit code from your authenticator app to unlock the admin dashboard.
                 </p>
               </div>
 
               <div>
-                <label htmlFor="verify-totp" className="block text-sm font-medium text-navy mb-1.5">
+                <label htmlFor="verify-totp" className="block text-sm font-medium text-ink mb-1.5">
                   Authenticator code
                 </label>
                 <input
@@ -636,14 +640,14 @@ export function AdminAuthGate({
                   placeholder="123456"
                   value={totpCode}
                   onChange={(e) => setTotpCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
-                  className="w-full px-3.5 py-2.5 min-h-[44px] rounded-[10px] border border-slate-300 bg-white text-navy text-center text-lg tracking-[0.35em] font-mono tabular-nums"
+                  className="w-full px-3.5 py-2.5 min-h-[44px] rounded-[10px] border border-border bg-surface text-ink text-center text-lg tracking-[0.35em] font-mono tabular-nums focus-visible:border-primary focus-visible:outline-2 focus-visible:outline-primary/25"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={busy}
-                className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-[10px] bg-teal-accent text-navy text-sm font-semibold hover:bg-[#56cfd6] disabled:opacity-60 cursor-pointer"
+                className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-[10px] bg-primary text-white text-sm font-semibold hover:bg-primary-hover disabled:opacity-60 cursor-pointer"
               >
                 <ShieldCheck className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>{busy ? 'Verifying…' : 'Verify & open dashboard'}</span>
@@ -652,7 +656,7 @@ export function AdminAuthGate({
               <button
                 type="button"
                 onClick={handleSignOut}
-                className="w-full inline-flex items-center justify-center gap-2 text-sm text-slate-secondary hover:text-navy py-2 cursor-pointer"
+                className="w-full inline-flex items-center justify-center gap-2 text-sm text-ink-muted hover:text-ink py-2 cursor-pointer"
               >
                 <LogOut className="w-4 h-4" aria-hidden="true" />
                 <span>Sign out</span>

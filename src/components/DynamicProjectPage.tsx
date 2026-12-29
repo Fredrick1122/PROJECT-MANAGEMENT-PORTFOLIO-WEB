@@ -79,7 +79,7 @@ export function DynamicProjectPage({
             ))}
           </div>
         ) : (
-          <div className="bg-white rounded-xl border border-slate-200 p-6 text-sm text-slate-secondary">
+          <div className="bg-surface rounded-xl border border-border p-6 text-sm text-ink-muted">
             No screenshots are attached to this project yet.
           </div>
         )}

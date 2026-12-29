@@ -77,10 +77,10 @@ export function SignsAndWondersPage({ onNavigate }: SignsAndWondersPageProps) {
           <div>
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
               <div>
-                <h3 className="text-lg sm:text-xl font-bold text-navy">
+                <h3 className="text-lg sm:text-xl font-bold text-ink">
                   01. Event highlights &amp; video
                 </h3>
-                <p className="mt-2 text-sm sm:text-[15px] text-slate-secondary max-w-[65ch]">
+                <p className="mt-2 text-sm sm:text-[15px] text-ink-muted max-w-[65ch]">
                   Official crusade banner, attendance photograph, and live ministration from {PROJECT_CRUSADE.location} ({PROJECT_CRUSADE.eventDate}). Click any photo to expand full screen.
                 </p>
               </div>
@@ -88,7 +88,7 @@ export function SignsAndWondersPage({ onNavigate }: SignsAndWondersPageProps) {
                 href={sanitizeHref(PROJECT_CRUSADE.videoUrl)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-[10px] bg-navy text-white text-sm font-semibold hover:bg-teal-text whitespace-nowrap shrink-0 self-start sm:self-auto"
+                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-[10px] bg-primary text-white text-sm font-semibold hover:bg-primary-hover whitespace-nowrap shrink-0 self-start sm:self-auto"
               >
                 <PlayCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>Watch on YouTube</span>
@@ -103,8 +103,8 @@ export function SignsAndWondersPage({ onNavigate }: SignsAndWondersPageProps) {
             </div>
 
             {/* Uploaded Event Highlight Video (no autoplay) */}
-            <figure className="mt-6 bg-navy-card rounded-xl p-3 sm:p-4 border border-white/10">
-              <div className="w-full rounded-[8px] overflow-hidden bg-[#0b0f1c]">
+            <figure className="mt-6 bg-navy-card rounded-xl p-3 sm:p-4 border border-[#E0E3F5]/15">
+              <div className="w-full rounded-[8px] overflow-hidden bg-navy-soft">
                 <video
                   controls
                   preload="metadata"
@@ -115,7 +115,7 @@ export function SignsAndWondersPage({ onNavigate }: SignsAndWondersPageProps) {
                   Your browser does not support embedded video playback.
                 </video>
               </div>
-              <figcaption className="mt-3 text-xs sm:text-sm text-slate-300 leading-relaxed">
+              <figcaption className="mt-3 text-xs sm:text-sm text-[#C7CCF0] leading-relaxed">
                 Signs &amp; Wonders Crusade 2026 — event highlight reel recorded at {PROJECT_CRUSADE.location}.
               </figcaption>
             </figure>
@@ -123,10 +123,10 @@ export function SignsAndWondersPage({ onNavigate }: SignsAndWondersPageProps) {
 
           {/* 2. Scope */}
           <div>
-            <h3 className="text-lg sm:text-xl font-bold text-navy">
+            <h3 className="text-lg sm:text-xl font-bold text-ink">
               02. Project scope
             </h3>
-            <p className="mt-2 text-sm sm:text-[15px] text-slate-secondary max-w-[65ch]">
+            <p className="mt-2 text-sm sm:text-[15px] text-ink-muted max-w-[65ch]">
               Seven core coordination areas managed across five consecutive nights at Madina Estate Court Park.
             </p>
             <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
@@ -135,12 +135,12 @@ export function SignsAndWondersPage({ onNavigate }: SignsAndWondersPageProps) {
                 return (
                   <div
                     key={title}
-                    className="bg-white rounded-xl border border-slate-200 p-5 flex items-center gap-3.5"
+                    className="bg-surface rounded-xl border border-border p-5 flex items-center gap-3.5"
                   >
-                    <div className="w-10 h-10 rounded-lg bg-surface-muted flex items-center justify-center shrink-0">
-                      <Icon className="w-5 h-5 text-teal-text" aria-hidden="true" />
+                    <div className="w-10 h-10 rounded-lg bg-bg border border-border flex items-center justify-center shrink-0">
+                      <Icon className="w-5 h-5 text-primary" aria-hidden="true" />
                     </div>
-                    <div className="text-sm font-semibold text-navy leading-snug">
+                    <div className="text-sm font-semibold text-ink leading-snug">
                       {title}
                     </div>
                   </div>
@@ -151,27 +151,27 @@ export function SignsAndWondersPage({ onNavigate }: SignsAndWondersPageProps) {
 
           {/* 3. Four-Cluster Committee Structure */}
           <div>
-            <h3 className="text-lg sm:text-xl font-bold text-navy">
+            <h3 className="text-lg sm:text-xl font-bold text-ink">
               03. Committee governance (21 committees)
             </h3>
-            <p className="mt-2 text-sm sm:text-[15px] text-slate-secondary max-w-[65ch]">
+            <p className="mt-2 text-sm sm:text-[15px] text-ink-muted max-w-[65ch]">
               The 22-member Mission Control Committee oversaw 21 volunteer committees grouped into four functional clusters to keep ownership and reporting lines clear.
             </p>
             <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
               {PROJECT_CRUSADE.clusters.map((cluster) => (
                 <div
                   key={cluster.name}
-                  className="bg-white rounded-xl border border-slate-200 p-5 flex flex-col"
+                  className="bg-surface rounded-xl border border-border p-5 flex flex-col"
                 >
-                  <div className="flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
-                    <h4 className="text-sm font-bold text-navy">
+                  <div className="flex items-center justify-between gap-2 pb-3 border-b border-border">
+                    <h4 className="text-sm font-bold text-ink">
                       {cluster.name}
                     </h4>
-                    <span className="text-xs font-semibold text-purple-accent tabular-nums shrink-0">
+                    <span className="text-xs font-semibold text-primary tabular-nums shrink-0">
                       {cluster.count}
                     </span>
                   </div>
-                  <ul className="mt-3 space-y-1.5 text-sm text-slate-700">
+                  <ul className="mt-3 space-y-1.5 text-sm text-[#282B54]">
                     {cluster.committees.map((committee) => (
                       <li key={committee} className="leading-snug">
                         {committee}
@@ -185,35 +185,37 @@ export function SignsAndWondersPage({ onNavigate }: SignsAndWondersPageProps) {
 
           {/* 4. Nightly Attendance (Static bar chart from PDF Figure 11) */}
           <div>
-            <h3 className="text-lg sm:text-xl font-bold text-navy">
+            <h3 className="text-lg sm:text-xl font-bold text-ink">
               04. Nightly attendance (2,638 total)
             </h3>
-            <p className="mt-2 text-sm sm:text-[15px] text-slate-secondary max-w-[65ch]">
+            <p className="mt-2 text-sm sm:text-[15px] text-ink-muted max-w-[65ch]">
               Attendance grew every night of the crusade, rising 119% from opening night (349) to closing night (765).
             </p>
-            <div className="mt-5 bg-white rounded-xl border border-slate-200 p-6">
+            <div className="mt-5 bg-surface rounded-xl border border-border p-6">
               <div className="space-y-4">
                 {PROJECT_CRUSADE.attendance.map((entry, idx) => {
                   const pct = Math.round((entry.count / maxAttendance) * 100);
                   const isFinal = idx === PROJECT_CRUSADE.attendance.length - 1;
                   return (
                     <div key={entry.night} className="grid grid-cols-12 items-center gap-3">
-                      <div className="col-span-4 sm:col-span-3 text-xs sm:text-sm font-medium text-navy tabular-nums">
+                      <div className="col-span-4 sm:col-span-3 text-xs sm:text-sm font-medium text-ink tabular-nums">
                         {entry.night}{' '}
-                        <span className="text-slate-secondary font-normal">
+                        <span className="text-ink-muted font-normal">
                           · {entry.date}
                         </span>
                       </div>
-                      <div className="col-span-6 sm:col-span-7 h-7 rounded-md bg-surface-muted overflow-hidden border border-slate-200/70">
+                      <div className="col-span-6 sm:col-span-7 h-7 rounded-md bg-bg overflow-hidden border border-border">
                         <div
                           className={`h-full rounded-md ${
-                            isFinal ? 'bg-amber-accent' : 'bg-navy'
+                            isFinal
+                              ? 'bg-highlight'
+                              : 'bg-gradient-to-r from-[#4F46E5] to-[#06B6D4]'
                           }`}
                           style={{ width: `${pct}%` }}
                           aria-hidden="true"
                         />
                       </div>
-                      <div className="col-span-2 text-right text-sm font-bold text-navy tabular-nums">
+                      <div className="col-span-2 text-right text-sm font-bold text-ink tabular-nums">
                         {entry.count}
                       </div>
                     </div>
@@ -225,33 +227,33 @@ export function SignsAndWondersPage({ onNavigate }: SignsAndWondersPageProps) {
 
           {/* 5. Escalation Rules Applied */}
           <div>
-            <h3 className="text-lg sm:text-xl font-bold text-navy">
+            <h3 className="text-lg sm:text-xl font-bold text-ink">
               05. Escalation rules applied
             </h3>
-            <p className="mt-2 text-sm sm:text-[15px] text-slate-secondary max-w-[65ch]">
+            <p className="mt-2 text-sm sm:text-[15px] text-ink-muted max-w-[65ch]">
               Follow-up rules run manually by the Programme Manager against the ClickUp tracker (not as native ClickUp automations).
             </p>
             <div className="mt-5 grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
               {PROJECT_CRUSADE.escalationRules.map((rule, idx) => (
                 <div
                   key={idx}
-                  className="bg-navy rounded-xl border border-white/10 p-5 flex flex-col gap-3"
+                  className="bg-ink rounded-xl border border-[#E0E3F5]/15 p-5 flex flex-col gap-3"
                 >
-                  <div className="flex items-center gap-2 text-xs font-semibold text-amber-accent">
+                  <div className="flex items-center gap-2 text-xs font-semibold text-highlight">
                     <ShieldCheck className="w-4 h-4 shrink-0" aria-hidden="true" />
                     <span>Rule 0{idx + 1}</span>
                   </div>
                   <div className="text-sm">
-                    <div className="text-[11px] font-semibold text-teal-accent uppercase tracking-wide">
+                    <div className="text-[11px] font-semibold text-secondary uppercase tracking-wide">
                       When
                     </div>
-                    <p className="mt-1 text-slate-200 leading-snug">{rule.when}</p>
+                    <p className="mt-1 text-[#E0E3F5] leading-snug">{rule.when}</p>
                   </div>
-                  <div className="text-sm pt-2 border-t border-white/10">
-                    <div className="text-[11px] font-semibold text-[#a599f5] uppercase tracking-wide">
+                  <div className="text-sm pt-2 border-t border-[#E0E3F5]/15">
+                    <div className="text-[11px] font-semibold text-[#A5B4FC] uppercase tracking-wide">
                       Then
                     </div>
-                    <p className="mt-1 text-white leading-snug">{rule.then}</p>
+                    <p className="mt-1 text-bg leading-snug">{rule.then}</p>
                   </div>
                 </div>
               ))}
