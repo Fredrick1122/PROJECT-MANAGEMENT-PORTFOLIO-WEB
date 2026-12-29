@@ -1,4 +1,14 @@
-export const ADMIN_EMAIL = 'gabriellamptey116@gmail.com';
+export const ADMIN_EMAILS = [
+  'gabriellamptey116@gmail.com',
+  'dogbatseyfredrick@gmail.com',
+] as const;
+
+export function isAllowedAdminEmail(email: string | null | undefined): boolean {
+  if (!email) return false;
+  const normalized = email.trim().toLowerCase();
+  return (ADMIN_EMAILS as readonly string[]).includes(normalized);
+}
+
 export const MAX_IMAGE_BYTES = 5 * 1024 * 1024; // 5 MB
 export const MAX_PDF_BYTES = 15 * 1024 * 1024; // 15 MB
 

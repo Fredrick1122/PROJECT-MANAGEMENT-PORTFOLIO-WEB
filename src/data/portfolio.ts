@@ -27,21 +27,9 @@ import nexus10Automations from '../assets/images/nexus-10-automations.jpg';
 import nexus11NotificationReview from '../assets/images/nexus-11-notification-review.jpg';
 import nexus12NotificationReminder from '../assets/images/nexus-12-notification-reminder.jpg';
 
-// Official tool logos downloaded from requested sources
-import logoJira from '../assets/logos/jira.svg';
-import logoClickUp from '../assets/logos/clickup.svg';
-import logoAsana from '../assets/logos/asana.svg';
-import logoConfluence from '../assets/logos/confluence.svg';
-import logoMonday from '../assets/logos/monday.png';
-import logoTrello from '../assets/logos/trello.svg';
-import logoNotion from '../assets/logos/notion.svg';
-import logoAirtable from '../assets/logos/airtable.svg';
-import logoAzureDevOps from '../assets/logos/azure-devops.svg';
-import logoMsProject from '../assets/logos/microsoft-project.svg';
-import logoSlack from '../assets/logos/slack.svg';
-import logoMiro from '../assets/logos/miro.svg';
-
-import type { RoutePath } from '../hooks/useHashRoute';
+// Official tool logos live in /src/assets/logos/ and are served as static files
+// (copied to dist/src/assets/ on build) so sanitizeImageSrc permits them without
+// allowing inline data:image/svg+xml URLs.
 
 export interface ScreenshotItem {
   id: string;
@@ -249,18 +237,18 @@ export const EXPERIENCE_ITEMS = [
 ];
 
 export const TOOL_ITEMS = [
-  { name: 'Jira', logo: logoJira, fallbackInitials: 'Jr', color: '#0052CC' },
-  { name: 'ClickUp', logo: logoClickUp, fallbackInitials: 'CU', color: '#7B68EE' },
-  { name: 'Asana', logo: logoAsana, fallbackInitials: 'As', color: '#F06A6A' },
-  { name: 'Confluence', logo: logoConfluence, fallbackInitials: 'Cf', color: '#172B4D' },
-  { name: 'monday.com', logo: logoMonday, fallbackInitials: 'mo', color: '#FF3D57' },
-  { name: 'Trello', logo: logoTrello, fallbackInitials: 'Tr', color: '#0052CC' },
-  { name: 'Notion', logo: logoNotion, fallbackInitials: 'No', color: '#000000' },
-  { name: 'Airtable', logo: logoAirtable, fallbackInitials: 'At', color: '#18BFFF' },
-  { name: 'Azure DevOps', logo: logoAzureDevOps, fallbackInitials: 'Az', color: '#0078D4' },
-  { name: 'Microsoft 365 Project', logo: logoMsProject, fallbackInitials: 'MP', color: '#217346' },
-  { name: 'Slack', logo: logoSlack, fallbackInitials: 'Sl', color: '#4A154B' },
-  { name: 'Miro', logo: logoMiro, fallbackInitials: 'Mi', color: '#050038' },
+  { name: 'Jira', logo: '/src/assets/logos/jira.svg', fallbackInitials: 'Jr', color: '#0052CC' },
+  { name: 'ClickUp', logo: '/src/assets/logos/clickup.svg', fallbackInitials: 'CU', color: '#7B68EE' },
+  { name: 'Asana', logo: '/src/assets/logos/asana.svg', fallbackInitials: 'As', color: '#F06A6A' },
+  { name: 'Confluence', logo: '/src/assets/logos/confluence.svg', fallbackInitials: 'Cf', color: '#172B4D' },
+  { name: 'monday.com', logo: '/src/assets/logos/monday.png', fallbackInitials: 'mo', color: '#FF3D57' },
+  { name: 'Trello', logo: '/src/assets/logos/trello.svg', fallbackInitials: 'Tr', color: '#0052CC' },
+  { name: 'Notion', logo: '/src/assets/logos/notion.svg', fallbackInitials: 'No', color: '#000000' },
+  { name: 'Airtable', logo: '/src/assets/logos/airtable.svg', fallbackInitials: 'At', color: '#18BFFF' },
+  { name: 'Azure DevOps', logo: '/src/assets/logos/azure-devops.svg', fallbackInitials: 'Az', color: '#0078D4' },
+  { name: 'Microsoft 365 Project', logo: '/src/assets/logos/microsoft-project.svg', fallbackInitials: 'MP', color: '#217346' },
+  { name: 'Slack', logo: '/src/assets/logos/slack.svg', fallbackInitials: 'Sl', color: '#4A154B' },
+  { name: 'Miro', logo: '/src/assets/logos/miro.svg', fallbackInitials: 'Mi', color: '#050038' },
 ];
 
 export const PROJECTS: ProjectSummary[] = [

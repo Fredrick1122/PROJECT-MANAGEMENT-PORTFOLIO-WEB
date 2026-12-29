@@ -2,13 +2,12 @@
  * ONE-TIME SUPABASE SEED SCRIPT (run locally ONLY, never bundled in the browser)
  *
  * Usage:
- *   1. Create the single user (gabriellamptey116@gmail.com) in Supabase Dashboard -> Authentication -> Users
- *      (do NOT put a password in code).
+ *   1. Create the authorized admin user(s) (gabriellamptey116@gmail.com and/or dogbatseyfredrick@gmail.com)
+ *      in Supabase Dashboard -> Authentication -> Users (do NOT put a password in code).
  *   2. Run supabase/migrations/001_initial_schema.sql in the Supabase SQL Editor.
  *   3. Set these env vars in a local .env.seed (gitignored) or in your shell:
  *        VITE_SUPABASE_URL=https://YOUR_PROJECT_REF.supabase.co
  *        SUPABASE_SERVICE_ROLE_KEY=YOUR_SERVICE_ROLE_KEY
- *        ADMIN_EMAIL=gabriellamptey116@gmail.com
  *   4. Run: npm run seed:supabase
  */
 import 'dotenv/config';
@@ -17,19 +16,18 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { createClient } from '@supabase/supabase-js';
 
+const ALLOWED_ADMIN_EMAILS = [
+  'gabriellamptey116@gmail.com',
+  'dogbatseyfredrick@gmail.com',
+];
+
 const SUPABASE_URL = process.env.VITE_SUPABASE_URL?.trim();
 const SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim();
-const ADMIN_EMAIL = (process.env.ADMIN_EMAIL || 'gabriellamptey116@gmail.com').trim().toLowerCase();
 
 if (!SUPABASE_URL || !SERVICE_ROLE_KEY) {
   console.error(
     'Missing VITE_SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY. Set them locally before running npm run seed:supabase.'
   );
-  process.exit(1);
-}
-
-if (ADMIN_EMAIL !== 'gabriellamptey116@gmail.com') {
-  console.error('Only gabriellamptey116@gmail.com is allowed as the admin account.');
   process.exit(1);
 }
 
@@ -82,20 +80,22 @@ async function seedAdminRow() {
     console.warn('Could not list auth users:', error.message);
     return;
   }
-  const match = data.users.find((u) => u.email?.toLowerCase() === ADMIN_EMAIL);
-  if (!match) {
-    console.warn(
-      `Admin user ${ADMIN_EMAIL} not found in Supabase Auth yet. Create that user in the Dashboard, then re-run this script or insert their user_id into public.admin_users.`
-    );
-    return;
+  for (const adminEmail of ALLOWED_ADMIN_EMAILS) {
+    const match = data.users.find((u) => u.email?.toLowerCase() === adminEmail);
+    if (!match) {
+      console.warn(
+        `Admin user ${adminEmail} not found in Supabase Auth yet. Create that user in the Dashboard, then re-run this script or insert their user_id into public.admin_users.`
+      );
+      continue;
+    }
+    const { error: insertError } = await supabase
+      .from('admin_users')
+      .upsert({ user_id: match.id, email: adminEmail }, { onConflict: 'user_id' });
+    if (insertError) {
+      throw new Error(`Failed registering admin user ${adminEmail}: ${insertError.message}`);
+    }
+    console.log(`Registered admin user ${adminEmail} (${match.id})`);
   }
-  const { error: insertError } = await supabase
-    .from('admin_users')
-    .upsert({ user_id: match.id, email: ADMIN_EMAIL }, { onConflict: 'user_id' });
-  if (insertError) {
-    throw new Error(`Failed registering admin user: ${insertError.message}`);
-  }
-  console.log(`Registered admin user ${ADMIN_EMAIL} (${match.id})`);
 }
 
 async function run() {

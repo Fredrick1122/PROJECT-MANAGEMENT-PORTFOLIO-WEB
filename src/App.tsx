@@ -1,7 +1,6 @@
 import { useState, useCallback } from 'react';
 import { ArrowLeft } from 'lucide-react';
 import { ContentProvider, usePortfolioContent } from './context/ContentContext';
-import { useTheme } from './hooks/useTheme';
 import { useAppRoute } from './hooks/useAppRoute';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
@@ -16,7 +15,6 @@ import { AdminDashboard } from './components/admin/AdminDashboard';
 
 function AppShell() {
   const { content, refreshPublishedContent } = usePortfolioContent();
-  const { theme, toggleTheme } = useTheme();
   const { route, navigate } = useAppRoute();
   const [adminVerified, setAdminVerified] = useState(false);
 
@@ -34,8 +32,6 @@ function AppShell() {
       return (
         <AdminAuthGate
           isResetView={route.view === 'admin-reset'}
-          theme={theme}
-          onToggleTheme={toggleTheme}
           onNavigateHome={handleNavigateHome}
           onGoToAdmin={handleGoToAdmin}
           onVerifiedAdmin={() => setAdminVerified(true)}
@@ -45,8 +41,6 @@ function AppShell() {
 
     return (
       <AdminDashboard
-        theme={theme}
-        onToggleTheme={toggleTheme}
         onNavigateHome={handleNavigateHome}
         onContentPublished={refreshPublishedContent}
         onSignedOut={() => {
@@ -64,12 +58,12 @@ function AppShell() {
       // Never expose unpublished/draft or missing projects
       if (idx === -1) {
         return (
-          <main className="bg-white dark:bg-[#0b101d] flex-1 flex items-center">
+          <main className="bg-white flex-1 flex items-center">
             <div className="max-w-[1200px] mx-auto px-5 sm:px-8 py-20 text-center">
-              <h1 className="text-2xl sm:text-3xl font-bold text-navy dark:text-white">
+              <h1 className="text-2xl sm:text-3xl font-bold text-navy">
                 Project not found
               </h1>
-              <p className="mt-3 text-base text-slate-secondary dark:text-slate-300 max-w-md mx-auto">
+              <p className="mt-3 text-base text-slate-secondary max-w-md mx-auto">
                 The project page you requested is unavailable or has been removed.
               </p>
               <a
@@ -123,7 +117,7 @@ function AppShell() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-white dark:bg-[#0b101d] text-navy dark:text-slate-100 overflow-x-hidden">
+    <div className="min-h-screen flex flex-col bg-white text-navy overflow-x-hidden">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-teal-accent focus:text-navy focus:font-semibold"
@@ -132,14 +126,12 @@ function AppShell() {
       </a>
       <Navbar
         isLanding={route.view === 'landing'}
-        theme={theme}
-        onToggleTheme={toggleTheme}
         onNavigate={navigate}
       />
       <div id="main-content" className="flex-1 flex flex-col">
         {renderPublicPage()}
       </div>
-      <Footer />
+      <Footer onNavigate={navigate} />
     </div>
   );
 }

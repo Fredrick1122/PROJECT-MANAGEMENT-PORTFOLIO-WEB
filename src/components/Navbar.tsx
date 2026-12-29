@@ -1,13 +1,10 @@
 import { useState, useEffect } from 'react';
-import { Menu, X, Download, Sun, Moon } from 'lucide-react';
+import { Menu, X, Download } from 'lucide-react';
 import { usePortfolioContent } from '../context/ContentContext';
 import { sanitizeHref } from '../lib/security';
-import type { Theme } from '../hooks/useTheme';
 
 interface NavbarProps {
   isLanding: boolean;
-  theme: Theme;
-  onToggleTheme: () => void;
   onNavigate: (path: string, section?: string) => void;
 }
 
@@ -19,7 +16,7 @@ const NAV_LINKS = [
   { label: 'Contact', section: 'contact' },
 ];
 
-export function Navbar({ isLanding, theme, onToggleTheme, onNavigate }: NavbarProps) {
+export function Navbar({ isLanding, onNavigate }: NavbarProps) {
   const { content } = usePortfolioContent();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string>('');
@@ -111,15 +108,6 @@ export function Navbar({ isLanding, theme, onToggleTheme, onNavigate }: NavbarPr
         </nav>
 
         <div className="hidden md:flex items-center gap-2.5 shrink-0">
-          <button
-            type="button"
-            onClick={onToggleTheme}
-            aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-            className="inline-flex items-center justify-center w-10 h-10 rounded-[10px] border border-white/20 text-slate-200 hover:border-teal-accent hover:text-teal-accent cursor-pointer shrink-0"
-          >
-            {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-          </button>
-
           {primaryCv && (
             <a
               href={sanitizeHref(primaryCv.fileUrl)}
@@ -141,15 +129,6 @@ export function Navbar({ isLanding, theme, onToggleTheme, onNavigate }: NavbarPr
         </div>
 
         <div className="md:hidden flex items-center gap-2">
-          <button
-            type="button"
-            onClick={onToggleTheme}
-            aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-            className="inline-flex items-center justify-center w-10 h-10 rounded-[10px] border border-white/20 text-slate-200 hover:border-teal-accent hover:text-teal-accent cursor-pointer"
-          >
-            {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-          </button>
-
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}

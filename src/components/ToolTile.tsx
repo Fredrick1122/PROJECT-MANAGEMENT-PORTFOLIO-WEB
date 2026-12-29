@@ -14,7 +14,7 @@ export function ToolTile({ name, logo, fallbackInitials, color, className = '' }
   const safeLogo = sanitizeImageSrc(logo);
 
   return (
-    <div className={`bg-white dark:bg-navy-card rounded-xl border border-slate-200 dark:border-white/10 p-6 flex flex-col items-center justify-center gap-3.5 text-center ${className}`}>
+    <div className={`bg-white rounded-xl border border-slate-200 p-6 flex flex-col items-center justify-center gap-3.5 text-center ${className}`}>
       <div className="w-11 h-11 flex items-center justify-center rounded-lg bg-white p-1.5">
         {failed || !safeLogo ? (
           <span
@@ -35,7 +35,7 @@ export function ToolTile({ name, logo, fallbackInitials, color, className = '' }
           />
         )}
       </div>
-      <span className="text-sm font-semibold text-navy dark:text-white">{name}</span>
+      <span className="text-sm font-semibold text-navy">{name}</span>
     </div>
   );
 }

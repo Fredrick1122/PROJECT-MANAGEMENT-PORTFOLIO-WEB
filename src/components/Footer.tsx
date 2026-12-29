@@ -1,9 +1,13 @@
-import { Mail, Phone, MapPin, ArrowUpRight, Download } from 'lucide-react';
+import { Mail, Phone, MapPin, ArrowUpRight, Download, Lock } from 'lucide-react';
 import { usePortfolioContent } from '../context/ContentContext';
 import { sanitizeHref } from '../lib/security';
 import { DownloadPortfolioButton } from './DownloadPortfolioButton';
 
-export function Footer() {
+interface FooterProps {
+  onNavigate?: (path: string, section?: string) => void;
+}
+
+export function Footer({ onNavigate }: FooterProps) {
   const { content } = usePortfolioContent();
   const { profile, documents } = content;
   const primaryCv = documents.find((d) => d.docKey === 'cv-scrum-master');
@@ -112,7 +116,22 @@ export function Footer() {
 
         <div className="mt-14 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-400">
           <p>© {new Date().getFullYear()} {profile.fullName}. All rights reserved.</p>
-          <p>Portfolio site · Published projects &amp; verified credentials.</p>
+          <div className="flex flex-wrap items-center gap-4">
+            <p>Portfolio site · Published projects &amp; verified credentials.</p>
+            <a
+              href="/admin"
+              onClick={(e) => {
+                if (onNavigate) {
+                  e.preventDefault();
+                  onNavigate('/admin');
+                }
+              }}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[32px] rounded-md border border-white/15 bg-navy-card text-slate-200 hover:border-teal-accent hover:text-teal-accent font-medium whitespace-nowrap"
+            >
+              <Lock className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              <span>Admin</span>
+            </a>
+          </div>
         </div>
       </div>
     </footer>

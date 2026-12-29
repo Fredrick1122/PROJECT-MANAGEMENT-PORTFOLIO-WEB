@@ -3,10 +3,11 @@
 -- =============================================================================
 -- Run this once in the Supabase Dashboard -> SQL Editor (or via Supabase CLI).
 -- Security model:
---   1. Only ONE admin account is permitted: gabriellamptey116@gmail.com
+--   1. Only TWO authorized admin accounts are permitted:
+--        gabriellamptey116@gmail.com, dogbatseyfredrick@gmail.com
 --   2. Every write (INSERT/UPDATE/DELETE) and every draft/private read requires:
 --        - Authenticated user in public.admin_users matching auth.uid()
---        - Email matches gabriellamptey116@gmail.com
+--        - Email matches one of the two authorized admin emails
 --        - Session passed TOTP two-factor authentication (JWT claim aal = 'aal2')
 --   3. Public/anon visitors can read ONLY published content and public assets.
 --   4. No anonymous writes, no self-registration, no service role key in browser.
@@ -15,11 +16,13 @@
 create extension if not exists pgcrypto;
 
 -- -----------------------------------------------------------------------------
--- 1. Admin allowlist table (single authorized account)
+-- 1. Admin allowlist table (authorized accounts only)
 -- -----------------------------------------------------------------------------
 create table if not exists public.admin_users (
   user_id uuid primary key references auth.users(id) on delete cascade,
-  email text not null unique check (lower(email) = 'gabriellamptey116@gmail.com'),
+  email text not null unique check (
+    lower(email) in ('gabriellamptey116@gmail.com', 'dogbatseyfredrick@gmail.com')
+  ),
   created_at timestamptz not null default now()
 );
 
@@ -37,7 +40,7 @@ create policy "admin_users_self_select"
 -- Only the Supabase Dashboard / SQL Editor (postgres role) or CLI seed script
 -- (service role) can add the single admin user row.
 
--- Helper function: true ONLY when caller is the single admin AND has passed 2FA (aal2)
+-- Helper function: true ONLY when caller is an authorized admin AND has passed 2FA (aal2)
 create or replace function public.is_verified_admin()
 returns boolean
 language sql
@@ -52,7 +55,7 @@ as $$
       select 1
       from public.admin_users a
       where a.user_id = auth.uid()
-        and lower(a.email) = 'gabriellamptey116@gmail.com'
+        and lower(a.email) in ('gabriellamptey116@gmail.com', 'dogbatseyfredrick@gmail.com')
     );
 $$;
 

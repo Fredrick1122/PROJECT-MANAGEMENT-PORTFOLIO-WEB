@@ -141,30 +141,30 @@ export function ProjectShell({
       </section>
 
       {/* Core Case Study Sections */}
-      <section className="bg-white dark:bg-[#0b101d] border-b border-slate-200/80 dark:border-white/10">
+      <section className="bg-white border-b border-slate-200/80">
         <div className="max-w-[1200px] mx-auto px-5 sm:px-8 py-16 sm:py-20 space-y-12">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12">
             <div className="md:col-span-6">
-              <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-navy dark:text-white">
+              <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-navy">
                 Objective
               </h2>
-              <p className="mt-3 text-base text-slate-700 dark:text-slate-200 leading-relaxed max-w-[60ch]">
+              <p className="mt-3 text-base text-slate-700 leading-relaxed max-w-[60ch]">
                 {objective}
               </p>
             </div>
             <div className="md:col-span-6">
-              <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-navy dark:text-white">
+              <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-navy">
                 Challenge
               </h2>
-              <p className="mt-3 text-base text-slate-700 dark:text-slate-200 leading-relaxed max-w-[60ch]">
+              <p className="mt-3 text-base text-slate-700 leading-relaxed max-w-[60ch]">
                 {challenge}
               </p>
               {biggestChallengeOvercome && (
-                <div className="mt-4 pt-4 border-t border-slate-200 dark:border-white/10">
-                  <div className="text-xs font-semibold text-teal-text dark:text-teal-accent">
+                <div className="mt-4 pt-4 border-t border-slate-200">
+                  <div className="text-xs font-semibold text-teal-text">
                     Biggest challenge overcome
                   </div>
-                  <p className="mt-1 text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+                  <p className="mt-1 text-sm text-slate-700 leading-relaxed">
                     {biggestChallengeOvercome}
                   </p>
                 </div>
@@ -172,12 +172,12 @@ export function ProjectShell({
             </div>
           </div>
 
-          <div className="pt-10 border-t border-slate-200/80 dark:border-white/10 grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12">
+          <div className="pt-10 border-t border-slate-200/80 grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12">
             <div className="md:col-span-7">
-              <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-navy dark:text-white">
+              <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-navy">
                 My responsibilities
               </h2>
-              <ul className="mt-4 space-y-3 text-sm sm:text-[15px] text-slate-700 dark:text-slate-200 leading-relaxed">
+              <ul className="mt-4 space-y-3 text-sm sm:text-[15px] text-slate-700 leading-relaxed">
                 {responsibilities.map((item, idx) => (
                   <li key={idx} className="flex items-start gap-3">
                     <span
@@ -193,10 +193,10 @@ export function ProjectShell({
             </div>
 
             <div className="md:col-span-5">
-              <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-navy dark:text-white">
+              <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-navy">
                 Approach
               </h2>
-              <p className="mt-3 text-base text-slate-700 dark:text-slate-200 leading-relaxed">
+              <p className="mt-3 text-base text-slate-700 leading-relaxed">
                 {approach}
               </p>
             </div>
@@ -205,14 +205,14 @@ export function ProjectShell({
       </section>
 
       {/* Visual Walkthrough Slot */}
-      <section className="bg-surface-muted dark:bg-[#11182b] border-b border-slate-200/80 dark:border-white/10">
+      <section className="bg-surface-muted border-b border-slate-200/80">
         <div className="max-w-[1200px] mx-auto px-5 sm:px-8 py-16 sm:py-20">
           <div className="max-w-2xl mb-12">
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-navy dark:text-white text-balance">
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-navy text-balance">
               {walkthroughTitle}
             </h2>
             {walkthroughSubtitle && (
-              <p className="mt-3 text-base text-slate-secondary dark:text-slate-300 leading-relaxed">
+              <p className="mt-3 text-base text-slate-secondary leading-relaxed">
                 {walkthroughSubtitle}
               </p>
             )}
@@ -222,18 +222,18 @@ export function ProjectShell({
       </section>
 
       {/* Deliverables & Limits */}
-      <section className="bg-white dark:bg-[#0b101d]">
+      <section className="bg-white">
         <div className="max-w-[1200px] mx-auto px-5 sm:px-8 py-16 sm:py-20">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
             <div className="lg:col-span-7">
-              <h2 className="text-2xl font-bold tracking-tight text-navy dark:text-white">
+              <h2 className="text-2xl font-bold tracking-tight text-navy">
                 {deliverablesHeading}
               </h2>
-              <ul className="mt-5 space-y-3.5 text-sm sm:text-[15px] text-slate-700 dark:text-slate-200 leading-relaxed">
+              <ul className="mt-5 space-y-3.5 text-sm sm:text-[15px] text-slate-700 leading-relaxed">
                 {deliverables.map((item, idx) => (
                   <li key={idx} className="flex items-start gap-3">
                     <CheckCircle2
-                      className="w-5 h-5 text-teal-text dark:text-teal-accent shrink-0 mt-0.5"
+                      className="w-5 h-5 text-teal-text shrink-0 mt-0.5"
                       aria-hidden="true"
                     />
                     <span>{item}</span>
@@ -243,15 +243,15 @@ export function ProjectShell({
             </div>
 
             <div className="lg:col-span-5">
-              <div className="bg-surface-muted dark:bg-navy-card rounded-xl border border-slate-200/90 dark:border-white/10 p-6 sm:p-7">
-                <h2 className="text-lg font-bold tracking-tight text-navy dark:text-white">
+              <div className="bg-surface-muted rounded-xl border border-slate-200/90 p-6 sm:p-7">
+                <h2 className="text-lg font-bold tracking-tight text-navy">
                   What this does not claim
                 </h2>
-                <ul className="mt-4 space-y-3 text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+                <ul className="mt-4 space-y-3 text-sm text-slate-700 leading-relaxed">
                   {limits.map((limit, idx) => (
                     <li key={idx} className="flex items-start gap-2.5">
                       <Info
-                        className="w-4 h-4 text-slate-500 dark:text-slate-400 shrink-0 mt-0.5"
+                        className="w-4 h-4 text-slate-500 shrink-0 mt-0.5"
                         aria-hidden="true"
                       />
                       <span>{limit}</span>
@@ -265,7 +265,7 @@ export function ProjectShell({
           {/* Previous / Next project navigation */}
           <nav
             aria-label="Project navigation"
-            className="mt-16 pt-8 border-t border-slate-200 dark:border-white/10 grid grid-cols-1 sm:grid-cols-2 gap-4"
+            className="mt-16 pt-8 border-t border-slate-200 grid grid-cols-1 sm:grid-cols-2 gap-4"
           >
             <a
               href={prevProject.route}
@@ -273,15 +273,15 @@ export function ProjectShell({
                 e.preventDefault();
                 onNavigate(prevProject.route);
               }}
-              className="group bg-surface-muted/60 dark:bg-navy-card/70 hover:bg-surface-muted dark:hover:bg-navy-card border border-slate-200 dark:border-white/10 rounded-xl p-5 flex items-center gap-4"
+              className="group bg-surface-muted/60 hover:bg-surface-muted border border-slate-200 rounded-xl p-5 flex items-center gap-4"
             >
               <ArrowLeft
-                className="w-5 h-5 text-teal-text dark:text-teal-accent shrink-0"
+                className="w-5 h-5 text-teal-text shrink-0"
                 aria-hidden="true"
               />
               <div className="min-w-0">
-                <div className="text-xs text-slate-secondary dark:text-slate-300">Previous project</div>
-                <div className="mt-0.5 text-sm sm:text-base font-semibold text-navy dark:text-white truncate">
+                <div className="text-xs text-slate-secondary">Previous project</div>
+                <div className="mt-0.5 text-sm sm:text-base font-semibold text-navy truncate">
                   {prevProject.shortTitle}
                 </div>
               </div>
@@ -293,16 +293,16 @@ export function ProjectShell({
                 e.preventDefault();
                 onNavigate(nextProject.route);
               }}
-              className="group bg-surface-muted/60 dark:bg-navy-card/70 hover:bg-surface-muted dark:hover:bg-navy-card border border-slate-200 dark:border-white/10 rounded-xl p-5 flex items-center justify-end gap-4 text-right"
+              className="group bg-surface-muted/60 hover:bg-surface-muted border border-slate-200 rounded-xl p-5 flex items-center justify-end gap-4 text-right"
             >
               <div className="min-w-0">
-                <div className="text-xs text-slate-secondary dark:text-slate-300">Next project</div>
-                <div className="mt-0.5 text-sm sm:text-base font-semibold text-navy dark:text-white truncate">
+                <div className="text-xs text-slate-secondary">Next project</div>
+                <div className="mt-0.5 text-sm sm:text-base font-semibold text-navy truncate">
                   {nextProject.shortTitle}
                 </div>
               </div>
               <ArrowRight
-                className="w-5 h-5 text-teal-text dark:text-teal-accent shrink-0"
+                className="w-5 h-5 text-teal-text shrink-0"
                 aria-hidden="true"
               />
             </a>

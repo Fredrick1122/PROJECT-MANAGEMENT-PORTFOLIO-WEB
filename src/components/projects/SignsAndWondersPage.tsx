@@ -77,10 +77,10 @@ export function SignsAndWondersPage({ onNavigate }: SignsAndWondersPageProps) {
           <div>
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
               <div>
-                <h3 className="text-lg sm:text-xl font-bold text-navy dark:text-white">
+                <h3 className="text-lg sm:text-xl font-bold text-navy">
                   01. Event highlights &amp; video
                 </h3>
-                <p className="mt-2 text-sm sm:text-[15px] text-slate-secondary dark:text-slate-300 max-w-[65ch]">
+                <p className="mt-2 text-sm sm:text-[15px] text-slate-secondary max-w-[65ch]">
                   Official crusade banner, attendance photograph, and live ministration from {PROJECT_CRUSADE.location} ({PROJECT_CRUSADE.eventDate}). Click any photo to expand full screen.
                 </p>
               </div>
@@ -88,7 +88,7 @@ export function SignsAndWondersPage({ onNavigate }: SignsAndWondersPageProps) {
                 href={sanitizeHref(PROJECT_CRUSADE.videoUrl)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-[10px] bg-navy dark:bg-teal-accent text-white dark:text-navy text-sm font-semibold hover:bg-teal-text dark:hover:bg-[#56cfd6] whitespace-nowrap shrink-0 self-start sm:self-auto"
+                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-[10px] bg-navy text-white text-sm font-semibold hover:bg-teal-text whitespace-nowrap shrink-0 self-start sm:self-auto"
               >
                 <PlayCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>Watch on YouTube</span>
@@ -123,10 +123,10 @@ export function SignsAndWondersPage({ onNavigate }: SignsAndWondersPageProps) {
 
           {/* 2. Scope */}
           <div>
-            <h3 className="text-lg sm:text-xl font-bold text-navy dark:text-white">
+            <h3 className="text-lg sm:text-xl font-bold text-navy">
               02. Project scope
             </h3>
-            <p className="mt-2 text-sm sm:text-[15px] text-slate-secondary dark:text-slate-300 max-w-[65ch]">
+            <p className="mt-2 text-sm sm:text-[15px] text-slate-secondary max-w-[65ch]">
               Seven core coordination areas managed across five consecutive nights at Madina Estate Court Park.
             </p>
             <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
@@ -135,12 +135,12 @@ export function SignsAndWondersPage({ onNavigate }: SignsAndWondersPageProps) {
                 return (
                   <div
                     key={title}
-                    className="bg-white dark:bg-navy-card rounded-xl border border-slate-200 dark:border-white/10 p-5 flex items-center gap-3.5"
+                    className="bg-white rounded-xl border border-slate-200 p-5 flex items-center gap-3.5"
                   >
-                    <div className="w-10 h-10 rounded-lg bg-surface-muted dark:bg-[#0b101d] flex items-center justify-center shrink-0">
-                      <Icon className="w-5 h-5 text-teal-text dark:text-teal-accent" aria-hidden="true" />
+                    <div className="w-10 h-10 rounded-lg bg-surface-muted flex items-center justify-center shrink-0">
+                      <Icon className="w-5 h-5 text-teal-text" aria-hidden="true" />
                     </div>
-                    <div className="text-sm font-semibold text-navy dark:text-white leading-snug">
+                    <div className="text-sm font-semibold text-navy leading-snug">
                       {title}
                     </div>
                   </div>
@@ -151,27 +151,27 @@ export function SignsAndWondersPage({ onNavigate }: SignsAndWondersPageProps) {
 
           {/* 3. Four-Cluster Committee Structure */}
           <div>
-            <h3 className="text-lg sm:text-xl font-bold text-navy dark:text-white">
+            <h3 className="text-lg sm:text-xl font-bold text-navy">
               03. Committee governance (21 committees)
             </h3>
-            <p className="mt-2 text-sm sm:text-[15px] text-slate-secondary dark:text-slate-300 max-w-[65ch]">
+            <p className="mt-2 text-sm sm:text-[15px] text-slate-secondary max-w-[65ch]">
               The 22-member Mission Control Committee oversaw 21 volunteer committees grouped into four functional clusters to keep ownership and reporting lines clear.
             </p>
             <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
               {PROJECT_CRUSADE.clusters.map((cluster) => (
                 <div
                   key={cluster.name}
-                  className="bg-white dark:bg-navy-card rounded-xl border border-slate-200 dark:border-white/10 p-5 flex flex-col"
+                  className="bg-white rounded-xl border border-slate-200 p-5 flex flex-col"
                 >
-                  <div className="flex items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-white/10">
-                    <h4 className="text-sm font-bold text-navy dark:text-white">
+                  <div className="flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
+                    <h4 className="text-sm font-bold text-navy">
                       {cluster.name}
                     </h4>
-                    <span className="text-xs font-semibold text-purple-accent dark:text-[#a599f5] tabular-nums shrink-0">
+                    <span className="text-xs font-semibold text-purple-accent tabular-nums shrink-0">
                       {cluster.count}
                     </span>
                   </div>
-                  <ul className="mt-3 space-y-1.5 text-sm text-slate-700 dark:text-slate-200">
+                  <ul className="mt-3 space-y-1.5 text-sm text-slate-700">
                     {cluster.committees.map((committee) => (
                       <li key={committee} className="leading-snug">
                         {committee}
@@ -185,35 +185,35 @@ export function SignsAndWondersPage({ onNavigate }: SignsAndWondersPageProps) {
 
           {/* 4. Nightly Attendance (Static bar chart from PDF Figure 11) */}
           <div>
-            <h3 className="text-lg sm:text-xl font-bold text-navy dark:text-white">
+            <h3 className="text-lg sm:text-xl font-bold text-navy">
               04. Nightly attendance (2,638 total)
             </h3>
-            <p className="mt-2 text-sm sm:text-[15px] text-slate-secondary dark:text-slate-300 max-w-[65ch]">
+            <p className="mt-2 text-sm sm:text-[15px] text-slate-secondary max-w-[65ch]">
               Attendance grew every night of the crusade, rising 119% from opening night (349) to closing night (765).
             </p>
-            <div className="mt-5 bg-white dark:bg-navy-card rounded-xl border border-slate-200 dark:border-white/10 p-6">
+            <div className="mt-5 bg-white rounded-xl border border-slate-200 p-6">
               <div className="space-y-4">
                 {PROJECT_CRUSADE.attendance.map((entry, idx) => {
                   const pct = Math.round((entry.count / maxAttendance) * 100);
                   const isFinal = idx === PROJECT_CRUSADE.attendance.length - 1;
                   return (
                     <div key={entry.night} className="grid grid-cols-12 items-center gap-3">
-                      <div className="col-span-4 sm:col-span-3 text-xs sm:text-sm font-medium text-navy dark:text-white tabular-nums">
+                      <div className="col-span-4 sm:col-span-3 text-xs sm:text-sm font-medium text-navy tabular-nums">
                         {entry.night}{' '}
-                        <span className="text-slate-secondary dark:text-slate-400 font-normal">
+                        <span className="text-slate-secondary font-normal">
                           · {entry.date}
                         </span>
                       </div>
-                      <div className="col-span-6 sm:col-span-7 h-7 rounded-md bg-surface-muted dark:bg-[#0b101d] overflow-hidden border border-slate-200/70 dark:border-white/10">
+                      <div className="col-span-6 sm:col-span-7 h-7 rounded-md bg-surface-muted overflow-hidden border border-slate-200/70">
                         <div
                           className={`h-full rounded-md ${
-                            isFinal ? 'bg-amber-accent' : 'bg-navy dark:bg-teal-accent'
+                            isFinal ? 'bg-amber-accent' : 'bg-navy'
                           }`}
                           style={{ width: `${pct}%` }}
                           aria-hidden="true"
                         />
                       </div>
-                      <div className="col-span-2 text-right text-sm font-bold text-navy dark:text-white tabular-nums">
+                      <div className="col-span-2 text-right text-sm font-bold text-navy tabular-nums">
                         {entry.count}
                       </div>
                     </div>
@@ -225,10 +225,10 @@ export function SignsAndWondersPage({ onNavigate }: SignsAndWondersPageProps) {
 
           {/* 5. Escalation Rules Applied */}
           <div>
-            <h3 className="text-lg sm:text-xl font-bold text-navy dark:text-white">
+            <h3 className="text-lg sm:text-xl font-bold text-navy">
               05. Escalation rules applied
             </h3>
-            <p className="mt-2 text-sm sm:text-[15px] text-slate-secondary dark:text-slate-300 max-w-[65ch]">
+            <p className="mt-2 text-sm sm:text-[15px] text-slate-secondary max-w-[65ch]">
               Follow-up rules run manually by the Programme Manager against the ClickUp tracker (not as native ClickUp automations).
             </p>
             <div className="mt-5 grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">

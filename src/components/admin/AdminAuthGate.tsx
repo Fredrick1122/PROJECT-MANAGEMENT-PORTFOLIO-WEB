@@ -1,13 +1,10 @@
 import { useState, useEffect, type FormEvent } from 'react';
-import { ShieldCheck, KeyRound, Lock, LogOut, Sun, Moon, ArrowLeft, AlertCircle, CheckCircle2 } from 'lucide-react';
+import { ShieldCheck, KeyRound, Lock, LogOut, ArrowLeft, AlertCircle, CheckCircle2 } from 'lucide-react';
 import { supabase, isSupabaseConfigured, getPasswordResetRedirectUrl } from '../../lib/supabaseClient';
-import { ADMIN_EMAIL, validateEmail, validatePasswordComplexity } from '../../lib/security';
-import type { Theme } from '../../hooks/useTheme';
+import { isAllowedAdminEmail, validateEmail, validatePasswordComplexity } from '../../lib/security';
 
 interface AdminAuthGateProps {
   isResetView: boolean;
-  theme: Theme;
-  onToggleTheme: () => void;
   onNavigateHome: () => void;
   onGoToAdmin: () => void;
   onVerifiedAdmin: () => void;
@@ -28,8 +25,6 @@ const NEUTRAL_RESET_MESSAGE =
 
 export function AdminAuthGate({
   isResetView,
-  theme,
-  onToggleTheme,
   onNavigateHome,
   onGoToAdmin,
   onVerifiedAdmin,
@@ -64,7 +59,7 @@ export function AdminAuthGate({
       return;
     }
 
-    // Confirm this user is strictly in admin_users and matches the single allowed email
+    // Confirm this user is strictly in admin_users and matches an authorized admin email
     const userEmail = session.user.email?.toLowerCase() ?? '';
     const { data: adminRow } = await supabase
       .from('admin_users')
@@ -72,7 +67,7 @@ export function AdminAuthGate({
       .eq('user_id', session.user.id)
       .maybeSingle();
 
-    if (!adminRow || userEmail !== ADMIN_EMAIL) {
+    if (!adminRow || !isAllowedAdminEmail(userEmail)) {
       await supabase.auth.signOut();
       setError(NEUTRAL_LOGIN_ERROR);
       setStage('login');
@@ -182,7 +177,7 @@ export function AdminAuthGate({
         return;
       }
 
-      if (data.user.email?.toLowerCase() !== ADMIN_EMAIL) {
+      if (!isAllowedAdminEmail(data.user.email)) {
         await supabase.auth.signOut();
         setError(NEUTRAL_LOGIN_ERROR);
         return;
@@ -211,8 +206,8 @@ export function AdminAuthGate({
 
     setBusy(true);
     try {
-      // Only dispatch email for the authorized admin account, while always showing neutral feedback
-      if (trimmedEmail === ADMIN_EMAIL) {
+      // Only dispatch email for authorized admin accounts, while always showing neutral feedback
+      if (isAllowedAdminEmail(trimmedEmail)) {
         await supabase.auth.resetPasswordForEmail(trimmedEmail, {
           redirectTo: getPasswordResetRedirectUrl(),
         });
@@ -313,7 +308,7 @@ export function AdminAuthGate({
   };
 
   return (
-    <div className="min-h-screen bg-surface-muted dark:bg-[#0b101d] text-navy dark:text-slate-100 flex flex-col">
+    <div className="min-h-screen bg-surface-muted text-navy flex flex-col">
       <header className="bg-navy border-b border-white/10">
         <div className="max-w-[1200px] mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
           <button
@@ -324,38 +319,30 @@ export function AdminAuthGate({
             <ArrowLeft className="w-4 h-4 shrink-0" aria-hidden="true" />
             <span>Back to portfolio</span>
           </button>
-          <button
-            type="button"
-            onClick={onToggleTheme}
-            aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-            className="inline-flex items-center justify-center w-10 h-10 rounded-[10px] border border-white/20 text-slate-200 hover:border-teal-accent hover:text-teal-accent cursor-pointer"
-          >
-            {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-          </button>
         </div>
       </header>
 
       <main className="flex-1 flex items-center justify-center px-5 py-12">
-        <div className="w-full max-w-[440px] bg-white dark:bg-navy-card border border-slate-200 dark:border-white/10 rounded-xl p-6 sm:p-8">
-          <div className="flex items-center gap-2.5 text-teal-text dark:text-teal-accent text-xs font-semibold uppercase tracking-wider">
+        <div className="w-full max-w-[440px] bg-white border border-slate-200 rounded-xl p-6 sm:p-8">
+          <div className="flex items-center gap-2.5 text-teal-text text-xs font-semibold uppercase tracking-wider">
             <Lock className="w-4 h-4 shrink-0" aria-hidden="true" />
             <span>Portfolio Admin</span>
           </div>
 
           {stage === 'checking' && (
-            <div className="py-10 text-center text-sm text-slate-secondary dark:text-slate-300">
+            <div className="py-10 text-center text-sm text-slate-secondary">
               Checking session security…
             </div>
           )}
 
           {stage === 'unconfigured' && (
             <div className="mt-4 space-y-4">
-              <h1 className="text-2xl font-bold tracking-tight text-navy dark:text-white">
+              <h1 className="text-2xl font-bold tracking-tight text-navy">
                 Supabase setup required
               </h1>
-              <p className="text-sm text-slate-secondary dark:text-slate-300 leading-relaxed">
+              <p className="text-sm text-slate-secondary leading-relaxed">
                 Admin authentication requires <span className="font-mono text-xs">VITE_SUPABASE_URL</span> and{' '}
-                <span className="font-mono text-xs">VITE_SUPABASE_ANON_KEY</span> to be configured in your environment variables, plus the SQL migration and single admin user in Supabase.
+                <span className="font-mono text-xs">VITE_SUPABASE_ANON_KEY</span> to be configured in your environment variables, plus the SQL migration and authorized admin users in Supabase.
               </p>
               <button
                 type="button"
@@ -370,7 +357,7 @@ export function AdminAuthGate({
           {error && (
             <div
               role="alert"
-              className="mt-4 flex items-start gap-2.5 rounded-[10px] border border-red-300 dark:border-red-500/40 bg-red-50 dark:bg-red-950/40 px-3.5 py-3 text-sm text-red-800 dark:text-red-200"
+              className="mt-4 flex items-start gap-2.5 rounded-[10px] border border-red-300 bg-red-50 px-3.5 py-3 text-sm text-red-800"
             >
               <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
               <span>{error}</span>
@@ -380,9 +367,9 @@ export function AdminAuthGate({
           {notice && (
             <div
               role="status"
-              className="mt-4 flex items-start gap-2.5 rounded-[10px] border border-teal-text/30 dark:border-teal-accent/40 bg-surface-muted dark:bg-navy px-3.5 py-3 text-sm text-navy dark:text-slate-100"
+              className="mt-4 flex items-start gap-2.5 rounded-[10px] border border-teal-text/30 bg-surface-muted px-3.5 py-3 text-sm text-navy"
             >
-              <CheckCircle2 className="w-4 h-4 text-teal-text dark:text-teal-accent shrink-0 mt-0.5" aria-hidden="true" />
+              <CheckCircle2 className="w-4 h-4 text-teal-text shrink-0 mt-0.5" aria-hidden="true" />
               <span>{notice}</span>
             </div>
           )}
@@ -390,16 +377,16 @@ export function AdminAuthGate({
           {stage === 'login' && (
             <form onSubmit={handleSignIn} className="mt-5 space-y-4" noValidate>
               <div>
-                <h1 className="text-2xl font-bold tracking-tight text-navy dark:text-white">
+                <h1 className="text-2xl font-bold tracking-tight text-navy">
                   Sign in
                 </h1>
-                <p className="mt-1.5 text-sm text-slate-secondary dark:text-slate-300">
-                  Restricted to the single authorized portfolio administrator. Two-factor authentication is required.
+                <p className="mt-1.5 text-sm text-slate-secondary">
+                  Restricted to authorized portfolio administrators. Two-factor authentication is required.
                 </p>
               </div>
 
               <div>
-                <label htmlFor="admin-email" className="block text-sm font-medium text-navy dark:text-slate-200 mb-1.5">
+                <label htmlFor="admin-email" className="block text-sm font-medium text-navy mb-1.5">
                   Email
                 </label>
                 <input
@@ -409,12 +396,12 @@ export function AdminAuthGate({
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full px-3.5 py-2.5 min-h-[44px] rounded-[10px] border border-slate-300 dark:border-white/20 bg-white dark:bg-navy text-navy dark:text-white text-sm focus-visible:outline-2 focus-visible:outline-teal-accent"
+                  className="w-full px-3.5 py-2.5 min-h-[44px] rounded-[10px] border border-slate-300 bg-white text-navy text-sm focus-visible:outline-2 focus-visible:outline-teal-accent"
                 />
               </div>
 
               <div>
-                <label htmlFor="admin-password" className="block text-sm font-medium text-navy dark:text-slate-200 mb-1.5">
+                <label htmlFor="admin-password" className="block text-sm font-medium text-navy mb-1.5">
                   Password
                 </label>
                 <input
@@ -424,7 +411,7 @@ export function AdminAuthGate({
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full px-3.5 py-2.5 min-h-[44px] rounded-[10px] border border-slate-300 dark:border-white/20 bg-white dark:bg-navy text-navy dark:text-white text-sm focus-visible:outline-2 focus-visible:outline-teal-accent"
+                  className="w-full px-3.5 py-2.5 min-h-[44px] rounded-[10px] border border-slate-300 bg-white text-navy text-sm focus-visible:outline-2 focus-visible:outline-teal-accent"
                 />
               </div>
 
@@ -443,7 +430,7 @@ export function AdminAuthGate({
                   setNotice(null);
                   setStage('reset-request');
                 }}
-                className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-[10px] border border-slate-300 dark:border-white/20 text-navy dark:text-slate-200 text-sm font-semibold hover:border-teal-text dark:hover:border-teal-accent hover:text-teal-text dark:hover:text-teal-accent cursor-pointer"
+                className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-[10px] border border-slate-300 text-navy text-sm font-semibold hover:border-teal-text hover:text-teal-text cursor-pointer"
               >
                 <KeyRound className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>Set or reset password</span>
@@ -454,16 +441,16 @@ export function AdminAuthGate({
           {stage === 'reset-request' && (
             <form onSubmit={handleResetRequest} className="mt-5 space-y-4" noValidate>
               <div>
-                <h1 className="text-2xl font-bold tracking-tight text-navy dark:text-white">
+                <h1 className="text-2xl font-bold tracking-tight text-navy">
                   Set or reset password
                 </h1>
-                <p className="mt-1.5 text-sm text-slate-secondary dark:text-slate-300">
+                <p className="mt-1.5 text-sm text-slate-secondary">
                   Enter the admin email to receive a one-time link to set a new password.
                 </p>
               </div>
 
               <div>
-                <label htmlFor="reset-email" className="block text-sm font-medium text-navy dark:text-slate-200 mb-1.5">
+                <label htmlFor="reset-email" className="block text-sm font-medium text-navy mb-1.5">
                   Email
                 </label>
                 <input
@@ -473,7 +460,7 @@ export function AdminAuthGate({
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full px-3.5 py-2.5 min-h-[44px] rounded-[10px] border border-slate-300 dark:border-white/20 bg-white dark:bg-navy text-navy dark:text-white text-sm focus-visible:outline-2 focus-visible:outline-teal-accent"
+                  className="w-full px-3.5 py-2.5 min-h-[44px] rounded-[10px] border border-slate-300 bg-white text-navy text-sm focus-visible:outline-2 focus-visible:outline-teal-accent"
                 />
               </div>
 
@@ -492,7 +479,7 @@ export function AdminAuthGate({
                   setNotice(null);
                   setStage('login');
                 }}
-                className="w-full text-sm font-medium text-teal-text dark:text-teal-accent hover:underline py-2 cursor-pointer"
+                className="w-full text-sm font-medium text-teal-text hover:underline py-2 cursor-pointer"
               >
                 Back to sign in
               </button>
@@ -502,16 +489,16 @@ export function AdminAuthGate({
           {stage === 'reset-password' && (
             <form onSubmit={handleSetNewPassword} className="mt-5 space-y-4" noValidate>
               <div>
-                <h1 className="text-2xl font-bold tracking-tight text-navy dark:text-white">
+                <h1 className="text-2xl font-bold tracking-tight text-navy">
                   Choose a new password
                 </h1>
-                <p className="mt-1.5 text-sm text-slate-secondary dark:text-slate-300">
+                <p className="mt-1.5 text-sm text-slate-secondary">
                   Use at least 12 characters with an uppercase letter, lowercase letter, number, and symbol.
                 </p>
               </div>
 
               <div>
-                <label htmlFor="new-password" className="block text-sm font-medium text-navy dark:text-slate-200 mb-1.5">
+                <label htmlFor="new-password" className="block text-sm font-medium text-navy mb-1.5">
                   New password
                 </label>
                 <input
@@ -521,12 +508,12 @@ export function AdminAuthGate({
                   required
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
-                  className="w-full px-3.5 py-2.5 min-h-[44px] rounded-[10px] border border-slate-300 dark:border-white/20 bg-white dark:bg-navy text-navy dark:text-white text-sm"
+                  className="w-full px-3.5 py-2.5 min-h-[44px] rounded-[10px] border border-slate-300 bg-white text-navy text-sm"
                 />
               </div>
 
               <div>
-                <label htmlFor="confirm-password" className="block text-sm font-medium text-navy dark:text-slate-200 mb-1.5">
+                <label htmlFor="confirm-password" className="block text-sm font-medium text-navy mb-1.5">
                   Confirm new password
                 </label>
                 <input
@@ -536,7 +523,7 @@ export function AdminAuthGate({
                   required
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
-                  className="w-full px-3.5 py-2.5 min-h-[44px] rounded-[10px] border border-slate-300 dark:border-white/20 bg-white dark:bg-navy text-navy dark:text-white text-sm"
+                  className="w-full px-3.5 py-2.5 min-h-[44px] rounded-[10px] border border-slate-300 bg-white text-navy text-sm"
                 />
               </div>
 
@@ -557,10 +544,10 @@ export function AdminAuthGate({
               noValidate
             >
               <div>
-                <h1 className="text-2xl font-bold tracking-tight text-navy dark:text-white">
+                <h1 className="text-2xl font-bold tracking-tight text-navy">
                   Set up two-factor login
                 </h1>
-                <p className="mt-1.5 text-sm text-slate-secondary dark:text-slate-300">
+                <p className="mt-1.5 text-sm text-slate-secondary">
                   Scan this QR code with Google Authenticator, Authy, 1Password, or Microsoft Authenticator, then enter the 6-digit code.
                 </p>
               </div>
@@ -576,16 +563,16 @@ export function AdminAuthGate({
               )}
 
               {enrollSecret && (
-                <div className="rounded-[10px] bg-surface-muted dark:bg-navy border border-slate-200 dark:border-white/10 p-3 text-xs">
-                  <div className="text-slate-secondary dark:text-slate-400">Manual setup key</div>
-                  <div className="mt-1 font-mono text-navy dark:text-white break-all select-all">
+                <div className="rounded-[10px] bg-surface-muted border border-slate-200 p-3 text-xs">
+                  <div className="text-slate-secondary">Manual setup key</div>
+                  <div className="mt-1 font-mono text-navy break-all select-all">
                     {enrollSecret}
                   </div>
                 </div>
               )}
 
               <div>
-                <label htmlFor="enroll-totp" className="block text-sm font-medium text-navy dark:text-slate-200 mb-1.5">
+                <label htmlFor="enroll-totp" className="block text-sm font-medium text-navy mb-1.5">
                   6-digit verification code
                 </label>
                 <input
@@ -597,7 +584,7 @@ export function AdminAuthGate({
                   placeholder="123456"
                   value={totpCode}
                   onChange={(e) => setTotpCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
-                  className="w-full px-3.5 py-2.5 min-h-[44px] rounded-[10px] border border-slate-300 dark:border-white/20 bg-white dark:bg-navy text-navy dark:text-white text-center text-lg tracking-[0.35em] font-mono tabular-nums"
+                  className="w-full px-3.5 py-2.5 min-h-[44px] rounded-[10px] border border-slate-300 bg-white text-navy text-center text-lg tracking-[0.35em] font-mono tabular-nums"
                 />
               </div>
 
@@ -613,7 +600,7 @@ export function AdminAuthGate({
               <button
                 type="button"
                 onClick={handleSignOut}
-                className="w-full inline-flex items-center justify-center gap-2 text-sm text-slate-secondary dark:text-slate-300 hover:text-navy dark:hover:text-white py-2 cursor-pointer"
+                className="w-full inline-flex items-center justify-center gap-2 text-sm text-slate-secondary hover:text-navy py-2 cursor-pointer"
               >
                 <LogOut className="w-4 h-4" aria-hidden="true" />
                 <span>Cancel &amp; sign out</span>
@@ -628,16 +615,16 @@ export function AdminAuthGate({
               noValidate
             >
               <div>
-                <h1 className="text-2xl font-bold tracking-tight text-navy dark:text-white">
+                <h1 className="text-2xl font-bold tracking-tight text-navy">
                   Two-factor verification
                 </h1>
-                <p className="mt-1.5 text-sm text-slate-secondary dark:text-slate-300">
+                <p className="mt-1.5 text-sm text-slate-secondary">
                   Enter the current 6-digit code from your authenticator app to unlock the admin dashboard.
                 </p>
               </div>
 
               <div>
-                <label htmlFor="verify-totp" className="block text-sm font-medium text-navy dark:text-slate-200 mb-1.5">
+                <label htmlFor="verify-totp" className="block text-sm font-medium text-navy mb-1.5">
                   Authenticator code
                 </label>
                 <input
@@ -649,7 +636,7 @@ export function AdminAuthGate({
                   placeholder="123456"
                   value={totpCode}
                   onChange={(e) => setTotpCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
-                  className="w-full px-3.5 py-2.5 min-h-[44px] rounded-[10px] border border-slate-300 dark:border-white/20 bg-white dark:bg-navy text-navy dark:text-white text-center text-lg tracking-[0.35em] font-mono tabular-nums"
+                  className="w-full px-3.5 py-2.5 min-h-[44px] rounded-[10px] border border-slate-300 bg-white text-navy text-center text-lg tracking-[0.35em] font-mono tabular-nums"
                 />
               </div>
 
@@ -665,7 +652,7 @@ export function AdminAuthGate({
               <button
                 type="button"
                 onClick={handleSignOut}
-                className="w-full inline-flex items-center justify-center gap-2 text-sm text-slate-secondary dark:text-slate-300 hover:text-navy dark:hover:text-white py-2 cursor-pointer"
+                className="w-full inline-flex items-center justify-center gap-2 text-sm text-slate-secondary hover:text-navy py-2 cursor-pointer"
               >
                 <LogOut className="w-4 h-4" aria-hidden="true" />
                 <span>Sign out</span>

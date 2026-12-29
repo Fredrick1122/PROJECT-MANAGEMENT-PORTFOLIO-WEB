@@ -133,14 +133,14 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
       </section>
 
       {/* 2. Projects */}
-      <section id="projects" className="bg-white dark:bg-[#0b101d] scroll-mt-16">
+      <section id="projects" className="bg-white scroll-mt-16">
         <div className="max-w-[1200px] mx-auto px-5 sm:px-8 py-16 sm:py-20">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div className="max-w-2xl">
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-navy dark:text-white leading-tight text-balance">
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-navy leading-tight text-balance">
                 Selected Portfolio Projects
               </h2>
-              <p className="mt-3 text-base text-slate-secondary dark:text-slate-300 leading-relaxed">
+              <p className="mt-3 text-base text-slate-secondary leading-relaxed">
                 Structured ClickUp implementations, event planning case studies, and volunteer programme delivery. Each project clearly states whether it is self-directed portfolio work, a planning case study, or volunteer event delivery.
               </p>
             </div>
@@ -148,7 +148,7 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
             <div
               role="tablist"
               aria-label="Filter projects by category"
-              className="flex flex-wrap items-center gap-1.5 p-1 bg-surface-muted dark:bg-navy-card border border-slate-200 dark:border-white/10 rounded-[10px] self-start md:self-auto"
+              className="flex flex-wrap items-center gap-1.5 p-1 bg-surface-muted border border-slate-200 rounded-[10px] self-start md:self-auto"
             >
               {PROJECT_FILTERS.map((filter) => {
                 const isActive = activeFilter === filter;
@@ -161,8 +161,8 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
                     onClick={() => setActiveFilter(filter)}
                     className={`px-3.5 py-2 text-xs sm:text-sm font-medium rounded-[8px] whitespace-nowrap shrink-0 cursor-pointer min-h-[36px] ${
                       isActive
-                        ? 'bg-navy dark:bg-teal-accent text-white dark:text-navy'
-                        : 'text-slate-secondary dark:text-slate-300 hover:text-navy dark:hover:text-white'
+                        ? 'bg-navy text-white'
+                        : 'text-slate-secondary hover:text-navy'
                     }`}
                   >
                     {filter}
@@ -188,9 +188,9 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
                     e.preventDefault();
                     onNavigate(projectPath);
                   }}
-                  className="group bg-white dark:bg-navy-card rounded-xl border border-slate-200 dark:border-white/10 overflow-hidden flex flex-col h-full hover:border-teal-text dark:hover:border-teal-accent focus-visible:outline-2 focus-visible:outline-teal-accent"
+                  className="group bg-white rounded-xl border border-slate-200 overflow-hidden flex flex-col h-full hover:border-teal-text focus-visible:outline-2 focus-visible:outline-teal-accent"
                 >
-                  <div className="aspect-[16/10] bg-navy overflow-hidden border-b border-slate-200 dark:border-white/10 shrink-0">
+                  <div className="aspect-[16/10] bg-navy overflow-hidden border-b border-slate-200 shrink-0">
                     {project.coverVariant !== 'summit-graphic' && coverSrc ? (
                       <img
                         src={coverSrc}
@@ -204,27 +204,27 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
                   </div>
 
                   <div className="p-6 flex flex-col flex-1">
-                    <div className="text-xs font-medium text-teal-text dark:text-teal-accent">
+                    <div className="text-xs font-medium text-teal-text">
                       {project.label}
-                      <span className="mx-1.5 text-slate-300 dark:text-slate-600" aria-hidden="true">
+                      <span className="mx-1.5 text-slate-300" aria-hidden="true">
                         ·
                       </span>
-                      <span className="text-slate-secondary dark:text-slate-300">{project.dateLabel}</span>
+                      <span className="text-slate-secondary">{project.dateLabel}</span>
                     </div>
 
-                    <h3 className="mt-2.5 text-lg font-semibold tracking-tight text-navy dark:text-white leading-snug">
+                    <h3 className="mt-2.5 text-lg font-semibold tracking-tight text-navy leading-snug">
                       {project.title}
                     </h3>
 
-                    <p className="mt-2 text-sm text-slate-secondary dark:text-slate-300 leading-relaxed">
+                    <p className="mt-2 text-sm text-slate-secondary leading-relaxed">
                       {project.oneLineSummary}
                     </p>
 
-                    <div className="mt-4 pt-4 border-t border-slate-100 dark:border-white/10 text-xs text-slate-secondary dark:text-slate-300 flex flex-wrap items-center gap-x-2 gap-y-1">
+                    <div className="mt-4 pt-4 border-t border-slate-100 text-xs text-slate-secondary flex flex-wrap items-center gap-x-2 gap-y-1">
                       {project.toolTags.map((tag, i) => (
                         <span key={tag} className="inline-flex items-center gap-2">
                           {i > 0 && (
-                            <span className="text-slate-300 dark:text-slate-600" aria-hidden="true">
+                            <span className="text-slate-300" aria-hidden="true">
                               ·
                             </span>
                           )}
@@ -233,7 +233,7 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
                       ))}
                     </div>
 
-                    <div className="mt-auto pt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-teal-text dark:text-teal-accent group-hover:text-navy dark:group-hover:text-white">
+                    <div className="mt-auto pt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-teal-text group-hover:text-navy">
                       <span>View case study</span>
                       <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
                     </div>
@@ -246,11 +246,11 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
       </section>
 
       {/* 3. About */}
-      <section id="about" className="bg-surface-muted dark:bg-[#11182b] scroll-mt-16">
+      <section id="about" className="bg-surface-muted scroll-mt-16">
         <div className="max-w-[1200px] mx-auto px-5 sm:px-8 py-16 sm:py-20">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             <div className="lg:col-span-5 flex justify-center lg:justify-start">
-              <div className="w-full max-w-[300px] sm:max-w-[340px] lg:max-w-[360px] aspect-[4/5] rounded-xl overflow-hidden bg-white border border-slate-200 dark:border-white/15">
+              <div className="w-full max-w-[300px] sm:max-w-[340px] lg:max-w-[360px] aspect-[4/5] rounded-xl overflow-hidden bg-white border border-slate-200">
                 {aboutSrc && (
                   <img
                     src={aboutSrc}
@@ -263,20 +263,20 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
             </div>
 
             <div className="lg:col-span-7">
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-navy dark:text-white leading-tight text-balance">
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-navy leading-tight text-balance">
                 About
               </h2>
-              <div className="mt-5 space-y-4 text-base text-slate-700 dark:text-slate-200 leading-relaxed max-w-[65ch]">
+              <div className="mt-5 space-y-4 text-base text-slate-700 leading-relaxed max-w-[65ch]">
                 {profile.aboutParagraphs.map((paragraph, idx) => (
                   <p key={idx}>{paragraph}</p>
                 ))}
               </div>
 
-              <div className="mt-8 pt-6 border-t border-slate-200 dark:border-white/10">
-                <div className="text-xs font-semibold text-teal-text dark:text-teal-accent">
+              <div className="mt-8 pt-6 border-t border-slate-200">
+                <div className="text-xs font-semibold text-teal-text">
                   Target roles
                 </div>
-                <p className="mt-2 text-sm font-medium text-navy dark:text-white leading-relaxed">
+                <p className="mt-2 text-sm font-medium text-navy leading-relaxed">
                   {profile.targetRoles.join(' · ')}
                 </p>
               </div>
@@ -289,27 +289,27 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
       <HowIDeliverSection />
 
       {/* 5. Experience */}
-      <section id="experience" className="bg-surface-muted dark:bg-[#11182b] scroll-mt-16">
+      <section id="experience" className="bg-surface-muted scroll-mt-16">
         <div className="max-w-[1200px] mx-auto px-5 sm:px-8 py-16 sm:py-20">
           <div className="max-w-2xl">
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-navy dark:text-white leading-tight text-balance">
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-navy leading-tight text-balance">
               Experience Summary
             </h2>
-            <p className="mt-3 text-base text-slate-secondary dark:text-slate-300 leading-relaxed">
+            <p className="mt-3 text-base text-slate-secondary leading-relaxed">
               Overview of delivery background, methodologies, budget coordination, and core project management capabilities.
             </p>
           </div>
 
-          <div className="mt-10 bg-white dark:bg-navy-card rounded-xl border border-slate-200 dark:border-white/10 divide-y divide-slate-200 dark:divide-white/10 overflow-hidden">
+          <div className="mt-10 bg-white rounded-xl border border-slate-200 divide-y divide-slate-200 overflow-hidden">
             {experience.map((item) => (
               <div
                 key={item.id}
                 className="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-8 px-6 py-5 sm:px-8 sm:py-6"
               >
-                <div className="md:col-span-4 text-sm font-semibold text-navy dark:text-white">
+                <div className="md:col-span-4 text-sm font-semibold text-navy">
                   {item.label}
                 </div>
-                <div className="md:col-span-8 text-sm sm:text-[15px] text-slate-700 dark:text-slate-200 leading-relaxed tabular-nums">
+                <div className="md:col-span-8 text-sm sm:text-[15px] text-slate-700 leading-relaxed tabular-nums">
                   {item.value}
                 </div>
               </div>
@@ -318,15 +318,15 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
 
           {/* Certifications & Uploaded Documents */}
           <div className="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-            <div className="lg:col-span-5 bg-white dark:bg-navy-card rounded-xl border border-slate-200 dark:border-white/10 p-5 sm:p-6 flex flex-col">
-              <div className="flex items-center gap-2 text-xs font-semibold text-teal-text dark:text-teal-accent">
+            <div className="lg:col-span-5 bg-white rounded-xl border border-slate-200 p-5 sm:p-6 flex flex-col">
+              <div className="flex items-center gap-2 text-xs font-semibold text-teal-text">
                 <Award className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>Verified Certification</span>
               </div>
               <button
                 type="button"
                 onClick={() => setCertLightboxIndex(0)}
-                className="group relative mt-4 block w-full rounded-[8px] overflow-hidden bg-surface-muted dark:bg-[#0b101d] border border-slate-200 dark:border-white/10 cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-teal-accent"
+                className="group relative mt-4 block w-full rounded-[8px] overflow-hidden bg-surface-muted border border-slate-200 cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-teal-accent"
                 aria-label="View PMP certificate full screen"
               >
                 <img
@@ -341,10 +341,10 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
                 </span>
               </button>
               <div className="mt-4">
-                <h3 className="text-lg font-semibold tracking-tight text-navy dark:text-white leading-snug">
+                <h3 className="text-lg font-semibold tracking-tight text-navy leading-snug">
                   {certDoc?.title || 'Project Management Professional (PMP®)'}
                 </h3>
-                <p className="mt-1 text-sm text-slate-secondary dark:text-slate-300 tabular-nums">
+                <p className="mt-1 text-sm text-slate-secondary tabular-nums">
                   {certDoc?.description || 'PMI #4372425 · Valid May 6, 2026 – May 6, 2029'}
                 </p>
               </div>
@@ -354,24 +354,24 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
               {downloadableDocs.map((doc) => (
                 <div
                   key={doc.id}
-                  className="bg-white dark:bg-navy-card rounded-xl border border-slate-200 dark:border-white/10 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 flex-1"
+                  className="bg-white rounded-xl border border-slate-200 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 flex-1"
                 >
                   <div className="min-w-0">
-                    <div className="flex items-center gap-2 text-xs font-medium text-teal-text dark:text-teal-accent">
+                    <div className="flex items-center gap-2 text-xs font-medium text-teal-text">
                       <FileText className="w-4 h-4 shrink-0" aria-hidden="true" />
                       <span>{doc.format}</span>
                     </div>
-                    <h3 className="mt-2 text-lg font-semibold tracking-tight text-navy dark:text-white leading-snug">
+                    <h3 className="mt-2 text-lg font-semibold tracking-tight text-navy leading-snug">
                       {doc.title}
                     </h3>
-                    <p className="mt-1 text-sm text-slate-secondary dark:text-slate-300 leading-relaxed">
+                    <p className="mt-1 text-sm text-slate-secondary leading-relaxed">
                       {doc.description}
                     </p>
                   </div>
                   <a
                     href={sanitizeHref(doc.fileUrl)}
                     download={doc.downloadFilename}
-                    className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-[10px] bg-navy dark:bg-teal-accent text-white dark:text-navy text-sm font-semibold hover:bg-teal-text dark:hover:bg-[#56cfd6] whitespace-nowrap shrink-0 self-start sm:self-center"
+                    className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-[10px] bg-navy text-white text-sm font-semibold hover:bg-teal-text whitespace-nowrap shrink-0 self-start sm:self-center"
                   >
                     <Download className="w-4 h-4 shrink-0" aria-hidden="true" />
                     <span>Download</span>
@@ -384,13 +384,13 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
       </section>
 
       {/* 6. Tools */}
-      <section id="tools" className="bg-white dark:bg-[#0b101d] scroll-mt-16">
+      <section id="tools" className="bg-white scroll-mt-16">
         <div className="max-w-[1200px] mx-auto px-5 sm:px-8 py-16 sm:py-20">
           <div className="max-w-2xl">
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-navy dark:text-white leading-tight text-balance">
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-navy leading-tight text-balance">
               Tools &amp; Platforms
             </h2>
-            <p className="mt-3 text-base text-slate-secondary dark:text-slate-300 leading-relaxed">
+            <p className="mt-3 text-base text-slate-secondary leading-relaxed">
               Project delivery, Agile tracking, documentation, and collaboration platforms used across planning and execution workflows.
             </p>
           </div>
