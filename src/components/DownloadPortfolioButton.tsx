@@ -32,8 +32,8 @@ export function DownloadPortfolioButton({
 
   const buttonStyles =
     variant === 'hero'
-      ? 'inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-[10px] bg-transparent text-bg text-sm font-semibold border border-[#E0E3F5]/25 hover:border-secondary hover:text-secondary disabled:opacity-70 disabled:cursor-wait whitespace-nowrap cursor-pointer'
-      : 'inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-[10px] bg-primary text-white text-sm font-semibold hover:bg-primary-hover disabled:opacity-70 disabled:cursor-wait whitespace-nowrap cursor-pointer';
+      ? 'inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-[8px] bg-transparent text-ink text-sm font-semibold border border-[#5B7CFA] hover:border-link hover:text-link disabled:opacity-70 disabled:cursor-wait whitespace-nowrap cursor-pointer'
+      : 'inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-[8px] bg-gradient-to-r from-[#5B7CFA] to-[#3DD9EB] text-[#0E1230] text-sm font-semibold hover:opacity-90 disabled:opacity-70 disabled:cursor-wait whitespace-nowrap cursor-pointer';
 
   return (
     <div className={`inline-flex flex-col items-start gap-1.5 ${className}`}>

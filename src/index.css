@@ -1,45 +1,33 @@
 @import "tailwindcss";
 
 :root {
-  --si-bg: #f6f7ff;
-  --si-surface: #ffffff;
-  --si-ink: #14163a;
-  --si-ink-muted: #4b4f78;
-  --si-ink-soft: #636891;
-  --si-primary: #4f46e5;
-  --si-primary-hover: #4338ca;
-  --si-secondary: #06b6d4;
-  --si-highlight: #f59e0b;
-  --si-border: #e0e3f5;
-  --si-dark-surface: #14163a;
-  --si-dark-card: #1e2152;
-  --si-dark-well: #10122e;
-  --si-on-dark: #f6f7ff;
-  --si-on-dark-muted: #c7ccf0;
+  --rn-bg-top: #0e1230;
+  --rn-bg-bottom: #171d4d;
+  --rn-surface: #1f2760;
+  --rn-border: #333d7e;
+  --rn-divider: #2c346b;
+  --rn-ink: #f5f7ff;
+  --rn-ink-muted: #c9cfea;
+  --rn-accent-from: #5b7cfa;
+  --rn-accent-to: #3dd9eb;
+  --rn-link: #3dd9eb;
+  --rn-gold: #f2c45a;
 }
 
 @theme {
-  /* Sprint Indigo semantic tokens */
-  --color-bg: #f6f7ff;
-  --color-surface: #ffffff;
-  --color-surface-muted: #f6f7ff;
-  --color-ink: #14163a;
-  --color-ink-muted: #4b4f78;
-  --color-primary: #4f46e5;
-  --color-primary-hover: #4338ca;
-  --color-secondary: #06b6d4;
-  --color-highlight: #f59e0b;
-  --color-border: #e0e3f5;
-
-  /* Mapped legacy tokens -> Sprint Indigo palette */
-  --color-navy: #14163a;
-  --color-navy-card: #1e2152;
-  --color-navy-soft: #10122e;
-  --color-teal-accent: #06b6d4;
-  --color-teal-text: #4f46e5;
-  --color-slate-secondary: #4b4f78;
-  --color-purple-accent: #4f46e5;
-  --color-amber-accent: #f59e0b;
+  /* Refined Navy semantic tokens */
+  --color-bg: #0e1230;
+  --color-surface: #1f2760;
+  --color-surface-deep: #171d4d;
+  --color-ink: #f5f7ff;
+  --color-ink-muted: #c9cfea;
+  --color-primary: #5b7cfa;
+  --color-primary-hover: #3dd9eb;
+  --color-link: #3dd9eb;
+  --color-secondary: #3dd9eb;
+  --color-highlight: #f2c45a;
+  --color-border: #333d7e;
+  --color-divider: #2c346b;
 
   --font-sans: "Manrope", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
@@ -47,43 +35,47 @@
 @layer base {
   html {
     scroll-behavior: auto;
+    color-scheme: dark;
     font-family: var(--font-sans);
-    background-color: var(--si-bg);
-    color: var(--si-ink);
+    background-color: var(--rn-bg-top);
+    color: var(--rn-ink);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     scrollbar-width: thin;
-    scrollbar-color: var(--si-primary) var(--si-bg);
+    scrollbar-color: var(--rn-border) var(--rn-bg-top);
   }
 
   body {
     overflow-x: hidden;
-    background-color: var(--si-bg);
-    color: var(--si-ink);
+    min-height: 100vh;
+    background: linear-gradient(180deg, var(--rn-bg-top) 0%, var(--rn-bg-bottom) 100%);
+    background-attachment: fixed;
+    color: var(--rn-ink);
     text-rendering: optimizeLegibility;
   }
 
   ::selection {
-    background-color: rgba(79, 70, 229, 0.18);
-    color: var(--si-ink);
+    background-color: rgba(91, 124, 250, 0.35);
+    color: var(--rn-ink);
   }
 
   :focus-visible {
-    outline: 2px solid var(--si-primary);
+    outline: 2px solid var(--rn-link);
     outline-offset: 2px;
   }
 
   input,
   textarea,
   select {
-    accent-color: var(--si-primary);
+    accent-color: var(--rn-accent-from);
+    color-scheme: dark;
   }
 
   input:focus-visible,
   textarea:focus-visible,
   select:focus-visible {
-    border-color: var(--si-primary);
-    outline: 2px solid rgba(79, 70, 229, 0.25);
+    border-color: var(--rn-link);
+    outline: 2px solid rgba(61, 217, 235, 0.35);
     outline-offset: 0;
   }
 
@@ -93,17 +85,17 @@
   }
 
   ::-webkit-scrollbar-track {
-    background: var(--si-bg);
+    background: var(--rn-bg-top);
   }
 
   ::-webkit-scrollbar-thumb {
-    background-color: #b7bce4;
+    background-color: var(--rn-border);
     border-radius: 9999px;
-    border: 2px solid var(--si-bg);
+    border: 2px solid var(--rn-bg-top);
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background-color: var(--si-primary);
+    background-color: var(--rn-accent-from);
   }
 }
 

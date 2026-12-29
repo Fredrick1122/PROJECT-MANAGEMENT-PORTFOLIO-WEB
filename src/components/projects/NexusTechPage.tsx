@@ -120,7 +120,7 @@ export function NexusTechPage({ onNavigate }: NexusTechPageProps) {
                   className="bg-surface rounded-xl border border-border p-5 flex flex-col"
                 >
                   <span
-                    className="w-7 h-7 rounded-full bg-primary text-white text-xs font-semibold flex items-center justify-center tabular-nums"
+                    className="w-7 h-7 rounded-[8px] bg-gradient-to-r from-[#5B7CFA] to-[#3DD9EB] text-[#0E1230] text-xs font-bold flex items-center justify-center tabular-nums"
                     aria-hidden="true"
                   >
                     {card.number}
@@ -144,15 +144,15 @@ export function NexusTechPage({ onNavigate }: NexusTechPageProps) {
             <p className="mt-2 text-sm sm:text-[15px] text-ink-muted max-w-[65ch]">
               Six stages guiding product work from backlog classification through sprint execution and stakeholder reporting.
             </p>
-            <div className="mt-5 bg-ink rounded-xl p-5 sm:p-6 border border-[#E0E3F5]/15">
+            <div className="mt-5 bg-surface-deep rounded-xl p-5 sm:p-6 border border-border">
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
                 {PROJECT_NEXUS.workflowSteps.map((item, idx) => (
                   <div
                     key={item.step}
-                    className="relative bg-navy-card border border-[#E0E3F5]/15 rounded-[10px] p-4 flex flex-col"
+                    className="relative bg-surface border border-border rounded-[10px] p-4 flex flex-col"
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-[11px] font-semibold text-[#A5B4FC] tabular-nums">
+                      <span className="text-[11px] font-semibold text-link tabular-nums">
                         Step {idx + 1}
                       </span>
                       {idx < PROJECT_NEXUS.workflowSteps.length - 1 && (
@@ -162,10 +162,10 @@ export function NexusTechPage({ onNavigate }: NexusTechPageProps) {
                         />
                       )}
                     </div>
-                    <div className="mt-2 text-sm font-semibold text-bg">
+                    <div className="mt-2 text-sm font-semibold text-ink">
                       {item.step}
                     </div>
-                    <div className="mt-1 text-xs text-[#C7CCF0] leading-snug">
+                    <div className="mt-1 text-xs text-ink-muted leading-snug">
                       {item.detail}
                     </div>
                   </div>

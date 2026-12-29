@@ -56,8 +56,8 @@ export function SummitWorksPage({ onNavigate }: SummitWorksPageProps) {
     >
       <div className="space-y-14">
         {/* Notice that no summit screenshots were attached */}
-        <div className="bg-surface border border-border rounded-xl p-5 flex items-start gap-3 text-sm text-[#282B54] leading-relaxed">
-          <Info className="w-5 h-5 text-primary shrink-0 mt-0.5" aria-hidden="true" />
+        <div className="bg-surface border border-border rounded-xl p-5 flex items-start gap-3 text-sm text-ink/90 leading-relaxed">
+          <Info className="w-5 h-5 text-secondary shrink-0 mt-0.5" aria-hidden="true" />
           <p>
             No SummitWorks screenshot files (<code className="text-xs bg-bg border border-border px-1.5 py-0.5 rounded text-ink">summit-*.jpg</code>) were attached. Rather than fabricating a Gantt chart, milestone names, individual risks, or budget lines, this page presents the verified scope and planning sequence directly from the case study record.
           </p>
@@ -81,7 +81,7 @@ export function SummitWorksPage({ onNavigate }: SummitWorksPageProps) {
                   className="bg-surface rounded-xl border border-border p-5 flex items-center gap-3.5"
                 >
                   <div className="w-10 h-10 rounded-lg bg-bg border border-border flex items-center justify-center shrink-0">
-                    <Icon className="w-5 h-5 text-primary" aria-hidden="true" />
+                    <Icon className="w-5 h-5 text-secondary" aria-hidden="true" />
                   </div>
                   <div className="text-sm font-semibold text-ink leading-snug">
                     {item.title}
@@ -101,16 +101,16 @@ export function SummitWorksPage({ onNavigate }: SummitWorksPageProps) {
             Five core actions taken to bring schedule, dependencies, risks, and dashboards into one ClickUp project plan.
           </p>
 
-          <div className="mt-6 bg-ink rounded-xl p-6 sm:p-7 border border-[#E0E3F5]/15">
+          <div className="mt-6 bg-surface-deep rounded-xl p-6 sm:p-7 border border-border">
             <div className="grid grid-cols-1 md:grid-cols-5 gap-4 items-stretch">
               {PROJECT_SUMMIT.actionSteps.map((action, idx) => (
                 <div
                   key={action.step}
-                  className="bg-navy-card border border-[#E0E3F5]/15 rounded-[10px] p-4 flex flex-col justify-between"
+                  className="bg-surface border border-border rounded-[10px] p-4 flex flex-col justify-between"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span
-                      className="w-7 h-7 rounded-full bg-primary text-white text-xs font-semibold flex items-center justify-center tabular-nums"
+                      className="w-7 h-7 rounded-[8px] bg-gradient-to-r from-[#5B7CFA] to-[#3DD9EB] text-[#0E1230] text-xs font-bold flex items-center justify-center tabular-nums"
                       aria-hidden="true"
                     >
                       {action.step}
@@ -122,7 +122,7 @@ export function SummitWorksPage({ onNavigate }: SummitWorksPageProps) {
                       />
                     )}
                   </div>
-                  <p className="mt-4 text-sm font-medium text-bg leading-snug">
+                  <p className="mt-4 text-sm font-medium text-ink leading-snug">
                     {action.label}
                   </p>
                 </div>

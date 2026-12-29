@@ -48,34 +48,54 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
 
   return (
     <main>
-      {/* 1. Hero (Sprint Indigo Dark #14163A) */}
-      <section className="relative bg-ink text-bg">
+      {/* 1. Hero (Refined Navy #0E1230 -> #171D4D) */}
+      <section className="relative text-ink">
         <div className="max-w-[1200px] mx-auto px-5 sm:px-8 py-16 sm:py-20">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             <div className="lg:col-span-7 order-2 lg:order-1">
-              <h1 className="text-3xl sm:text-4xl lg:text-[46px] font-bold tracking-tight text-bg leading-[1.12] text-balance">
+              <h1 className="text-3xl sm:text-4xl lg:text-[46px] font-bold tracking-tight text-ink leading-[1.12] text-balance">
                 {profile.fullName}
               </h1>
 
-              <p className="mt-3.5 text-sm sm:text-base font-medium text-secondary tracking-wide">
+              <p className="mt-3.5 text-sm sm:text-base font-medium text-link tracking-wide">
                 {profile.title}
               </p>
 
-              <p className="mt-5 text-base sm:text-lg text-[#E0E3F5] leading-relaxed max-w-[58ch]">
+              <p className="mt-5 text-base sm:text-lg text-ink-muted leading-relaxed max-w-[58ch]">
                 {profile.tagline}
               </p>
 
-              <div className="mt-6 flex flex-wrap items-center gap-x-2.5 gap-y-2 text-sm text-[#C7CCF0]">
+              <div className="mt-6 flex flex-wrap items-center gap-x-2.5 gap-y-2 text-sm text-ink-muted">
                 {profile.badges.map((badge, idx) => (
                   <span key={badge} className="inline-flex items-center gap-2.5">
                     {idx > 0 && (
-                      <span className="text-[#8B92BF]" aria-hidden="true">
+                      <span className="text-border" aria-hidden="true">
                         ·
                       </span>
                     )}
                     <span>{badge}</span>
                   </span>
                 ))}
+              </div>
+
+              {/* Key facts: two side-by-side gold stat cards */}
+              <div className="mt-7 grid grid-cols-2 gap-3 sm:gap-4 max-w-[440px]">
+                <div className="bg-surface border border-border rounded-xl p-4 sm:p-5">
+                  <div className="text-2xl sm:text-[28px] font-bold tracking-tight text-highlight leading-none">
+                    PMP
+                  </div>
+                  <div className="mt-1.5 text-xs sm:text-sm text-ink-muted">
+                    Certified
+                  </div>
+                </div>
+                <div className="bg-surface border border-border rounded-xl p-4 sm:p-5">
+                  <div className="text-2xl sm:text-[28px] font-bold tracking-tight text-highlight leading-none tabular-nums">
+                    5 years
+                  </div>
+                  <div className="mt-1.5 text-xs sm:text-sm text-ink-muted">
+                    Project management
+                  </div>
+                </div>
               </div>
 
               <div className="mt-8 flex flex-wrap items-start gap-3">
@@ -85,7 +105,7 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
                     e.preventDefault();
                     onNavigate('/', 'projects');
                   }}
-                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-[10px] bg-primary text-white text-sm font-semibold hover:bg-primary-hover whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-[8px] bg-gradient-to-r from-[#5B7CFA] to-[#3DD9EB] text-[#0E1230] text-sm font-semibold hover:opacity-90 whitespace-nowrap"
                 >
                   <span>View projects</span>
                   <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -97,7 +117,7 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
                     e.preventDefault();
                     onNavigate('/', 'contact');
                   }}
-                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-[10px] bg-transparent text-bg text-sm font-semibold border border-[#E0E3F5]/25 hover:border-secondary hover:text-secondary whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-[8px] bg-transparent text-ink text-sm font-semibold border border-[#5B7CFA] hover:border-link hover:text-link whitespace-nowrap"
                 >
                   Contact me
                 </a>
@@ -108,7 +128,7 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
                   <a
                     href={sanitizeHref(primaryCv.fileUrl)}
                     download={primaryCv.downloadFilename}
-                    className="inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-[10px] bg-transparent text-bg text-sm font-semibold border border-[#E0E3F5]/25 hover:border-secondary hover:text-secondary whitespace-nowrap"
+                    className="inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-[8px] bg-transparent text-ink text-sm font-semibold border border-[#5B7CFA] hover:border-link hover:text-link whitespace-nowrap"
                   >
                     <Download className="w-4 h-4 shrink-0" aria-hidden="true" />
                     <span>Download CV</span>
@@ -118,26 +138,28 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
             </div>
 
             <div className="lg:col-span-5 order-1 lg:order-2 flex justify-center lg:justify-end">
-              <div className="w-full max-w-[260px] sm:max-w-[320px] lg:max-w-[360px] aspect-[4/5] rounded-xl overflow-hidden bg-surface border border-[#E0E3F5]/20">
-                {heroSrc && (
-                  <img
-                    src={heroSrc}
-                    alt={profile.heroImageAlt}
-                    className="w-full h-full object-cover object-top"
-                  />
-                )}
+              <div className="w-full max-w-[260px] sm:max-w-[320px] lg:max-w-[360px] p-[3px] rounded-[16px] bg-gradient-to-br from-[#5B7CFA] to-[#3DD9EB] shadow-[0_0_32px_rgba(91,124,250,0.35)]">
+                <div className="w-full aspect-[4/5] rounded-[13px] overflow-hidden bg-[#FFFFFF]">
+                  {heroSrc && (
+                    <img
+                      src={heroSrc}
+                      alt={profile.heroImageAlt}
+                      className="w-full h-full object-cover object-top"
+                    />
+                  )}
+                </div>
               </div>
             </div>
           </div>
         </div>
         <div
-          className="absolute inset-x-0 bottom-0 h-[3px] bg-gradient-to-r from-[#4F46E5] to-[#06B6D4]"
+          className="absolute inset-x-0 bottom-0 h-[1px] bg-divider"
           aria-hidden="true"
         />
       </section>
 
       {/* 2. Projects */}
-      <section id="projects" className="bg-bg scroll-mt-16">
+      <section id="projects" className="scroll-mt-16">
         <div className="max-w-[1200px] mx-auto px-5 sm:px-8 py-16 sm:py-20">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div className="max-w-2xl">
@@ -163,9 +185,9 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => setActiveFilter(filter)}
-                    className={`px-3.5 py-2 text-xs sm:text-sm font-medium rounded-[8px] whitespace-nowrap shrink-0 cursor-pointer min-h-[36px] ${
+                    className={`px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-[8px] whitespace-nowrap shrink-0 cursor-pointer min-h-[36px] ${
                       isActive
-                        ? 'bg-primary text-white'
+                        ? 'bg-gradient-to-r from-[#5B7CFA] to-[#3DD9EB] text-[#0E1230]'
                         : 'text-ink-muted hover:text-ink'
                     }`}
                   >
@@ -192,9 +214,9 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
                     e.preventDefault();
                     onNavigate(projectPath);
                   }}
-                  className="group bg-surface rounded-xl border border-border overflow-hidden flex flex-col h-full hover:border-primary focus-visible:outline-2 focus-visible:outline-primary"
+                  className="group bg-surface rounded-xl border border-border overflow-hidden flex flex-col h-full hover:border-link focus-visible:outline-2 focus-visible:outline-secondary"
                 >
-                  <div className="aspect-[16/10] bg-ink overflow-hidden border-b border-border shrink-0">
+                  <div className="aspect-[16/10] bg-surface-deep overflow-hidden border-b border-border shrink-0">
                     {project.coverVariant !== 'summit-graphic' && coverSrc ? (
                       <img
                         src={coverSrc}
@@ -208,9 +230,9 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
                   </div>
 
                   <div className="p-6 flex flex-col flex-1">
-                    <div className="text-xs font-medium text-primary">
+                    <div className="text-xs font-medium text-link">
                       {project.label}
-                      <span className="mx-1.5 text-[#B7BCE4]" aria-hidden="true">
+                      <span className="mx-1.5 text-border" aria-hidden="true">
                         ·
                       </span>
                       <span className="text-ink-muted">{project.dateLabel}</span>
@@ -228,7 +250,7 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
                       {project.toolTags.map((tag, i) => (
                         <span key={tag} className="inline-flex items-center gap-2">
                           {i > 0 && (
-                            <span className="text-[#B7BCE4]" aria-hidden="true">
+                            <span className="text-border" aria-hidden="true">
                               ·
                             </span>
                           )}
@@ -237,7 +259,7 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
                       ))}
                     </div>
 
-                    <div className="mt-auto pt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-primary group-hover:text-primary-hover">
+                    <div className="mt-auto pt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-link group-hover:text-ink">
                       <span>View case study</span>
                       <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
                     </div>
@@ -250,7 +272,7 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
       </section>
 
       {/* 3. About */}
-      <section id="about" className="bg-surface border-t border-border scroll-mt-16">
+      <section id="about" className="border-t border-divider scroll-mt-16">
         <div className="max-w-[1200px] mx-auto px-5 sm:px-8 py-16 sm:py-20">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             <div className="lg:col-span-5 flex justify-center lg:justify-start">
@@ -270,14 +292,14 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
               <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-ink leading-tight text-balance">
                 About
               </h2>
-              <div className="mt-5 space-y-4 text-base text-[#282B54] leading-relaxed max-w-[65ch]">
+              <div className="mt-5 space-y-4 text-base text-ink/90 leading-relaxed max-w-[65ch]">
                 {profile.aboutParagraphs.map((paragraph, idx) => (
                   <p key={idx}>{paragraph}</p>
                 ))}
               </div>
 
               <div className="mt-8 pt-6 border-t border-border">
-                <div className="text-xs font-semibold text-primary">
+                <div className="text-xs font-semibold text-link">
                   Target roles
                 </div>
                 <p className="mt-2 text-sm font-medium text-ink leading-relaxed">
@@ -293,7 +315,7 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
       <HowIDeliverSection />
 
       {/* 5. Experience */}
-      <section id="experience" className="bg-bg border-t border-border scroll-mt-16">
+      <section id="experience" className="border-t border-divider scroll-mt-16">
         <div className="max-w-[1200px] mx-auto px-5 sm:px-8 py-16 sm:py-20">
           <div className="max-w-2xl">
             <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-ink leading-tight text-balance">
@@ -313,7 +335,7 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
                 <div className="md:col-span-4 text-sm font-semibold text-ink">
                   {item.label}
                 </div>
-                <div className="md:col-span-8 text-sm sm:text-[15px] text-[#282B54] leading-relaxed tabular-nums">
+                <div className="md:col-span-8 text-sm sm:text-[15px] text-ink-muted leading-relaxed tabular-nums">
                   {item.value}
                 </div>
               </div>
@@ -323,14 +345,14 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
           {/* Certifications & Uploaded Documents */}
           <div className="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
             <div className="lg:col-span-5 bg-surface rounded-xl border border-border p-5 sm:p-6 flex flex-col">
-              <div className="flex items-center gap-2 text-xs font-semibold text-primary">
-                <Award className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <div className="flex items-center gap-2 text-xs font-semibold text-link">
+                <Award className="w-4 h-4 text-secondary shrink-0" aria-hidden="true" />
                 <span>Verified Certification</span>
               </div>
               <button
                 type="button"
                 onClick={() => setCertLightboxIndex(0)}
-                className="group relative mt-4 block w-full rounded-[8px] overflow-hidden bg-bg border border-border cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-primary"
+                className="group relative mt-4 block w-full rounded-[8px] overflow-hidden bg-ink border border-border cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-secondary"
                 aria-label="View PMP certificate full screen"
               >
                 <img
@@ -339,7 +361,7 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
                   loading="lazy"
                   className="w-full h-auto block object-contain"
                 />
-                <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md bg-ink/90 text-bg text-xs font-medium border border-[#E0E3F5]/20 opacity-90 group-hover:opacity-100">
+                <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md bg-bg/90 text-ink text-xs font-medium border border-border opacity-90 group-hover:opacity-100">
                   <Maximize2 className="w-3.5 h-3.5 text-secondary" aria-hidden="true" />
                   <span>Expand</span>
                 </span>
@@ -361,8 +383,8 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
                   className="bg-surface rounded-xl border border-border p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 flex-1"
                 >
                   <div className="min-w-0">
-                    <div className="flex items-center gap-2 text-xs font-medium text-primary">
-                      <FileText className="w-4 h-4 shrink-0" aria-hidden="true" />
+                    <div className="flex items-center gap-2 text-xs font-medium text-link">
+                      <FileText className="w-4 h-4 text-secondary shrink-0" aria-hidden="true" />
                       <span>{doc.format}</span>
                     </div>
                     <h3 className="mt-2 text-lg font-semibold tracking-tight text-ink leading-snug">
@@ -375,7 +397,7 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
                   <a
                     href={sanitizeHref(doc.fileUrl)}
                     download={doc.downloadFilename}
-                    className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-[10px] bg-primary text-white text-sm font-semibold hover:bg-primary-hover whitespace-nowrap shrink-0 self-start sm:self-center"
+                    className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-[8px] bg-gradient-to-r from-[#5B7CFA] to-[#3DD9EB] text-[#0E1230] text-sm font-semibold hover:opacity-90 whitespace-nowrap shrink-0 self-start sm:self-center"
                   >
                     <Download className="w-4 h-4 shrink-0" aria-hidden="true" />
                     <span>Download</span>
@@ -388,7 +410,7 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
       </section>
 
       {/* 6. Tools */}
-      <section id="tools" className="bg-surface border-t border-border scroll-mt-16">
+      <section id="tools" className="border-t border-divider scroll-mt-16">
         <div className="max-w-[1200px] mx-auto px-5 sm:px-8 py-16 sm:py-20">
           <div className="max-w-2xl">
             <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-ink leading-tight text-balance">

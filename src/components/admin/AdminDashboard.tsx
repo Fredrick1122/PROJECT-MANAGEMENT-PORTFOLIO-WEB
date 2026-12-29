@@ -330,16 +330,16 @@ export function AdminDashboard({
   };
 
   const inputCls =
-    'w-full px-3.5 py-2.5 min-h-[42px] rounded-[10px] border border-border bg-surface text-ink text-sm focus-visible:border-primary focus-visible:outline-2 focus-visible:outline-primary/25';
+    'w-full px-3.5 py-2.5 min-h-[42px] rounded-[10px] border border-border bg-bg text-ink text-sm focus-visible:border-link focus-visible:outline-2 focus-visible:outline-link/30';
 
   return (
-    <div className="min-h-screen bg-bg text-ink flex flex-col">
-      <header className="sticky top-0 z-40 bg-ink border-b border-[#E0E3F5]/15">
+    <div className="min-h-screen text-ink flex flex-col">
+      <header className="sticky top-0 z-40 bg-[#0E1230] border-b border-divider">
         <div className="max-w-[1200px] mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <span className="text-base font-semibold text-bg">Admin Dashboard</span>
+            <span className="text-base font-semibold text-ink">Admin Dashboard</span>
             {dirty && (
-              <span className="px-2 py-0.5 rounded text-xs font-medium bg-highlight/20 text-highlight">
+              <span className="px-2 py-0.5 rounded text-xs font-semibold bg-highlight text-[#0E1230]">
                 Unsaved changes
               </span>
             )}
@@ -349,7 +349,7 @@ export function AdminDashboard({
             <button
               type="button"
               onClick={() => confirmLeaveIfDirty(onNavigateHome)}
-              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 text-sm text-[#E0E3F5] hover:text-secondary cursor-pointer"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 text-sm text-ink-muted hover:text-secondary cursor-pointer"
             >
               <ExternalLink className="w-4 h-4" />
               <span>View site</span>
@@ -357,7 +357,7 @@ export function AdminDashboard({
             <button
               type="button"
               onClick={() => confirmLeaveIfDirty(() => void handleSignOut())}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-[10px] border border-[#E0E3F5]/25 text-bg text-sm font-semibold hover:border-secondary hover:text-secondary cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-[8px] border border-[#5B7CFA] bg-transparent text-ink text-sm font-semibold hover:bg-[#5B7CFA]/15 cursor-pointer"
             >
               <LogOut className="w-4 h-4" />
               <span>Sign out</span>
@@ -365,14 +365,14 @@ export function AdminDashboard({
           </div>
         </div>
         <div
-          className="absolute inset-x-0 bottom-0 h-[3px] bg-gradient-to-r from-[#4F46E5] to-[#06B6D4]"
+          className="absolute inset-x-0 bottom-0 h-[3px] bg-gradient-to-r from-[#5B7CFA] to-[#3DD9EB]"
           aria-hidden="true"
         />
       </header>
 
       <main className="flex-1 max-w-[1200px] w-full mx-auto px-5 sm:px-8 py-8 space-y-6">
         {inactivityWarning && (
-          <div role="alert" className="rounded-[10px] border border-highlight/50 bg-[#FEF3C7] px-4 py-3 text-sm text-[#78350F]">
+          <div role="alert" className="rounded-[10px] border border-highlight/50 bg-highlight/10 px-4 py-3 text-sm text-highlight">
             You will be signed out automatically in 2 minutes due to inactivity. Move your mouse or press a key to stay signed in.
           </div>
         )}
@@ -382,15 +382,15 @@ export function AdminDashboard({
             role={toast.type === 'error' ? 'alert' : 'status'}
             className={`flex items-start justify-between gap-3 rounded-[10px] border px-4 py-3 text-sm ${
               toast.type === 'error'
-                ? 'border-red-300 bg-red-50 text-red-800'
-                : 'border-primary/30 bg-surface text-ink'
+                ? 'border-highlight/60 bg-surface text-highlight'
+                : 'border-secondary/40 bg-surface text-ink'
             }`}
           >
             <div className="flex items-start gap-2.5">
               {toast.type === 'error' ? (
                 <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
               ) : (
-                <CheckCircle2 className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+                <CheckCircle2 className="w-4 h-4 text-secondary shrink-0 mt-0.5" />
               )}
               <span>{toast.message}</span>
             </div>
@@ -416,10 +416,10 @@ export function AdminDashboard({
                 role="tab"
                 aria-selected={tab === key}
                 onClick={() => confirmLeaveIfDirty(() => setTab(key))}
-                className={`px-4 py-2 min-h-[40px] rounded-[10px] text-sm font-semibold cursor-pointer ${
+                className={`px-4 py-2 min-h-[40px] rounded-[8px] text-sm font-semibold cursor-pointer ${
                   tab === key
-                    ? 'bg-primary text-white'
-                    : 'bg-surface border border-border text-ink hover:border-primary'
+                    ? 'bg-gradient-to-r from-[#5B7CFA] to-[#3DD9EB] text-[#0E1230]'
+                    : 'bg-surface border border-border text-ink hover:border-link'
                 }`}
               >
                 {label}
@@ -454,7 +454,7 @@ export function AdminDashboard({
               <button
                 type="button"
                 onClick={handleNewProject}
-                className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-[10px] bg-primary text-white text-sm font-semibold hover:bg-primary-hover cursor-pointer"
+                className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-[8px] bg-gradient-to-r from-[#5B7CFA] to-[#3DD9EB] text-[#0E1230] text-sm font-semibold hover:opacity-90 cursor-pointer"
               >
                 <Plus className="w-4 h-4" />
                 <span>New project</span>
@@ -472,8 +472,8 @@ export function AdminDashboard({
                       <span
                         className={`px-2 py-0.5 rounded text-xs font-semibold ${
                           project.isPublished
-                            ? 'bg-primary/10 text-primary'
-                            : 'bg-[#FEF3C7] text-[#92400E]'
+                            ? 'bg-secondary/15 text-secondary border border-secondary/30'
+                            : 'bg-highlight/15 text-highlight border border-highlight/30'
                         }`}
                       >
                         {project.isPublished ? 'Published' : 'Draft'}
@@ -491,17 +491,17 @@ export function AdminDashboard({
                   </div>
 
                   <div className="flex flex-wrap items-center gap-2 shrink-0">
-                    <button type="button" onClick={() => void handleReorder(idx, -1)} disabled={idx === 0} aria-label="Move project up" className="p-2 rounded-[8px] border border-border text-ink hover:border-primary disabled:opacity-40 cursor-pointer">
+                    <button type="button" onClick={() => void handleReorder(idx, -1)} disabled={idx === 0} aria-label="Move project up" className="p-2 rounded-[8px] border border-border text-ink hover:border-link disabled:opacity-40 cursor-pointer">
                       <ArrowUp className="w-4 h-4" />
                     </button>
-                    <button type="button" onClick={() => void handleReorder(idx, 1)} disabled={idx === data.projects.length - 1} aria-label="Move project down" className="p-2 rounded-[8px] border border-border text-ink hover:border-primary disabled:opacity-40 cursor-pointer">
+                    <button type="button" onClick={() => void handleReorder(idx, 1)} disabled={idx === data.projects.length - 1} aria-label="Move project down" className="p-2 rounded-[8px] border border-border text-ink hover:border-link disabled:opacity-40 cursor-pointer">
                       <ArrowDown className="w-4 h-4" />
                     </button>
                     <button
                       type="button"
                       onClick={() => void handleTogglePublish(project)}
                       disabled={saving}
-                      className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[38px] rounded-[8px] border border-border text-ink text-xs font-semibold hover:border-primary hover:text-primary cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[38px] rounded-[8px] border border-border text-ink text-xs font-semibold hover:border-link hover:text-link cursor-pointer"
                     >
                       {project.isPublished ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
                       <span>{project.isPublished ? 'Unpublish' : 'Publish'}</span>
@@ -509,7 +509,7 @@ export function AdminDashboard({
                     <button
                       type="button"
                       onClick={() => setEditingProject({ record: project, isNew: false })}
-                      className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[38px] rounded-[8px] bg-primary text-white text-xs font-semibold hover:bg-primary-hover cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[38px] rounded-[8px] bg-gradient-to-r from-[#5B7CFA] to-[#3DD9EB] text-[#0E1230] text-xs font-semibold hover:opacity-90 cursor-pointer"
                     >
                       <Edit3 className="w-3.5 h-3.5" />
                       <span>Edit</span>
@@ -518,7 +518,7 @@ export function AdminDashboard({
                       type="button"
                       onClick={() => setDeleteTarget(project)}
                       aria-label={`Delete ${project.title}`}
-                      className="p-2 rounded-[8px] border border-red-300 text-red-600 hover:bg-red-50 cursor-pointer"
+                      className="p-2 rounded-[8px] border border-highlight/50 text-highlight hover:bg-highlight/10 cursor-pointer"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
@@ -566,7 +566,7 @@ export function AdminDashboard({
               <div className="space-y-3">
                 <span className="block text-sm font-medium">Hero headshot (JPG, PNG, WebP · max 5 MB)</span>
                 <img src={profileForm.heroImageUrl} alt={profileForm.heroImageAlt} className="w-36 aspect-[4/5] object-cover object-top rounded-lg border border-border bg-bg" />
-                <label className="inline-flex items-center gap-2 px-4 py-2 rounded-[10px] border border-border text-ink text-sm font-semibold hover:border-primary hover:text-primary cursor-pointer">
+                <label className="inline-flex items-center gap-2 px-4 py-2 rounded-[8px] border border-[#5B7CFA] bg-transparent text-ink text-sm font-semibold hover:bg-[#5B7CFA]/15 cursor-pointer">
                   <Upload className="w-4 h-4" />
                   <span>Replace hero headshot</span>
                   <input type="file" accept="image/jpeg,image/png,image/webp" onChange={(e) => void handlePortraitUpload(e, 'hero')} className="sr-only" />
@@ -575,7 +575,7 @@ export function AdminDashboard({
               <div className="space-y-3">
                 <span className="block text-sm font-medium">About headshot (JPG, PNG, WebP · max 5 MB)</span>
                 <img src={profileForm.aboutImageUrl} alt={profileForm.aboutImageAlt} className="w-36 aspect-[4/5] object-cover object-top rounded-lg border border-border bg-bg" />
-                <label className="inline-flex items-center gap-2 px-4 py-2 rounded-[10px] border border-border text-ink text-sm font-semibold hover:border-primary hover:text-primary cursor-pointer">
+                <label className="inline-flex items-center gap-2 px-4 py-2 rounded-[8px] border border-[#5B7CFA] bg-transparent text-ink text-sm font-semibold hover:bg-[#5B7CFA]/15 cursor-pointer">
                   <Upload className="w-4 h-4" />
                   <span>Replace about headshot</span>
                   <input type="file" accept="image/jpeg,image/png,image/webp" onChange={(e) => void handlePortraitUpload(e, 'about')} className="sr-only" />
@@ -599,7 +599,7 @@ export function AdminDashboard({
             </div>
 
             <div className="pt-2">
-              <button type="button" disabled={saving} onClick={() => void handleSaveProfile()} className="inline-flex items-center gap-2 px-5 py-2.5 min-h-[44px] rounded-[10px] bg-primary text-white text-sm font-semibold hover:bg-primary-hover disabled:opacity-60 cursor-pointer">
+              <button type="button" disabled={saving} onClick={() => void handleSaveProfile()} className="inline-flex items-center gap-2 px-5 py-2.5 min-h-[44px] rounded-[8px] bg-gradient-to-r from-[#5B7CFA] to-[#3DD9EB] text-[#0E1230] text-sm font-semibold hover:opacity-90 disabled:opacity-60 cursor-pointer">
                 <Save className="w-4 h-4" />
                 <span>{saving ? 'Saving…' : 'Save profile'}</span>
               </button>
@@ -618,7 +618,7 @@ export function AdminDashboard({
                     setDirty(true);
                     setExpForm([...expForm, { id: `new-${Date.now()}`, sortOrder: expForm.length, label: '', value: '' }]);
                   }}
-                  className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:text-primary-hover cursor-pointer"
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-link hover:text-secondary cursor-pointer"
                 >
                   <Plus className="w-3.5 h-3.5" /> Add row
                 </button>
@@ -628,7 +628,7 @@ export function AdminDashboard({
                   <div key={row.id} className="grid grid-cols-1 sm:grid-cols-12 gap-2">
                     <input type="text" placeholder="Label" value={row.label} onChange={(e) => { setDirty(true); const c = [...expForm]; c[idx] = { ...c[idx], label: e.target.value }; setExpForm(c); }} className={`${inputCls} sm:col-span-4`} />
                     <input type="text" placeholder="Value" value={row.value} onChange={(e) => { setDirty(true); const c = [...expForm]; c[idx] = { ...c[idx], value: e.target.value }; setExpForm(c); }} className={`${inputCls} sm:col-span-7`} />
-                    <button type="button" onClick={() => { setDirty(true); setExpForm(expForm.filter((_, i) => i !== idx)); }} aria-label="Remove row" className="sm:col-span-1 inline-flex items-center justify-center h-10 rounded-[10px] border border-red-300 text-red-600 hover:bg-red-50 cursor-pointer">
+                    <button type="button" onClick={() => { setDirty(true); setExpForm(expForm.filter((_, i) => i !== idx)); }} aria-label="Remove row" className="sm:col-span-1 inline-flex items-center justify-center h-10 rounded-[8px] border border-highlight/50 text-highlight hover:bg-highlight/10 cursor-pointer">
                       <Trash2 className="w-4 h-4" />
                     </button>
                   </div>
@@ -643,9 +643,9 @@ export function AdminDashboard({
                   type="button"
                   onClick={() => {
                     setDirty(true);
-                    setToolsForm([...toolsForm, { id: `new-${Date.now()}`, sortOrder: toolsForm.length, name: '', logoUrl: '', fallbackInitials: 'PM', color: '#14163A' }]);
+                    setToolsForm([...toolsForm, { id: `new-${Date.now()}`, sortOrder: toolsForm.length, name: '', logoUrl: '', fallbackInitials: 'PM', color: '#5B7CFA' }]);
                   }}
-                  className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:text-primary-hover cursor-pointer"
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-link hover:text-secondary cursor-pointer"
                 >
                   <Plus className="w-3.5 h-3.5" /> Add tool
                 </button>
@@ -655,9 +655,9 @@ export function AdminDashboard({
                   <div key={tool.id} className="grid grid-cols-1 sm:grid-cols-12 gap-2">
                     <input type="text" placeholder="Tool name" value={tool.name} onChange={(e) => { setDirty(true); const c = [...toolsForm]; c[idx] = { ...c[idx], name: e.target.value }; setToolsForm(c); }} className={`${inputCls} sm:col-span-4`} />
                     <input type="text" placeholder="Initials" maxLength={4} value={tool.fallbackInitials} onChange={(e) => { setDirty(true); const c = [...toolsForm]; c[idx] = { ...c[idx], fallbackInitials: e.target.value }; setToolsForm(c); }} className={`${inputCls} sm:col-span-2`} />
-                    <input type="text" placeholder="#14163A" maxLength={7} value={tool.color} onChange={(e) => { setDirty(true); const c = [...toolsForm]; c[idx] = { ...c[idx], color: e.target.value }; setToolsForm(c); }} className={`${inputCls} sm:col-span-2 font-mono`} />
+                    <input type="text" placeholder="#5B7CFA" maxLength={7} value={tool.color} onChange={(e) => { setDirty(true); const c = [...toolsForm]; c[idx] = { ...c[idx], color: e.target.value }; setToolsForm(c); }} className={`${inputCls} sm:col-span-2 font-mono`} />
                     <input type="text" placeholder="Logo URL (https:// or /src/...)" value={tool.logoUrl} onChange={(e) => { setDirty(true); const c = [...toolsForm]; c[idx] = { ...c[idx], logoUrl: e.target.value }; setToolsForm(c); }} className={`${inputCls} sm:col-span-3`} />
-                    <button type="button" onClick={() => { setDirty(true); setToolsForm(toolsForm.filter((_, i) => i !== idx)); }} aria-label="Remove tool" className="sm:col-span-1 inline-flex items-center justify-center h-10 rounded-[10px] border border-red-300 text-red-600 hover:bg-red-50 cursor-pointer">
+                    <button type="button" onClick={() => { setDirty(true); setToolsForm(toolsForm.filter((_, i) => i !== idx)); }} aria-label="Remove tool" className="sm:col-span-1 inline-flex items-center justify-center h-10 rounded-[8px] border border-highlight/50 text-highlight hover:bg-highlight/10 cursor-pointer">
                       <Trash2 className="w-4 h-4" />
                     </button>
                   </div>
@@ -665,7 +665,7 @@ export function AdminDashboard({
               </div>
             </div>
 
-            <button type="button" disabled={saving} onClick={() => void handleSaveExperienceAndTools()} className="inline-flex items-center gap-2 px-5 py-2.5 min-h-[44px] rounded-[10px] bg-primary text-white text-sm font-semibold hover:bg-primary-hover disabled:opacity-60 cursor-pointer">
+            <button type="button" disabled={saving} onClick={() => void handleSaveExperienceAndTools()} className="inline-flex items-center gap-2 px-5 py-2.5 min-h-[44px] rounded-[8px] bg-gradient-to-r from-[#5B7CFA] to-[#3DD9EB] text-[#0E1230] text-sm font-semibold hover:opacity-90 disabled:opacity-60 cursor-pointer">
               <Save className="w-4 h-4" />
               <span>{saving ? 'Saving…' : 'Save experience & tools'}</span>
             </button>
@@ -682,11 +682,11 @@ export function AdminDashboard({
               return (
                 <div key={doc.id} className="bg-surface border border-border rounded-xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div>
-                    <div className="text-xs font-medium text-primary">{doc.format}</div>
+                    <div className="text-xs font-medium text-link">{doc.format}</div>
                     <h3 className="text-lg font-semibold mt-1">{doc.title}</h3>
                     <p className="text-sm text-ink-muted mt-0.5">{doc.description}</p>
                   </div>
-                  <label className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-[10px] bg-primary text-white text-sm font-semibold hover:bg-primary-hover cursor-pointer whitespace-nowrap shrink-0">
+                  <label className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-[8px] bg-gradient-to-r from-[#5B7CFA] to-[#3DD9EB] text-[#0E1230] text-sm font-semibold hover:opacity-90 cursor-pointer whitespace-nowrap shrink-0">
                     <Upload className="w-4 h-4" />
                     <span>{saving ? 'Uploading…' : isCert ? 'Replace image' : 'Replace PDF'}</span>
                     <input
@@ -706,17 +706,17 @@ export function AdminDashboard({
 
       {/* Delete Confirmation Modal */}
       {deleteTarget && (
-        <div className="fixed inset-0 z-50 bg-ink/80 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Confirm project deletion">
+        <div className="fixed inset-0 z-50 bg-bg/85 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Confirm project deletion">
           <div className="bg-surface border border-border rounded-xl max-w-md w-full p-6 space-y-4">
             <h3 className="text-lg font-bold text-ink">Delete project?</h3>
             <p className="text-sm text-ink-muted">
               Permanently delete <strong>{deleteTarget.title}</strong> and all of its stored screenshots and PDF files? This cannot be undone.
             </p>
             <div className="flex justify-end gap-2.5 pt-2">
-              <button type="button" onClick={() => setDeleteTarget(null)} className="px-4 py-2 min-h-[40px] rounded-[10px] border border-border text-ink text-sm font-semibold hover:border-primary cursor-pointer">
+              <button type="button" onClick={() => setDeleteTarget(null)} className="px-4 py-2 min-h-[40px] rounded-[8px] border border-[#5B7CFA] bg-transparent text-ink text-sm font-semibold hover:bg-[#5B7CFA]/15 cursor-pointer">
                 Cancel
               </button>
-              <button type="button" disabled={saving} onClick={() => void handleConfirmDelete()} className="px-4 py-2 min-h-[40px] rounded-[10px] bg-red-600 text-white text-sm font-semibold hover:bg-red-700 disabled:opacity-60 cursor-pointer">
+              <button type="button" disabled={saving} onClick={() => void handleConfirmDelete()} className="px-4 py-2 min-h-[40px] rounded-[8px] bg-highlight text-[#0E1230] text-sm font-semibold hover:opacity-90 disabled:opacity-60 cursor-pointer">
                 {saving ? 'Deleting…' : 'Delete permanently'}
               </button>
             </div>
@@ -726,14 +726,14 @@ export function AdminDashboard({
 
       {/* Unsaved Changes Warning Modal */}
       {pendingAction && (
-        <div className="fixed inset-0 z-50 bg-ink/80 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Unsaved changes">
+        <div className="fixed inset-0 z-50 bg-bg/85 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Unsaved changes">
           <div className="bg-surface border border-border rounded-xl max-w-md w-full p-6 space-y-4">
             <h3 className="text-lg font-bold text-ink">Leave without saving?</h3>
             <p className="text-sm text-ink-muted">
               You have unsaved changes. If you leave now, those changes will be lost.
             </p>
             <div className="flex justify-end gap-2.5 pt-2">
-              <button type="button" onClick={() => setPendingAction(null)} className="px-4 py-2 min-h-[40px] rounded-[10px] border border-border text-ink text-sm font-semibold hover:border-primary cursor-pointer">
+              <button type="button" onClick={() => setPendingAction(null)} className="px-4 py-2 min-h-[40px] rounded-[8px] border border-[#5B7CFA] bg-transparent text-ink text-sm font-semibold hover:bg-[#5B7CFA]/15 cursor-pointer">
                 Stay here
               </button>
               <button
@@ -744,7 +744,7 @@ export function AdminDashboard({
                   setDirty(false);
                   fn();
                 }}
-                className="px-4 py-2 min-h-[40px] rounded-[10px] bg-primary text-white text-sm font-semibold hover:bg-primary-hover cursor-pointer"
+                className="px-4 py-2 min-h-[40px] rounded-[8px] bg-gradient-to-r from-[#5B7CFA] to-[#3DD9EB] text-[#0E1230] text-sm font-semibold hover:opacity-90 cursor-pointer"
               >
                 Discard changes
               </button>

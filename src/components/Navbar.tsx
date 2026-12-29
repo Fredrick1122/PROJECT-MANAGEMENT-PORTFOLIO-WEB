@@ -71,7 +71,7 @@ export function Navbar({ isLanding, onNavigate }: NavbarProps) {
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-ink border-b border-[#E0E3F5]/15">
+    <header className="sticky top-0 z-40 bg-[#0E1230]/95 backdrop-blur-sm border-b border-divider">
       <div className="max-w-[1200px] mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
         <a
           href="/"
@@ -81,7 +81,7 @@ export function Navbar({ isLanding, onNavigate }: NavbarProps) {
             setActiveSection('');
             onNavigate('/');
           }}
-          className="text-base sm:text-[17px] font-semibold tracking-tight text-bg hover:text-secondary whitespace-nowrap shrink-0"
+          className="text-base sm:text-[17px] font-semibold tracking-tight text-ink hover:text-link whitespace-nowrap shrink-0"
         >
           {content.profile.shortName}
         </a>
@@ -95,13 +95,19 @@ export function Navbar({ isLanding, onNavigate }: NavbarProps) {
                 href={`/#${item.section}`}
                 onClick={(e) => handleLinkClick(e, item.section)}
                 aria-current={isActive ? 'location' : undefined}
-                className={`text-sm font-medium whitespace-nowrap shrink-0 py-1 border-b ${
+                className={`relative text-sm font-medium whitespace-nowrap shrink-0 py-1 ${
                   isActive
-                    ? 'text-white border-secondary'
-                    : 'text-[#C7CCF0] border-transparent hover:text-white hover:border-secondary/70'
+                    ? 'text-ink'
+                    : 'text-ink-muted hover:text-link'
                 }`}
               >
                 {item.label}
+                {isActive && (
+                  <span
+                    className="absolute inset-x-0 -bottom-[2px] h-[2px] bg-gradient-to-r from-[#5B7CFA] to-[#3DD9EB]"
+                    aria-hidden="true"
+                  />
+                )}
               </a>
             );
           })}
@@ -112,7 +118,7 @@ export function Navbar({ isLanding, onNavigate }: NavbarProps) {
             <a
               href={sanitizeHref(primaryCv.fileUrl)}
               download={primaryCv.downloadFilename}
-              className="inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-[#E0E3F5] hover:text-secondary whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-link hover:text-ink whitespace-nowrap shrink-0"
             >
               <Download className="w-4 h-4 shrink-0" aria-hidden="true" />
               <span>Download CV</span>
@@ -122,7 +128,7 @@ export function Navbar({ isLanding, onNavigate }: NavbarProps) {
           <a
             href="/#contact"
             onClick={(e) => handleLinkClick(e, 'contact')}
-            className="inline-flex items-center justify-center px-4 py-2 min-h-[40px] text-sm font-semibold rounded-[10px] bg-primary text-white hover:bg-primary-hover whitespace-nowrap shrink-0"
+            className="inline-flex items-center justify-center px-4 py-2 min-h-[40px] text-sm font-semibold rounded-[8px] bg-gradient-to-r from-[#5B7CFA] to-[#3DD9EB] text-[#0E1230] hover:opacity-90 whitespace-nowrap shrink-0"
           >
             Get in touch
           </a>
@@ -135,7 +141,7 @@ export function Navbar({ isLanding, onNavigate }: NavbarProps) {
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation"
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
-            className="inline-flex items-center justify-center w-11 h-11 rounded-[10px] text-[#E0E3F5] hover:text-white hover:bg-navy-card cursor-pointer"
+            className="inline-flex items-center justify-center w-11 h-11 rounded-[8px] text-ink hover:bg-surface border border-transparent hover:border-border cursor-pointer"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -146,7 +152,7 @@ export function Navbar({ isLanding, onNavigate }: NavbarProps) {
         <nav
           id="mobile-navigation"
           aria-label="Mobile navigation"
-          className="md:hidden bg-ink border-t border-[#E0E3F5]/15 px-5 pt-3 pb-5"
+          className="md:hidden bg-[#0E1230] border-t border-divider px-5 pt-3 pb-5"
         >
           <ul className="flex flex-col gap-1">
             {NAV_LINKS.map((item) => {
@@ -156,10 +162,10 @@ export function Navbar({ isLanding, onNavigate }: NavbarProps) {
                   <a
                     href={`/#${item.section}`}
                     onClick={(e) => handleLinkClick(e, item.section)}
-                    className={`flex items-center min-h-[44px] px-3 text-base font-medium rounded-[10px] ${
+                    className={`flex items-center min-h-[44px] px-3 text-base font-medium rounded-[8px] ${
                       isActive
-                        ? 'text-secondary bg-navy-card'
-                        : 'text-[#E0E3F5] hover:text-white hover:bg-navy-card'
+                        ? 'text-link bg-surface border border-border'
+                        : 'text-ink-muted hover:text-ink hover:bg-surface'
                     }`}
                   >
                     {item.label}
@@ -168,12 +174,12 @@ export function Navbar({ isLanding, onNavigate }: NavbarProps) {
               );
             })}
           </ul>
-          <div className="mt-3 pt-3 border-t border-[#E0E3F5]/15 flex flex-col gap-2">
+          <div className="mt-3 pt-3 border-t border-divider flex flex-col gap-2">
             {primaryCv && (
               <a
                 href={sanitizeHref(primaryCv.fileUrl)}
                 download={primaryCv.downloadFilename}
-                className="flex items-center justify-center gap-2 min-h-[44px] w-full px-4 text-sm font-semibold rounded-[10px] border border-[#E0E3F5]/25 text-bg hover:border-secondary hover:text-secondary"
+                className="flex items-center justify-center gap-2 min-h-[44px] w-full px-4 text-sm font-semibold rounded-[8px] border border-[#5B7CFA] bg-transparent text-ink hover:border-link hover:text-link"
               >
                 <Download className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>Download CV</span>
@@ -182,7 +188,7 @@ export function Navbar({ isLanding, onNavigate }: NavbarProps) {
             <a
               href="/#contact"
               onClick={(e) => handleLinkClick(e, 'contact')}
-              className="flex items-center justify-center min-h-[44px] w-full px-4 text-sm font-semibold rounded-[10px] bg-primary text-white hover:bg-primary-hover"
+              className="flex items-center justify-center min-h-[44px] w-full px-4 text-sm font-semibold rounded-[8px] bg-gradient-to-r from-[#5B7CFA] to-[#3DD9EB] text-[#0E1230] hover:opacity-90"
             >
               Get in touch
             </a>

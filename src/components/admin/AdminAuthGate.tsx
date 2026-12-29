@@ -308,28 +308,28 @@ export function AdminAuthGate({
   };
 
   return (
-    <div className="min-h-screen bg-bg text-ink flex flex-col">
-      <header className="relative bg-ink border-b border-[#E0E3F5]/15">
+    <div className="min-h-screen text-ink flex flex-col">
+      <header className="relative bg-[#0E1230] border-b border-divider">
         <div className="max-w-[1200px] mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
           <button
             type="button"
             onClick={onNavigateHome}
-            className="inline-flex items-center gap-2 text-sm font-medium text-secondary hover:text-white cursor-pointer"
+            className="inline-flex items-center gap-2 text-sm font-medium text-secondary hover:text-ink cursor-pointer"
           >
             <ArrowLeft className="w-4 h-4 shrink-0" aria-hidden="true" />
             <span>Back to portfolio</span>
           </button>
         </div>
         <div
-          className="absolute inset-x-0 bottom-0 h-[3px] bg-gradient-to-r from-[#4F46E5] to-[#06B6D4]"
+          className="absolute inset-x-0 bottom-0 h-[3px] bg-gradient-to-r from-[#5B7CFA] to-[#3DD9EB]"
           aria-hidden="true"
         />
       </header>
 
       <main className="flex-1 flex items-center justify-center px-5 py-12">
         <div className="w-full max-w-[440px] bg-surface border border-border rounded-xl p-6 sm:p-8">
-          <div className="flex items-center gap-2.5 text-primary text-xs font-semibold uppercase tracking-wider">
-            <Lock className="w-4 h-4 shrink-0" aria-hidden="true" />
+          <div className="flex items-center gap-2.5 text-link text-xs font-semibold uppercase tracking-wider">
+            <Lock className="w-4 h-4 text-secondary shrink-0" aria-hidden="true" />
             <span>Portfolio Admin</span>
           </div>
 
@@ -351,7 +351,7 @@ export function AdminAuthGate({
               <button
                 type="button"
                 onClick={onNavigateHome}
-                className="w-full inline-flex items-center justify-center px-5 py-2.5 min-h-[44px] rounded-[10px] bg-primary text-white text-sm font-semibold hover:bg-primary-hover cursor-pointer"
+                className="w-full inline-flex items-center justify-center px-5 py-2.5 min-h-[44px] rounded-[8px] bg-gradient-to-r from-[#5B7CFA] to-[#3DD9EB] text-[#0E1230] text-sm font-semibold hover:opacity-90 cursor-pointer"
               >
                 Return to public portfolio
               </button>
@@ -361,7 +361,7 @@ export function AdminAuthGate({
           {error && (
             <div
               role="alert"
-              className="mt-4 flex items-start gap-2.5 rounded-[10px] border border-red-300 bg-red-50 px-3.5 py-3 text-sm text-red-800"
+              className="mt-4 flex items-start gap-2.5 rounded-[8px] border border-highlight/60 bg-surface px-3.5 py-3 text-sm text-highlight"
             >
               <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
               <span>{error}</span>
@@ -371,9 +371,9 @@ export function AdminAuthGate({
           {notice && (
             <div
               role="status"
-              className="mt-4 flex items-start gap-2.5 rounded-[10px] border border-primary/30 bg-bg px-3.5 py-3 text-sm text-ink"
+              className="mt-4 flex items-start gap-2.5 rounded-[10px] border border-secondary/40 bg-bg px-3.5 py-3 text-sm text-ink"
             >
-              <CheckCircle2 className="w-4 h-4 text-primary shrink-0 mt-0.5" aria-hidden="true" />
+              <CheckCircle2 className="w-4 h-4 text-secondary shrink-0 mt-0.5" aria-hidden="true" />
               <span>{notice}</span>
             </div>
           )}
@@ -400,7 +400,7 @@ export function AdminAuthGate({
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full px-3.5 py-2.5 min-h-[44px] rounded-[10px] border border-border bg-surface text-ink text-sm focus-visible:border-primary focus-visible:outline-2 focus-visible:outline-primary/25"
+                  className="w-full px-3.5 py-2.5 min-h-[44px] rounded-[10px] border border-border bg-bg text-ink text-sm focus-visible:border-link focus-visible:outline-2 focus-visible:outline-link/30"
                 />
               </div>
 
@@ -415,14 +415,14 @@ export function AdminAuthGate({
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full px-3.5 py-2.5 min-h-[44px] rounded-[10px] border border-border bg-surface text-ink text-sm focus-visible:border-primary focus-visible:outline-2 focus-visible:outline-primary/25"
+                  className="w-full px-3.5 py-2.5 min-h-[44px] rounded-[10px] border border-border bg-bg text-ink text-sm focus-visible:border-link focus-visible:outline-2 focus-visible:outline-link/30"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={busy}
-                className="w-full inline-flex items-center justify-center px-5 py-2.5 min-h-[44px] rounded-[10px] bg-primary text-white text-sm font-semibold hover:bg-primary-hover disabled:opacity-60 cursor-pointer"
+                className="w-full inline-flex items-center justify-center px-5 py-2.5 min-h-[44px] rounded-[8px] bg-gradient-to-r from-[#5B7CFA] to-[#3DD9EB] text-[#0E1230] text-sm font-semibold hover:opacity-90 disabled:opacity-60 cursor-pointer"
               >
                 {busy ? 'Signing in…' : 'Sign in'}
               </button>
@@ -434,7 +434,7 @@ export function AdminAuthGate({
                   setNotice(null);
                   setStage('reset-request');
                 }}
-                className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-[10px] border border-border text-ink text-sm font-semibold hover:border-primary hover:text-primary cursor-pointer"
+                className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-[8px] border border-[#5B7CFA] bg-transparent text-ink text-sm font-semibold hover:bg-[#5B7CFA]/15 cursor-pointer"
               >
                 <KeyRound className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>Set or reset password</span>
@@ -464,14 +464,14 @@ export function AdminAuthGate({
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full px-3.5 py-2.5 min-h-[44px] rounded-[10px] border border-border bg-surface text-ink text-sm focus-visible:border-primary focus-visible:outline-2 focus-visible:outline-primary/25"
+                  className="w-full px-3.5 py-2.5 min-h-[44px] rounded-[10px] border border-border bg-bg text-ink text-sm focus-visible:border-link focus-visible:outline-2 focus-visible:outline-link/30"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={busy}
-                className="w-full inline-flex items-center justify-center px-5 py-2.5 min-h-[44px] rounded-[10px] bg-primary text-white text-sm font-semibold hover:bg-primary-hover disabled:opacity-60 cursor-pointer"
+                className="w-full inline-flex items-center justify-center px-5 py-2.5 min-h-[44px] rounded-[8px] bg-gradient-to-r from-[#5B7CFA] to-[#3DD9EB] text-[#0E1230] text-sm font-semibold hover:opacity-90 disabled:opacity-60 cursor-pointer"
               >
                 {busy ? 'Sending link…' : 'Send setup / reset link'}
               </button>
@@ -483,7 +483,7 @@ export function AdminAuthGate({
                   setNotice(null);
                   setStage('login');
                 }}
-                className="w-full text-sm font-medium text-primary hover:text-primary-hover hover:underline py-2 cursor-pointer"
+                className="w-full text-sm font-medium text-link hover:text-secondary hover:underline py-2 cursor-pointer"
               >
                 Back to sign in
               </button>
@@ -512,7 +512,7 @@ export function AdminAuthGate({
                   required
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
-                  className="w-full px-3.5 py-2.5 min-h-[44px] rounded-[10px] border border-border bg-surface text-ink text-sm focus-visible:border-primary focus-visible:outline-2 focus-visible:outline-primary/25"
+                  className="w-full px-3.5 py-2.5 min-h-[44px] rounded-[10px] border border-border bg-bg text-ink text-sm focus-visible:border-link focus-visible:outline-2 focus-visible:outline-link/30"
                 />
               </div>
 
@@ -527,14 +527,14 @@ export function AdminAuthGate({
                   required
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
-                  className="w-full px-3.5 py-2.5 min-h-[44px] rounded-[10px] border border-border bg-surface text-ink text-sm focus-visible:border-primary focus-visible:outline-2 focus-visible:outline-primary/25"
+                  className="w-full px-3.5 py-2.5 min-h-[44px] rounded-[10px] border border-border bg-bg text-ink text-sm focus-visible:border-link focus-visible:outline-2 focus-visible:outline-link/30"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={busy}
-                className="w-full inline-flex items-center justify-center px-5 py-2.5 min-h-[44px] rounded-[10px] bg-primary text-white text-sm font-semibold hover:bg-primary-hover disabled:opacity-60 cursor-pointer"
+                className="w-full inline-flex items-center justify-center px-5 py-2.5 min-h-[44px] rounded-[8px] bg-gradient-to-r from-[#5B7CFA] to-[#3DD9EB] text-[#0E1230] text-sm font-semibold hover:opacity-90 disabled:opacity-60 cursor-pointer"
               >
                 {busy ? 'Saving password…' : 'Save new password'}
               </button>
@@ -557,7 +557,7 @@ export function AdminAuthGate({
               </div>
 
               {enrollQrCode && (
-                <div className="bg-surface rounded-[10px] p-4 border border-border flex justify-center">
+                <div className="bg-[#FFFFFF] rounded-[10px] p-4 border border-border flex justify-center">
                   <img
                     src={enrollQrCode}
                     alt="Authenticator setup QR code"
@@ -588,14 +588,14 @@ export function AdminAuthGate({
                   placeholder="123456"
                   value={totpCode}
                   onChange={(e) => setTotpCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
-                  className="w-full px-3.5 py-2.5 min-h-[44px] rounded-[10px] border border-border bg-surface text-ink text-center text-lg tracking-[0.35em] font-mono tabular-nums focus-visible:border-primary focus-visible:outline-2 focus-visible:outline-primary/25"
+                  className="w-full px-3.5 py-2.5 min-h-[44px] rounded-[10px] border border-border bg-bg text-ink text-center text-lg tracking-[0.35em] font-mono tabular-nums focus-visible:border-link focus-visible:outline-2 focus-visible:outline-link/30"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={busy}
-                className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-[10px] bg-primary text-white text-sm font-semibold hover:bg-primary-hover disabled:opacity-60 cursor-pointer"
+                className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-[8px] bg-gradient-to-r from-[#5B7CFA] to-[#3DD9EB] text-[#0E1230] text-sm font-semibold hover:opacity-90 disabled:opacity-60 cursor-pointer"
               >
                 <ShieldCheck className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>{busy ? 'Verifying…' : 'Enable & verify 2FA'}</span>
@@ -640,14 +640,14 @@ export function AdminAuthGate({
                   placeholder="123456"
                   value={totpCode}
                   onChange={(e) => setTotpCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
-                  className="w-full px-3.5 py-2.5 min-h-[44px] rounded-[10px] border border-border bg-surface text-ink text-center text-lg tracking-[0.35em] font-mono tabular-nums focus-visible:border-primary focus-visible:outline-2 focus-visible:outline-primary/25"
+                  className="w-full px-3.5 py-2.5 min-h-[44px] rounded-[10px] border border-border bg-bg text-ink text-center text-lg tracking-[0.35em] font-mono tabular-nums focus-visible:border-link focus-visible:outline-2 focus-visible:outline-link/30"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={busy}
-                className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-[10px] bg-primary text-white text-sm font-semibold hover:bg-primary-hover disabled:opacity-60 cursor-pointer"
+                className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-[8px] bg-gradient-to-r from-[#5B7CFA] to-[#3DD9EB] text-[#0E1230] text-sm font-semibold hover:opacity-90 disabled:opacity-60 cursor-pointer"
               >
                 <ShieldCheck className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>{busy ? 'Verifying…' : 'Verify & open dashboard'}</span>

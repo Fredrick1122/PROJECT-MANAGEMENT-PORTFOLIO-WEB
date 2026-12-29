@@ -135,14 +135,14 @@ export function ClientOperationsHubPage({ onNavigate }: ClientOperationsHubPageP
 
             {/* Exact 7 steps from Client_Operations_Hub_Portfolio.pdf page 9 */}
             <div className="mt-6 bg-surface rounded-xl border border-border p-6">
-              <h4 className="text-sm font-semibold text-primary">
+              <h4 className="text-sm font-semibold text-link">
                 Seven-step onboarding checklist (from workspace configuration)
               </h4>
               <ol className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-ink">
                 {PROJECT_HUB.onboardingChecklist.map((step, i) => (
                   <li key={step} className="flex items-start gap-3">
                     <span
-                      className="w-6 h-6 rounded-full bg-primary text-white text-xs font-semibold flex items-center justify-center shrink-0 tabular-nums"
+                      className="w-6 h-6 rounded-[8px] bg-gradient-to-r from-[#5B7CFA] to-[#3DD9EB] text-[#0E1230] text-xs font-bold flex items-center justify-center shrink-0 tabular-nums"
                       aria-hidden="true"
                     >
                       {i + 1}
@@ -168,13 +168,13 @@ export function ClientOperationsHubPage({ onNavigate }: ClientOperationsHubPageP
               ))}
             </div>
             <div className="mt-5 bg-surface rounded-xl border border-border p-6">
-              <h4 className="text-sm font-semibold text-primary">
+              <h4 className="text-sm font-semibold text-link">
                 Eight sequenced delivery subtasks
               </h4>
-              <ol className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm text-[#282B54]">
+              <ol className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm text-ink/90">
                 {PROJECT_HUB.deliverySubtasks.map((task, i) => (
                   <li key={task} className="flex items-start gap-2.5">
-                    <span className="font-semibold text-primary tabular-nums shrink-0">
+                    <span className="font-semibold text-link tabular-nums shrink-0">
                       {i + 1}.
                     </span>
                     <span>{task}</span>
@@ -215,7 +215,7 @@ export function ClientOperationsHubPage({ onNavigate }: ClientOperationsHubPageP
                   className="bg-surface rounded-xl border border-border p-5 flex flex-col justify-between"
                 >
                   <div>
-                    <div className="text-xs font-medium text-primary tabular-nums">
+                    <div className="text-xs font-medium text-link tabular-nums">
                       {sop.id} · v{sop.version}
                     </div>
                     <h4 className="mt-2 text-sm font-semibold text-ink leading-snug">

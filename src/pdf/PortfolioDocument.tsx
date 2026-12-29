@@ -57,19 +57,19 @@ export interface PdfAssets {
 }
 
 const COLORS = {
-  navy: '#14163A',
-  navyCard: '#1E2152',
-  white: '#FFFFFF',
-  muted: '#F6F7FF',
-  border: '#E0E3F5',
-  slateDark: '#282B54',
-  slate: '#4B4F78',
-  slateLight: '#636891',
-  teal: '#06B6D4',
-  tealText: '#4F46E5',
-  purple: '#4F46E5',
-  purpleSoft: '#A5B4FC',
-  amber: '#F59E0B',
+  navy: '#0E1230',
+  navyCard: '#1F2760',
+  white: '#F5F7FF',
+  muted: '#F5F7FF',
+  border: '#C9CFEA',
+  slateDark: '#1F2760',
+  slate: '#1F2760',
+  slateLight: '#333D7E',
+  teal: '#3DD9EB',
+  tealText: '#1F2760',
+  purple: '#5B7CFA',
+  purpleSoft: '#3DD9EB',
+  amber: '#F2C45A',
 };
 
 const s = StyleSheet.create({
@@ -88,7 +88,7 @@ const s = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     borderBottomWidth: 1,
-    borderBottomColor: '#2E3268',
+    borderBottomColor: '#2C346B',
     paddingBottom: 14,
   },
   coverBrand: {
@@ -126,24 +126,24 @@ const s = StyleSheet.create({
   },
   coverTagline: {
     fontSize: 11.5,
-    color: '#C7CCF0',
+    color: '#C9CFEA',
     lineHeight: 1.55,
     marginTop: 14,
   },
   coverBadges: {
     fontSize: 9.5,
-    color: '#E0E3F5',
+    color: '#F5F7FF',
     marginTop: 14,
     lineHeight: 1.5,
   },
   coverPhotoFrame: {
     width: 176,
     height: 220,
-    borderRadius: 10,
+    borderRadius: 12,
     overflow: 'hidden',
-    borderWidth: 1,
-    borderColor: '#363A76',
-    backgroundColor: COLORS.white,
+    borderWidth: 3,
+    borderColor: '#5B7CFA',
+    backgroundColor: '#FFFFFF',
   },
   coverPhoto: {
     width: 176,
@@ -160,7 +160,7 @@ const s = StyleSheet.create({
     backgroundColor: COLORS.navyCard,
     borderRadius: 8,
     borderWidth: 1,
-    borderColor: '#2E3268',
+    borderColor: '#333D7E',
     padding: 14,
   },
   coverMetricVal: {
@@ -170,14 +170,14 @@ const s = StyleSheet.create({
   },
   coverMetricLabel: {
     fontSize: 8.5,
-    color: '#C7CCF0',
+    color: '#C9CFEA',
     marginTop: 4,
   },
   coverContactBox: {
     backgroundColor: COLORS.navyCard,
     borderRadius: 8,
     borderWidth: 1,
-    borderColor: '#2E3268',
+    borderColor: '#333D7E',
     padding: 16,
     marginTop: 22,
   },
@@ -198,7 +198,7 @@ const s = StyleSheet.create({
   },
   coverContactLabel: {
     fontSize: 8,
-    color: '#B8BEE6',
+    color: '#C9CFEA',
     marginBottom: 2,
   },
   coverContactLink: {
@@ -208,12 +208,12 @@ const s = StyleSheet.create({
   },
   coverFooter: {
     borderTopWidth: 1,
-    borderTopColor: '#2E3268',
+    borderTopColor: '#2C346B',
     paddingTop: 12,
     flexDirection: 'row',
     justifyContent: 'space-between',
     fontSize: 8.5,
-    color: '#B8BEE6',
+    color: '#C9CFEA',
   },
 
   // Standard content page
@@ -406,7 +406,7 @@ const s = StyleSheet.create({
   },
   projSummary: {
     fontSize: 8.2,
-    color: '#C7CCF0',
+    color: '#C9CFEA',
     marginTop: 3,
     lineHeight: 1.35,
   },
@@ -416,14 +416,14 @@ const s = StyleSheet.create({
     marginTop: 7,
     paddingTop: 6,
     borderTopWidth: 0.75,
-    borderTopColor: '#2E3268',
+    borderTopColor: '#2C346B',
   },
   projMetaCol: {
     flex: 1,
   },
   projMetaLabel: {
     fontSize: 6.8,
-    color: '#B8BEE6',
+    color: '#C9CFEA',
     marginBottom: 1.5,
   },
   projMetaVal: {
@@ -441,7 +441,7 @@ const s = StyleSheet.create({
     backgroundColor: COLORS.navyCard,
     borderRadius: 6,
     borderWidth: 0.75,
-    borderColor: '#2E3268',
+    borderColor: '#333D7E',
     padding: 7,
   },
   kpiVal: {
@@ -452,13 +452,13 @@ const s = StyleSheet.create({
   },
   kpiLabel: {
     fontSize: 6.8,
-    color: '#C7CCF0',
+    color: '#C9CFEA',
     marginTop: 1.5,
     lineHeight: 1.25,
   },
   kpiNote: {
     fontSize: 6.2,
-    color: '#B8BEE6',
+    color: '#C9CFEA',
     marginTop: 1.5,
   },
 
@@ -534,10 +534,10 @@ const s = StyleSheet.create({
     borderRadius: 7,
     padding: 6.5,
     borderWidth: 0.75,
-    borderColor: '#2E3268',
+    borderColor: '#333D7E',
   },
   shotImgWrap: {
-    backgroundColor: '#10122E',
+    backgroundColor: '#171D4D',
     borderRadius: 4,
     overflow: 'hidden',
     alignItems: 'center',
@@ -545,7 +545,7 @@ const s = StyleSheet.create({
   },
   shotCaption: {
     fontSize: 6.9,
-    color: '#C7CCF0',
+    color: '#C9CFEA',
     marginTop: 3.5,
     lineHeight: 1.3,
   },
@@ -578,7 +578,7 @@ const s = StyleSheet.create({
     backgroundColor: COLORS.navyCard,
     borderRadius: 4,
     borderWidth: 0.5,
-    borderColor: '#2E3268',
+    borderColor: '#333D7E',
     padding: 5,
   },
   workflowNum: {
@@ -596,7 +596,7 @@ const s = StyleSheet.create({
   },
   workflowDetail: {
     fontSize: 6,
-    color: '#C7CCF0',
+    color: '#C9CFEA',
     marginTop: 1.5,
     lineHeight: 1.25,
   },
@@ -1349,7 +1349,7 @@ export function PortfolioDocument({
             <Text style={{ fontSize: 9.5, fontFamily: 'Manrope', fontWeight: 700, color: COLORS.white }}>
               {PROFILE.fullName}
             </Text>
-            <Text style={{ fontSize: 7.8, color: '#C7CCF0', marginTop: 2 }}>
+            <Text style={{ fontSize: 7.8, color: '#C9CFEA', marginTop: 2 }}>
               {PROFILE.contact.location}
             </Text>
           </View>
@@ -1362,7 +1362,7 @@ export function PortfolioDocument({
             </Link>
             <Link
               src={PROFILE.contact.linkedin}
-              style={{ fontSize: 7.8, color: '#C7CCF0', textDecoration: 'none', marginTop: 2 }}
+              style={{ fontSize: 7.8, color: '#C9CFEA', textDecoration: 'none', marginTop: 2 }}
             >
               linkedin.com/in/gabriel-lamptey
             </Link>

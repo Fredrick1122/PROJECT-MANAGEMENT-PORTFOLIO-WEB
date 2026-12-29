@@ -88,7 +88,7 @@ export function SignsAndWondersPage({ onNavigate }: SignsAndWondersPageProps) {
                 href={sanitizeHref(PROJECT_CRUSADE.videoUrl)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-[10px] bg-primary text-white text-sm font-semibold hover:bg-primary-hover whitespace-nowrap shrink-0 self-start sm:self-auto"
+                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-[8px] bg-gradient-to-r from-[#5B7CFA] to-[#3DD9EB] text-[#0E1230] text-sm font-semibold hover:opacity-90 whitespace-nowrap shrink-0 self-start sm:self-auto"
               >
                 <PlayCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>Watch on YouTube</span>
@@ -103,19 +103,19 @@ export function SignsAndWondersPage({ onNavigate }: SignsAndWondersPageProps) {
             </div>
 
             {/* Uploaded Event Highlight Video (no autoplay) */}
-            <figure className="mt-6 bg-navy-card rounded-xl p-3 sm:p-4 border border-[#E0E3F5]/15">
-              <div className="w-full rounded-[8px] overflow-hidden bg-navy-soft">
+            <figure className="mt-6 bg-surface rounded-xl p-3 sm:p-4 border border-border">
+              <div className="w-full rounded-[8px] overflow-hidden bg-surface-deep">
                 <video
                   controls
                   preload="metadata"
                   poster={PROJECT_CRUSADE.screenshots[0].src}
-                  className="w-full max-h-[520px] block bg-black"
+                  className="w-full max-h-[520px] block bg-[#0E1230]"
                 >
                   <source src={PROJECT_CRUSADE.videoFile} type="video/mp4" />
                   Your browser does not support embedded video playback.
                 </video>
               </div>
-              <figcaption className="mt-3 text-xs sm:text-sm text-[#C7CCF0] leading-relaxed">
+              <figcaption className="mt-3 text-xs sm:text-sm text-ink-muted leading-relaxed">
                 Signs &amp; Wonders Crusade 2026 — event highlight reel recorded at {PROJECT_CRUSADE.location}.
               </figcaption>
             </figure>
@@ -138,7 +138,7 @@ export function SignsAndWondersPage({ onNavigate }: SignsAndWondersPageProps) {
                     className="bg-surface rounded-xl border border-border p-5 flex items-center gap-3.5"
                   >
                     <div className="w-10 h-10 rounded-lg bg-bg border border-border flex items-center justify-center shrink-0">
-                      <Icon className="w-5 h-5 text-primary" aria-hidden="true" />
+                      <Icon className="w-5 h-5 text-secondary" aria-hidden="true" />
                     </div>
                     <div className="text-sm font-semibold text-ink leading-snug">
                       {title}
@@ -167,11 +167,11 @@ export function SignsAndWondersPage({ onNavigate }: SignsAndWondersPageProps) {
                     <h4 className="text-sm font-bold text-ink">
                       {cluster.name}
                     </h4>
-                    <span className="text-xs font-semibold text-primary tabular-nums shrink-0">
+                    <span className="text-xs font-semibold text-link tabular-nums shrink-0">
                       {cluster.count}
                     </span>
                   </div>
-                  <ul className="mt-3 space-y-1.5 text-sm text-[#282B54]">
+                  <ul className="mt-3 space-y-1.5 text-sm text-ink/90">
                     {cluster.committees.map((committee) => (
                       <li key={committee} className="leading-snug">
                         {committee}
@@ -209,7 +209,7 @@ export function SignsAndWondersPage({ onNavigate }: SignsAndWondersPageProps) {
                           className={`h-full rounded-md ${
                             isFinal
                               ? 'bg-highlight'
-                              : 'bg-gradient-to-r from-[#4F46E5] to-[#06B6D4]'
+                              : 'bg-gradient-to-r from-[#5B7CFA] to-[#3DD9EB]'
                           }`}
                           style={{ width: `${pct}%` }}
                           aria-hidden="true"
@@ -237,7 +237,7 @@ export function SignsAndWondersPage({ onNavigate }: SignsAndWondersPageProps) {
               {PROJECT_CRUSADE.escalationRules.map((rule, idx) => (
                 <div
                   key={idx}
-                  className="bg-ink rounded-xl border border-[#E0E3F5]/15 p-5 flex flex-col gap-3"
+                  className="bg-surface rounded-xl border border-border p-5 flex flex-col gap-3"
                 >
                   <div className="flex items-center gap-2 text-xs font-semibold text-highlight">
                     <ShieldCheck className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -247,13 +247,13 @@ export function SignsAndWondersPage({ onNavigate }: SignsAndWondersPageProps) {
                     <div className="text-[11px] font-semibold text-secondary uppercase tracking-wide">
                       When
                     </div>
-                    <p className="mt-1 text-[#E0E3F5] leading-snug">{rule.when}</p>
+                    <p className="mt-1 text-ink-muted leading-snug">{rule.when}</p>
                   </div>
-                  <div className="text-sm pt-2 border-t border-[#E0E3F5]/15">
-                    <div className="text-[11px] font-semibold text-[#A5B4FC] uppercase tracking-wide">
+                  <div className="text-sm pt-2 border-t border-border">
+                    <div className="text-[11px] font-semibold text-link uppercase tracking-wide">
                       Then
                     </div>
-                    <p className="mt-1 text-bg leading-snug">{rule.then}</p>
+                    <p className="mt-1 text-ink leading-snug">{rule.then}</p>
                   </div>
                 </div>
               ))}

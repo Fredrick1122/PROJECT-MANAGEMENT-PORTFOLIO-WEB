@@ -15,11 +15,11 @@ export function ToolTile({ name, logo, fallbackInitials, color, className = '' }
 
   return (
     <div className={`bg-surface rounded-xl border border-border p-6 flex flex-col items-center justify-center gap-3.5 text-center ${className}`}>
-      <div className="w-11 h-11 flex items-center justify-center rounded-lg bg-surface p-1.5">
+      <div className="w-11 h-11 flex items-center justify-center rounded-lg bg-[#F5F7FF] p-1.5">
         {failed || !safeLogo ? (
           <span
-            className="w-9 h-9 rounded-md flex items-center justify-center text-xs font-bold text-white"
-            style={{ backgroundColor: /^#[0-9A-Fa-f]{6}$/.test(color) ? color : '#14163A' }}
+            className="w-9 h-9 rounded-md flex items-center justify-center text-xs font-bold text-[#0E1230]"
+            style={{ backgroundColor: /^#[0-9A-Fa-f]{6}$/.test(color) ? color : '#5B7CFA' }}
             aria-hidden="true"
           >
             {fallbackInitials}
