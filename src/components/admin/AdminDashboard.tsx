@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback, type ChangeEvent } from 'react';
+import { useState, useEffect, useCallback, type ChangeEvent, type FormEvent } from 'react';
 import {
   Plus,
   ArrowUp,
@@ -12,6 +12,8 @@ import {
   ExternalLink,
   Eye,
   EyeOff,
+  Lock,
+  KeyRound,
 } from 'lucide-react';
 import {
   adminLoadAllContent,
@@ -27,10 +29,15 @@ import {
 import { formatBytes } from '../../lib/security';
 import type { PortfolioContent, ProjectRecord, SiteProfile, ExperienceItem, ToolItem } from '../../types/content';
 import { AdminProjectEditor } from './AdminProjectEditor';
+import type { AdminAuthSource } from './AdminAuthGate';
 
 interface AdminDashboardProps {
   onNavigateHome: () => void;
   onContentPublished: () => Promise<void>;
+  sessionToken: string;
+  authSource: AdminAuthSource;
+  onSessionTokenChange: (token: string | null) => void;
+  onLock: () => Promise<void>;
 }
 
 type AdminTab = 'projects' | 'profile' | 'experience' | 'documents';
@@ -38,6 +45,10 @@ type AdminTab = 'projects' | 'profile' | 'experience' | 'documents';
 export function AdminDashboard({
   onNavigateHome,
   onContentPublished,
+  sessionToken,
+  authSource,
+  onSessionTokenChange,
+  onLock,
 }: AdminDashboardProps) {
   const [tab, setTab] = useState<AdminTab>('projects');
   const [data, setData] = useState<PortfolioContent | null>(null);
@@ -56,6 +67,12 @@ export function AdminDashboard({
   const [expForm, setExpForm] = useState<ExperienceItem[]>([]);
   const [toolsForm, setToolsForm] = useState<ToolItem[]>([]);
   const [saving, setSaving] = useState(false);
+  const [showPasswordModal, setShowPasswordModal] = useState(false);
+  const [currentPassword, setCurrentPassword] = useState('');
+  const [newPassword, setNewPassword] = useState('');
+  const [confirmNewPassword, setConfirmNewPassword] = useState('');
+  const [passwordError, setPasswordError] = useState<string | null>(null);
+  const [passwordBusy, setPasswordBusy] = useState(false);
 
   const notify = useCallback((type: 'success' | 'error', message: string) => {
     setToast({ type, message });
@@ -290,6 +307,58 @@ export function AdminDashboard({
     }
   };
 
+  const handleChangePassword = async (e: FormEvent) => {
+    e.preventDefault();
+    setPasswordError(null);
+    if (!currentPassword) {
+      setPasswordError('Please enter your current password.');
+      return;
+    }
+    if (newPassword.length < 8) {
+      setPasswordError('New password must be at least 8 characters.');
+      return;
+    }
+    if (newPassword !== confirmNewPassword) {
+      setPasswordError('New passwords do not match.');
+      return;
+    }
+    setPasswordBusy(true);
+    try {
+      const res = await fetch('/api/admin/change-password', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+          Authorization: `Bearer ${sessionToken}`,
+        },
+        body: JSON.stringify({
+          currentPassword,
+          newPassword,
+          confirmPassword: confirmNewPassword,
+        }),
+      });
+      const result = (await res.json()) as { token?: string; error?: string };
+      if (res.status === 401 && result.error?.toLowerCase().includes('session expired')) {
+        onSessionTokenChange(null);
+        return;
+      }
+      if (!res.ok || !result.token) {
+        setPasswordError(result.error || 'Could not update password.');
+        return;
+      }
+      onSessionTokenChange(result.token);
+      setShowPasswordModal(false);
+      setCurrentPassword('');
+      setNewPassword('');
+      setConfirmNewPassword('');
+      notify('success', 'Admin password updated.');
+    } catch {
+      setPasswordError('Network error. Please try again.');
+    } finally {
+      setPasswordBusy(false);
+    }
+  };
+
   const inputCls =
     'w-full px-3.5 py-2.5 min-h-[42px] rounded-[10px] border border-border bg-bg text-ink text-sm focus-visible:border-link focus-visible:outline-2 focus-visible:outline-link/30';
 
@@ -307,6 +376,22 @@ export function AdminDashboard({
           </div>
 
           <div className="flex items-center gap-2.5">
+            {authSource === 'setup' && (
+              <button
+                type="button"
+                onClick={() => {
+                  setPasswordError(null);
+                  setCurrentPassword('');
+                  setNewPassword('');
+                  setConfirmNewPassword('');
+                  setShowPasswordModal(true);
+                }}
+                className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[40px] rounded-[8px] border border-border bg-surface text-ink text-sm font-semibold hover:border-link cursor-pointer"
+              >
+                <KeyRound className="w-4 h-4 text-link" />
+                <span className="hidden sm:inline">Change password</span>
+              </button>
+            )}
             <button
               type="button"
               onClick={() => confirmLeaveIfDirty(onNavigateHome)}
@@ -314,6 +399,14 @@ export function AdminDashboard({
             >
               <ExternalLink className="w-4 h-4" />
               <span>View site</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => confirmLeaveIfDirty(() => void onLock())}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-[8px] border border-border bg-surface text-ink text-sm font-semibold hover:border-highlight hover:text-highlight cursor-pointer"
+            >
+              <Lock className="w-4 h-4" />
+              <span className="hidden sm:inline">Lock</span>
             </button>
           </div>
         </div>
@@ -698,6 +791,96 @@ export function AdminDashboard({
               </button>
             </div>
           </div>
+        </div>
+      )}
+
+      {/* Change Admin Password Modal */}
+      {showPasswordModal && (
+        <div
+          className="fixed inset-0 z-50 bg-bg/85 flex items-center justify-center p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Change admin password"
+        >
+          <form
+            onSubmit={handleChangePassword}
+            className="bg-surface border border-border rounded-xl max-w-md w-full p-6 space-y-4"
+            noValidate
+          >
+            <h3 className="text-lg font-bold text-ink">Change admin password</h3>
+            <p className="text-sm text-ink-muted">
+              Update the password required to unlock this dashboard. All other sessions will be locked.
+            </p>
+            {passwordError && (
+              <div
+                role="alert"
+                className="flex items-start gap-2 rounded-[10px] border border-highlight/60 bg-[#0E1230] px-3 py-2 text-sm text-highlight"
+              >
+                <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
+                <span>{passwordError}</span>
+              </div>
+            )}
+            <div className="space-y-3">
+              <div>
+                <label htmlFor="admin-cur-pw" className="block text-xs font-medium text-ink-muted mb-1">
+                  Current password
+                </label>
+                <input
+                  id="admin-cur-pw"
+                  type="password"
+                  autoComplete="current-password"
+                  value={currentPassword}
+                  onChange={(e) => setCurrentPassword(e.target.value)}
+                  className={inputCls}
+                  required
+                />
+              </div>
+              <div>
+                <label htmlFor="admin-new-pw" className="block text-xs font-medium text-ink-muted mb-1">
+                  New password (min 8 characters)
+                </label>
+                <input
+                  id="admin-new-pw"
+                  type="password"
+                  autoComplete="new-password"
+                  value={newPassword}
+                  onChange={(e) => setNewPassword(e.target.value)}
+                  className={inputCls}
+                  required
+                />
+              </div>
+              <div>
+                <label htmlFor="admin-confirm-new-pw" className="block text-xs font-medium text-ink-muted mb-1">
+                  Confirm new password
+                </label>
+                <input
+                  id="admin-confirm-new-pw"
+                  type="password"
+                  autoComplete="new-password"
+                  value={confirmNewPassword}
+                  onChange={(e) => setConfirmNewPassword(e.target.value)}
+                  className={inputCls}
+                  required
+                />
+              </div>
+            </div>
+            <div className="flex justify-end gap-2.5 pt-2">
+              <button
+                type="button"
+                onClick={() => setShowPasswordModal(false)}
+                className="px-4 py-2 min-h-[40px] rounded-[8px] border border-[#5B7CFA] bg-transparent text-ink text-sm font-semibold hover:bg-[#5B7CFA]/15 cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                disabled={passwordBusy}
+                className="px-4 py-2 min-h-[40px] rounded-[8px] bg-gradient-to-r from-[#5B7CFA] to-[#3DD9EB] text-[#0E1230] text-sm font-semibold hover:opacity-90 disabled:opacity-60 cursor-pointer"
+              >
+                {passwordBusy ? 'Updating…' : 'Update password'}
+              </button>
+            </div>
+          </form>
         </div>
       )}
     </div>

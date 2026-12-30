@@ -1,4 +1,4 @@
-import { useCallback } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { ArrowLeft } from 'lucide-react';
 import { ContentProvider, usePortfolioContent } from './context/ContentContext';
 import { useAppRoute } from './hooks/useAppRoute';
@@ -11,21 +11,78 @@ import { SummitWorksPage } from './components/projects/SummitWorksPage';
 import { SignsAndWondersPage } from './components/projects/SignsAndWondersPage';
 import { DynamicProjectPage } from './components/DynamicProjectPage';
 import { AdminDashboard } from './components/admin/AdminDashboard';
+import { AdminAuthGate, type AdminAuthSource } from './components/admin/AdminAuthGate';
 
 function AppShell() {
   const { content, refreshPublishedContent } = usePortfolioContent();
   const { route, navigate } = useAppRoute();
+  // Session token held strictly in memory (never localStorage or sessionStorage)
+  const [adminToken, setAdminToken] = useState<string | null>(null);
+  const [adminAuthSource, setAdminAuthSource] = useState<AdminAuthSource>('setup');
 
   const handleNavigateHome = useCallback(() => {
     navigate('/');
   }, [navigate]);
 
-  // Direct Admin Dashboard view (no password or login gate).
+  const handleAdminUnlocked = useCallback((token: string, source: AdminAuthSource) => {
+    setAdminToken(token);
+    setAdminAuthSource(source);
+  }, []);
+
+  const handleAdminLock = useCallback(async () => {
+    const token = adminToken;
+    setAdminToken(null);
+    if (token) {
+      try {
+        await fetch('/api/admin/logout', {
+          method: 'POST',
+          headers: { Authorization: `Bearer ${token}` },
+        });
+      } catch {
+        // Ignore network errors while locking locally
+      }
+    }
+  }, [adminToken]);
+
+  useEffect(() => {
+    if ((route.view !== 'admin' && route.view !== 'admin-reset') || !adminToken) return;
+    let cancelled = false;
+    fetch('/api/admin/verify', {
+      method: 'GET',
+      headers: { Authorization: `Bearer ${adminToken}` },
+      cache: 'no-store',
+    })
+      .then((res) => {
+        if (!cancelled && !res.ok) {
+          setAdminToken(null);
+        }
+      })
+      .catch(() => {
+        // Keep current session on transient network failure
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [route.view, adminToken]);
+
+  // Password-protected Admin Dashboard view
   if (route.view === 'admin' || route.view === 'admin-reset') {
+    if (!adminToken) {
+      return (
+        <AdminAuthGate
+          onNavigateHome={handleNavigateHome}
+          onUnlocked={handleAdminUnlocked}
+        />
+      );
+    }
     return (
       <AdminDashboard
         onNavigateHome={handleNavigateHome}
         onContentPublished={refreshPublishedContent}
+        sessionToken={adminToken}
+        authSource={adminAuthSource}
+        onSessionTokenChange={setAdminToken}
+        onLock={handleAdminLock}
       />
     );
   }
