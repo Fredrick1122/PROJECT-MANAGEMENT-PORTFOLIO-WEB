@@ -1,4 +1,4 @@
-import { useState, useCallback } from 'react';
+import { useCallback } from 'react';
 import { ArrowLeft } from 'lucide-react';
 import { ContentProvider, usePortfolioContent } from './context/ContentContext';
 import { useAppRoute } from './hooks/useAppRoute';
@@ -10,43 +10,22 @@ import { NexusTechPage } from './components/projects/NexusTechPage';
 import { SummitWorksPage } from './components/projects/SummitWorksPage';
 import { SignsAndWondersPage } from './components/projects/SignsAndWondersPage';
 import { DynamicProjectPage } from './components/DynamicProjectPage';
-import { AdminAuthGate } from './components/admin/AdminAuthGate';
 import { AdminDashboard } from './components/admin/AdminDashboard';
 
 function AppShell() {
   const { content, refreshPublishedContent } = usePortfolioContent();
   const { route, navigate } = useAppRoute();
-  const [adminVerified, setAdminVerified] = useState(false);
 
   const handleNavigateHome = useCallback(() => {
     navigate('/');
   }, [navigate]);
 
-  const handleGoToAdmin = useCallback(() => {
-    navigate('/admin');
-  }, [navigate]);
-
-  // Isolated admin views: no public navbar or footer, no public link points here.
+  // Direct Admin Dashboard view (no password or login gate).
   if (route.view === 'admin' || route.view === 'admin-reset') {
-    if (route.view === 'admin-reset' || !adminVerified) {
-      return (
-        <AdminAuthGate
-          isResetView={route.view === 'admin-reset'}
-          onNavigateHome={handleNavigateHome}
-          onGoToAdmin={handleGoToAdmin}
-          onVerifiedAdmin={() => setAdminVerified(true)}
-        />
-      );
-    }
-
     return (
       <AdminDashboard
         onNavigateHome={handleNavigateHome}
         onContentPublished={refreshPublishedContent}
-        onSignedOut={() => {
-          setAdminVerified(false);
-          navigate('/admin');
-        }}
       />
     );
   }
@@ -82,8 +61,10 @@ function AppShell() {
         );
       }
 
-      // Built-in rich walkthroughs render when using fallback content and matching slug
-      if (content.source === 'fallback') {
+      const current = content.projects[idx];
+
+      // Built-in rich walkthroughs render for unmodified built-in case studies
+      if (content.source !== 'supabase' && !current.isCustomized) {
         if (route.slug === 'client-operations-hub') {
           return <ClientOperationsHubPage onNavigate={navigate} />;
         }
@@ -97,8 +78,6 @@ function AppShell() {
           return <SignsAndWondersPage onNavigate={navigate} />;
         }
       }
-
-      const current = content.projects[idx];
       const total = content.projects.length;
       const prevProject = content.projects[(idx - 1 + total) % total];
       const nextProject = content.projects[(idx + 1) % total];

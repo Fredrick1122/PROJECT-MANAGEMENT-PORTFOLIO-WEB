@@ -1,6 +1,5 @@
 import { useState, useEffect, useCallback, type ChangeEvent } from 'react';
 import {
-  LogOut,
   Plus,
   ArrowUp,
   ArrowDown,
@@ -14,7 +13,6 @@ import {
   Eye,
   EyeOff,
 } from 'lucide-react';
-import { supabase } from '../../lib/supabaseClient';
 import {
   adminLoadAllContent,
   adminSaveProfile,
@@ -33,18 +31,13 @@ import { AdminProjectEditor } from './AdminProjectEditor';
 interface AdminDashboardProps {
   onNavigateHome: () => void;
   onContentPublished: () => Promise<void>;
-  onSignedOut: () => void;
 }
 
 type AdminTab = 'projects' | 'profile' | 'experience' | 'documents';
 
-const INACTIVITY_LIMIT_MS = 30 * 60 * 1000; // 30 minutes
-const INACTIVITY_WARN_MS = 28 * 60 * 1000; // warn 2 minutes before
-
 export function AdminDashboard({
   onNavigateHome,
   onContentPublished,
-  onSignedOut,
 }: AdminDashboardProps) {
   const [tab, setTab] = useState<AdminTab>('projects');
   const [data, setData] = useState<PortfolioContent | null>(null);
@@ -54,7 +47,6 @@ export function AdminDashboard({
   const [dirty, setDirty] = useState(false);
   const [pendingAction, setPendingAction] = useState<(() => void) | null>(null);
   const [toast, setToast] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
-  const [inactivityWarning, setInactivityWarning] = useState(false);
 
   // Local editable copies for non-project tabs
   const [profileForm, setProfileForm] = useState<SiteProfile | null>(null);
@@ -103,37 +95,6 @@ export function AdminDashboard({
     return () => window.removeEventListener('beforeunload', handleBeforeUnload);
   }, [dirty]);
 
-  const handleSignOut = useCallback(async () => {
-    if (supabase) await supabase.auth.signOut();
-    onSignedOut();
-  }, [onSignedOut]);
-
-  // 30-minute inactivity auto sign-out
-  useEffect(() => {
-    let warnTimer: number;
-    let logoutTimer: number;
-
-    const resetTimers = () => {
-      setInactivityWarning(false);
-      window.clearTimeout(warnTimer);
-      window.clearTimeout(logoutTimer);
-      warnTimer = window.setTimeout(() => setInactivityWarning(true), INACTIVITY_WARN_MS);
-      logoutTimer = window.setTimeout(() => {
-        void handleSignOut();
-      }, INACTIVITY_LIMIT_MS);
-    };
-
-    const events = ['pointerdown', 'keydown', 'scroll'];
-    events.forEach((ev) => window.addEventListener(ev, resetTimers, { passive: true }));
-    resetTimers();
-
-    return () => {
-      window.clearTimeout(warnTimer);
-      window.clearTimeout(logoutTimer);
-      events.forEach((ev) => window.removeEventListener(ev, resetTimers));
-    };
-  }, [handleSignOut]);
-
   const confirmLeaveIfDirty = (action: () => void) => {
     if (!dirty) {
       action();
@@ -147,7 +108,7 @@ export function AdminDashboard({
       id: `new-${Date.now()}`,
       slug: '',
       sortOrder: data?.projects.length ?? 0,
-      isPublished: false,
+      isPublished: true,
       label: 'Self-directed portfolio project',
       dateLabel: String(new Date().getFullYear()),
       title: '',
@@ -349,18 +310,10 @@ export function AdminDashboard({
             <button
               type="button"
               onClick={() => confirmLeaveIfDirty(onNavigateHome)}
-              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 text-sm text-ink-muted hover:text-secondary cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-[8px] border border-[#5B7CFA] bg-transparent text-ink text-sm font-semibold hover:bg-[#5B7CFA]/15 cursor-pointer"
             >
               <ExternalLink className="w-4 h-4" />
               <span>View site</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => confirmLeaveIfDirty(() => void handleSignOut())}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-[8px] border border-[#5B7CFA] bg-transparent text-ink text-sm font-semibold hover:bg-[#5B7CFA]/15 cursor-pointer"
-            >
-              <LogOut className="w-4 h-4" />
-              <span>Sign out</span>
             </button>
           </div>
         </div>
@@ -371,11 +324,6 @@ export function AdminDashboard({
       </header>
 
       <main className="flex-1 max-w-[1200px] w-full mx-auto px-5 sm:px-8 py-8 space-y-6">
-        {inactivityWarning && (
-          <div role="alert" className="rounded-[10px] border border-highlight/50 bg-highlight/10 px-4 py-3 text-sm text-highlight">
-            You will be signed out automatically in 2 minutes due to inactivity. Move your mouse or press a key to stay signed in.
-          </div>
-        )}
 
         {toast && (
           <div
@@ -449,7 +397,7 @@ export function AdminDashboard({
           <div className="space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <p className="text-sm text-ink-muted">
-                Draft projects and their uploaded files remain private in Supabase Storage until published.
+                Upload new projects, cover images, screenshots, and PDFs. Published projects appear on the website automatically.
               </p>
               <button
                 type="button"

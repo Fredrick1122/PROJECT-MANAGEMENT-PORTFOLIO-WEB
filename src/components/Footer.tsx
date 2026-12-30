@@ -1,4 +1,4 @@
-import { Mail, Phone, MapPin, ArrowUpRight, Download, Lock } from 'lucide-react';
+import { Mail, Phone, MapPin, ArrowUpRight, Download, Settings } from 'lucide-react';
 import { usePortfolioContent } from '../context/ContentContext';
 import { sanitizeHref } from '../lib/security';
 import { DownloadPortfolioButton } from './DownloadPortfolioButton';
@@ -128,7 +128,7 @@ export function Footer({ onNavigate }: FooterProps) {
               }}
               className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[32px] rounded-[8px] border border-[#5B7CFA] bg-transparent text-ink hover:border-link hover:text-link font-medium whitespace-nowrap"
             >
-              <Lock className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              <Settings className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               <span>Admin</span>
             </a>
           </div>

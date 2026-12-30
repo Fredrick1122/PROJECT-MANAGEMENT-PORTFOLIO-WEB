@@ -276,7 +276,7 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
         <div className="max-w-[1200px] mx-auto px-5 sm:px-8 py-16 sm:py-20">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             <div className="lg:col-span-5 flex justify-center lg:justify-start">
-              <div className="w-full max-w-[300px] sm:max-w-[340px] lg:max-w-[360px] aspect-[4/5] rounded-xl overflow-hidden bg-bg border border-border">
+              <div className="w-full max-w-[300px] sm:max-w-[340px] lg:max-w-[360px] aspect-[4/5] rounded-xl overflow-hidden bg-[#FFFFFF] border border-border">
                 {aboutSrc && (
                   <img
                     src={aboutSrc}

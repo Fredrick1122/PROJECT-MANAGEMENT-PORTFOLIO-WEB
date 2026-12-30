@@ -14,6 +14,9 @@ export const MAX_PDF_BYTES = 15 * 1024 * 1024; // 15 MB
 
 const ALLOWED_IMAGE_MIME: Record<string, string> = {
   'image/jpeg': 'jpg',
+  'image/jpg': 'jpg',
+  'image/pjpeg': 'jpg',
+  'image/jfif': 'jpg',
   'image/png': 'png',
   'image/webp': 'webp',
 };
@@ -30,6 +33,8 @@ export function sanitizeHref(raw: string | null | undefined, fallback = '#'): st
   if (!raw) return fallback;
   const trimmed = raw.trim();
   if (!trimmed) return fallback;
+
+  if (trimmed.startsWith('blob:')) return trimmed;
 
   if (trimmed.startsWith('/')) {
     if (trimmed.startsWith('//')) return fallback;
@@ -155,14 +160,19 @@ export async function validateUploadFile(
   }
 
   if (kind === 'image') {
-    const ext = ALLOWED_IMAGE_MIME[file.type] as 'jpg' | 'png' | 'webp' | undefined;
-    if (!ext) {
-      return { ok: false, error: 'Only JPG, PNG, and WebP images are allowed.' };
-    }
     if (file.size === 0 || file.size > MAX_IMAGE_BYTES) {
       return { ok: false, error: 'Images must be 5 MB or smaller.' };
     }
     const bytes = await readMagicBytes(file, 12);
+    let ext = ALLOWED_IMAGE_MIME[file.type] as 'jpg' | 'png' | 'webp' | undefined;
+    if (!ext) {
+      if (isJpeg(bytes)) ext = 'jpg';
+      else if (isPng(bytes)) ext = 'png';
+      else if (isWebp(bytes)) ext = 'webp';
+    }
+    if (!ext) {
+      return { ok: false, error: 'Only JPG, PNG, WebP, and JFIF images are allowed.' };
+    }
     const matchesSignature =
       (ext === 'jpg' && isJpeg(bytes)) ||
       (ext === 'png' && isPng(bytes)) ||
@@ -170,7 +180,8 @@ export async function validateUploadFile(
     if (!matchesSignature) {
       return { ok: false, error: 'File contents do not match a valid JPG, PNG, or WebP image.' };
     }
-    return { ok: true, ext, contentType: file.type };
+    const contentType = ext === 'png' ? 'image/png' : ext === 'webp' ? 'image/webp' : 'image/jpeg';
+    return { ok: true, ext, contentType };
   }
 
   const ext = ALLOWED_PDF_MIME[file.type] as 'pdf' | undefined;

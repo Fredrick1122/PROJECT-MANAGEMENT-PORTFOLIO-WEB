@@ -190,11 +190,11 @@ export const FALLBACK_CONTENT: PortfolioContent = {
     heroImagePath: null,
     heroImageUrl: PROFILE.heroImage,
     heroImageAlt:
-      'Studio portrait of Gabriel Nii Lante Lamptey wearing a white dress shirt and red tie',
+      'Studio portrait of Gabriel Nii Lante Lamptey wearing a navy blue suit, white dress shirt, and burgundy tie on a white background',
     aboutImagePath: null,
     aboutImageUrl: PROFILE.aboutImage,
     aboutImageAlt:
-      'Studio portrait of Gabriel Nii Lante Lamptey wearing a navy blue suit, white dress shirt, and burgundy tie',
+      'Studio portrait of Gabriel Nii Lante Lamptey wearing a white dress shirt and red tie',
     contactEmail: PROFILE.contact.email,
     contactPhones: PROFILE.contact.phones,
     contactLinkedin: PROFILE.contact.linkedin,

@@ -1,6 +1,7 @@
 import { createContext, useContext, useState, useEffect, useCallback, type ReactNode } from 'react';
 import { FALLBACK_CONTENT } from '../data/fallbackContent';
 import { loadPublishedContent } from '../lib/contentService';
+import { CONTENT_UPDATED_EVENT } from '../lib/localStore';
 import type { PortfolioContent } from '../types/content';
 
 interface ContentContextValue {
@@ -25,13 +26,28 @@ export function ContentProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     let active = true;
-    loadPublishedContent().then((remote) => {
-      if (active && remote) {
-        setContent(remote);
+    const sync = () => {
+      loadPublishedContent().then((remote) => {
+        if (active && remote) {
+          setContent(remote);
+        }
+      });
+    };
+    sync();
+
+    const handleLocalUpdate = () => sync();
+    const handleStorage = (e: StorageEvent) => {
+      if (e.key === 'gabriel_portfolio_content_v1') {
+        sync();
       }
-    });
+    };
+
+    window.addEventListener(CONTENT_UPDATED_EVENT, handleLocalUpdate);
+    window.addEventListener('storage', handleStorage);
     return () => {
       active = false;
+      window.removeEventListener(CONTENT_UPDATED_EVENT, handleLocalUpdate);
+      window.removeEventListener('storage', handleStorage);
     };
   }, []);
 

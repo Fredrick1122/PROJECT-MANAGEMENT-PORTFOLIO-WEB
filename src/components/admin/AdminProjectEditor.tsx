@@ -60,6 +60,7 @@ export function AdminProjectEditor({
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [previewOpen, setPreviewOpen] = useState(false);
+  const [slugEdited, setSlugEdited] = useState(!isNew && Boolean(initialProject.slug));
 
   const markDirty = () => onDirtyChange(true);
 
@@ -74,7 +75,7 @@ export function AdminProjectEditor({
       ...prev,
       title,
       shortTitle: prev.shortTitle || title,
-      slug: isNew && !prev.slug ? slugify(title) : prev.slug,
+      slug: isNew && !slugEdited ? slugify(title) : prev.slug,
     }));
   };
 
@@ -192,6 +193,8 @@ export function AdminProjectEditor({
     try {
       await onSave(finalRecord, wasPublished);
       onDirtyChange(false);
+    } catch (err) {
+      onNotify('error', err instanceof Error ? err.message : 'Could not save project.');
     } finally {
       setSaving(false);
     }
@@ -239,7 +242,7 @@ export function AdminProjectEditor({
             onClick={() => void handleSubmit(true)}
             className="inline-flex items-center gap-2 px-4 py-2 min-h-[42px] rounded-[8px] bg-gradient-to-r from-[#5B7CFA] to-[#3DD9EB] text-[#0E1230] text-sm font-semibold hover:opacity-90 disabled:opacity-60 cursor-pointer"
           >
-            <span>{saving ? 'Publishing…' : draft.isPublished ? 'Save & keep published' : 'Publish project'}</span>
+            <span>{saving ? 'Publishing…' : isNew || !draft.isPublished ? 'Save & publish live' : 'Save changes'}</span>
           </button>
         </div>
       </div>
@@ -247,14 +250,14 @@ export function AdminProjectEditor({
       <div className="bg-surface border border-border rounded-xl p-6 space-y-6">
         <div className="flex items-center justify-between gap-4 border-b border-border pb-4">
           <h2 className="text-xl font-bold text-ink">
-            {isNew ? 'New project (starts as draft)' : `Edit: ${draft.title || 'Project'}`}
+            {isNew ? 'Upload new project' : `Edit: ${draft.title || 'Project'}`}
           </h2>
           <span className={`px-2.5 py-1 rounded-md text-xs font-semibold ${
             draft.isPublished
               ? 'bg-secondary/15 text-secondary border border-secondary/30'
               : 'bg-highlight/15 text-highlight border border-highlight/30'
           }`}>
-            {draft.isPublished ? 'Published' : 'Draft (private)'}
+            {draft.isPublished ? 'Live on website' : 'Draft'}
           </span>
         </div>
 
@@ -269,7 +272,7 @@ export function AdminProjectEditor({
           </div>
           <div>
             <label className={labelCls}>URL slug *</label>
-            <input type="text" maxLength={80} value={draft.slug} onChange={(e) => updateField('slug', slugify(e.target.value))} className={`${inputCls} font-mono`} />
+            <input type="text" maxLength={80} value={draft.slug} onChange={(e) => { setSlugEdited(true); updateField('slug', slugify(e.target.value)); }} className={`${inputCls} font-mono`} />
           </div>
           <div>
             <label className={labelCls}>Project label</label>
@@ -435,7 +438,7 @@ export function AdminProjectEditor({
             <label className="inline-flex items-center gap-2 px-4 py-2 min-h-[42px] rounded-[8px] border border-[#5B7CFA] bg-transparent text-sm font-semibold text-ink hover:bg-[#5B7CFA]/15 cursor-pointer">
               <Upload className="w-4 h-4" />
               <span>{uploading ? 'Uploading…' : 'Upload cover image'}</span>
-              <input type="file" accept="image/jpeg,image/png,image/webp" onChange={handleCoverUpload} className="sr-only" disabled={uploading} />
+              <input type="file" accept="image/jpeg,image/png,image/webp,.jfif" onChange={handleCoverUpload} className="sr-only" disabled={uploading} />
             </label>
             <input
               type="text"
@@ -482,7 +485,7 @@ export function AdminProjectEditor({
             <label className="inline-flex items-center gap-2 px-4 py-2 min-h-[42px] rounded-[8px] bg-gradient-to-r from-[#5B7CFA] to-[#3DD9EB] text-[#0E1230] text-sm font-semibold hover:opacity-90 cursor-pointer">
               <Upload className="w-4 h-4" />
               <span>Add screenshot</span>
-              <input type="file" accept="image/jpeg,image/png,image/webp" onChange={handleScreenshotUpload} className="sr-only" disabled={uploading} />
+              <input type="file" accept="image/jpeg,image/png,image/webp,.jfif" onChange={handleScreenshotUpload} className="sr-only" disabled={uploading} />
             </label>
           </div>
 

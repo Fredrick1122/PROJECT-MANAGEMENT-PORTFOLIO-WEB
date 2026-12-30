@@ -173,8 +173,8 @@ export const PROFILE = {
     'Accra, Ghana',
     'Open to remote and hybrid',
   ],
-  heroImage: '/assets/aistudio/WhatsApp_Image_2026-12-24_at_12.02.15_PM_ac24d6fb.jpeg',
-  aboutImage: '/assets/aistudio/WhatsApp_Image_2026-12-23_at_9.11.25_PM_3_ed2542f7.jpeg',
+  heroImage: '/src/assets/images/gabriel_suit_white_bg_1798626040921.jpg',
+  aboutImage: '/assets/aistudio/WhatsApp_Image_2026-12-24_at_12.02.15_PM_ac24d6fb.jpeg',
   aboutParagraphs: [
     'I am a PMP-certified Project Manager and Scrum Master focused on IT project management, technical project management, Agile delivery, and digital transformation. My work centers on turning complex initiatives into organized delivery systems through practical planning, backlog management, stakeholder coordination, risk management, scheduling, dashboards, and cross-functional team coordination.',
     'Across technology, finance, events, and education, I support teams of 10–25 using Agile, Scrum, Kanban, Waterfall, and Hybrid approaches. I am pursuing Project Manager, IT Project Manager, Technical Project Manager, Digital Project Manager, and Scrum Master roles in Ghana and international remote markets.',
@@ -238,9 +238,9 @@ export const EXPERIENCE_ITEMS = [
 
 export const TOOL_ITEMS = [
   { name: 'Jira', logo: '/src/assets/logos/jira.svg', fallbackInitials: 'Jr', color: '#0052CC' },
-  { name: 'ClickUp', logo: '/src/assets/logos/clickup.svg', fallbackInitials: 'CU', color: '#7B68EE' },
+  { name: 'ClickUp', logo: '/assets/aistudio/The_Benefits_of_ClickUp_for_Non-Profits__A_ClickUp_Expert_s_Approach_77f07422.jfif', fallbackInitials: 'CU', color: '#7B68EE' },
   { name: 'Asana', logo: '/src/assets/logos/asana.svg', fallbackInitials: 'As', color: '#F06A6A' },
-  { name: 'Confluence', logo: '/src/assets/logos/confluence.svg', fallbackInitials: 'Cf', color: '#172B4D' },
+  { name: 'Confluence', logo: '/assets/aistudio/Confluence_Logo_PNG_Vector__SVG__Free_Download_e75e2d11.jfif', fallbackInitials: 'Cf', color: '#172B4D' },
   { name: 'monday.com', logo: '/src/assets/logos/monday.png', fallbackInitials: 'mo', color: '#FF3D57' },
   { name: 'Trello', logo: '/src/assets/logos/trello.svg', fallbackInitials: 'Tr', color: '#0052CC' },
   { name: 'Notion', logo: '/src/assets/logos/notion.svg', fallbackInitials: 'No', color: '#000000' },

@@ -6,6 +6,18 @@ import {
   validateUploadFile,
 } from './security';
 import { FALLBACK_CONTENT } from '../data/fallbackContent';
+import {
+  localDeleteProject,
+  localLoadAllContent,
+  localLoadPublishedContent,
+  localReorderProjects,
+  localSaveDocument,
+  localSaveExperience,
+  localSaveProfile,
+  localSaveProject,
+  localSaveTools,
+  localUploadFile,
+} from './localStore';
 import type {
   PortfolioContent,
   SiteProfile,
@@ -148,11 +160,43 @@ async function resolveDisplayUrlForDraftPath(path: string | null, currentUrl: st
 }
 
 /**
+ * Detects missing-table / PostgREST schema cache errors or RLS blocks
+ * so the passwordless admin dashboard seamlessly falls back to local storage.
+ */
+function isSchemaOrAccessError(err: unknown): boolean {
+  if (!err) return false;
+  const msg = (
+    typeof err === 'string'
+      ? err
+      : typeof err === 'object' && 'message' in err
+        ? String((err as { message?: unknown }).message ?? '')
+        : ''
+  ).toLowerCase();
+  const code =
+    typeof err === 'object' && err !== null && 'code' in err
+      ? String((err as { code?: unknown }).code ?? '').toUpperCase()
+      : '';
+
+  return (
+    code === 'PGRST205' ||
+    code === 'PGRST204' ||
+    code === '42P01' ||
+    code === '42501' ||
+    msg.includes('schema cache') ||
+    msg.includes('could not find the table') ||
+    msg.includes('does not exist') ||
+    msg.includes('row-level security') ||
+    msg.includes('permission denied') ||
+    msg.includes('bucket not found')
+  );
+}
+
+/**
  * Loads ONLY published content for the public site.
- * Returns null if Supabase is not configured or unavailable so the app stays on FALLBACK_CONTENT.
+ * Falls back to local browser storage when Supabase is not configured or tables are missing.
  */
 export async function loadPublishedContent(): Promise<PortfolioContent | null> {
-  if (!supabase) return null;
+  if (!supabase) return localLoadPublishedContent();
 
   try {
     const [profileRes, expRes, toolsRes, docsRes, projRes, shotsRes] = await Promise.all([
@@ -168,8 +212,12 @@ export async function loadPublishedContent(): Promise<PortfolioContent | null> {
       supabase.from('project_screenshots').select('*').order('sort_order', { ascending: true }),
     ]);
 
+    if (projRes.error && isSchemaOrAccessError(projRes.error)) {
+      return localLoadPublishedContent();
+    }
+
     if (profileRes.error && projRes.error) {
-      return null;
+      return localLoadPublishedContent();
     }
 
     const shotsByProject = new Map<string, ProjectScreenshotRecord[]>();
@@ -242,7 +290,7 @@ export async function loadPublishedContent(): Promise<PortfolioContent | null> {
 
     return { source: 'supabase', profile, experience, tools, documents, projects };
   } catch {
-    return null;
+    return localLoadPublishedContent();
   }
 }
 
@@ -250,18 +298,24 @@ export async function loadPublishedContent(): Promise<PortfolioContent | null> {
  * Admin load: includes BOTH published AND draft projects (protected by RLS + aal2).
  */
 export async function adminLoadAllContent(): Promise<PortfolioContent> {
-  if (!supabase) throw new Error('Supabase is not configured.');
+  if (!supabase) return localLoadAllContent();
 
-  const [profileRes, expRes, toolsRes, docsRes, projRes, shotsRes] = await Promise.all([
-    supabase.from('site_profile').select('*').eq('id', 1).maybeSingle(),
-    supabase.from('experience_items').select('*').order('sort_order', { ascending: true }),
-    supabase.from('tools').select('*').order('sort_order', { ascending: true }),
-    supabase.from('documents').select('*').order('sort_order', { ascending: true }),
-    supabase.from('projects').select('*').order('sort_order', { ascending: true }),
-    supabase.from('project_screenshots').select('*').order('sort_order', { ascending: true }),
-  ]);
+  try {
+    const [profileRes, expRes, toolsRes, docsRes, projRes, shotsRes] = await Promise.all([
+      supabase.from('site_profile').select('*').eq('id', 1).maybeSingle(),
+      supabase.from('experience_items').select('*').order('sort_order', { ascending: true }),
+      supabase.from('tools').select('*').order('sort_order', { ascending: true }),
+      supabase.from('documents').select('*').order('sort_order', { ascending: true }),
+      supabase.from('projects').select('*').order('sort_order', { ascending: true }),
+      supabase.from('project_screenshots').select('*').order('sort_order', { ascending: true }),
+    ]);
 
-  if (projRes.error) throw new Error(projRes.error.message);
+    if (projRes.error) {
+      if (isSchemaOrAccessError(projRes.error)) {
+        return localLoadAllContent();
+      }
+      throw new Error(projRes.error.message);
+    }
 
   const publishedProjectIds = new Set(
     (projRes.data ?? []).filter((p) => p.is_published).map((p) => String(p.id))
@@ -340,8 +394,14 @@ export async function adminLoadAllContent(): Promise<PortfolioContent> {
       fileUrl: sanitizeHref(String(r.file_url || ''), '#'),
       downloadFilename: String(r.download_filename || 'document.pdf'),
     })),
-    projects,
-  };
+      projects,
+    };
+  } catch (err) {
+    if (isSchemaOrAccessError(err)) {
+      return localLoadAllContent();
+    }
+    throw err;
+  }
 }
 
 export async function adminUploadFile(
@@ -350,7 +410,7 @@ export async function adminUploadFile(
   targetBucket: 'public' | 'drafts',
   folder: string
 ): Promise<{ path: string; url: string; bucket: string }> {
-  if (!supabase) throw new Error('Supabase is not configured.');
+  if (!supabase) return localUploadFile(file, kind, folder);
 
   const check = await validateUploadFile(file, kind);
   if (!check.ok) {
@@ -366,7 +426,12 @@ export async function adminUploadFile(
     upsert: false,
     cacheControl: '3600',
   });
-  if (error) throw new Error(error.message);
+  if (error) {
+    if (isSchemaOrAccessError(error)) {
+      return localUploadFile(file, kind, folder);
+    }
+    throw new Error(error.message);
+  }
 
   if (bucket === PUBLIC_BUCKET) {
     const { data } = supabase.storage.from(bucket).getPublicUrl(path);
@@ -427,7 +492,7 @@ async function moveFileBetweenBuckets(
 }
 
 export async function adminSaveProfile(profile: SiteProfile) {
-  if (!supabase) throw new Error('Supabase is not configured.');
+  if (!supabase) return localSaveProfile(profile);
 
   const { error } = await supabase.from('site_profile').upsert({
     id: 1,
@@ -452,13 +517,23 @@ export async function adminSaveProfile(profile: SiteProfile) {
     contact_linkedin: sanitizeHref(profile.contactLinkedin, 'https://www.linkedin.com'),
     contact_location: profile.contactLocation.trim(),
   });
-  if (error) throw new Error(error.message);
+  if (error) {
+    if (isSchemaOrAccessError(error)) {
+      return localSaveProfile(profile);
+    }
+    throw new Error(error.message);
+  }
 }
 
 export async function adminSaveExperience(items: ExperienceItem[]) {
-  if (!supabase) throw new Error('Supabase is not configured.');
+  if (!supabase) return localSaveExperience(items);
   const { error: delErr } = await supabase.from('experience_items').delete().neq('sort_order', -1);
-  if (delErr) throw new Error(delErr.message);
+  if (delErr) {
+    if (isSchemaOrAccessError(delErr)) {
+      return localSaveExperience(items);
+    }
+    throw new Error(delErr.message);
+  }
   if (items.length === 0) return;
 
   const { error } = await supabase.from('experience_items').insert(
@@ -468,13 +543,23 @@ export async function adminSaveExperience(items: ExperienceItem[]) {
       value: item.value.trim(),
     }))
   );
-  if (error) throw new Error(error.message);
+  if (error) {
+    if (isSchemaOrAccessError(error)) {
+      return localSaveExperience(items);
+    }
+    throw new Error(error.message);
+  }
 }
 
 export async function adminSaveTools(items: ToolItem[]) {
-  if (!supabase) throw new Error('Supabase is not configured.');
+  if (!supabase) return localSaveTools(items);
   const { error: delErr } = await supabase.from('tools').delete().neq('sort_order', -1);
-  if (delErr) throw new Error(delErr.message);
+  if (delErr) {
+    if (isSchemaOrAccessError(delErr)) {
+      return localSaveTools(items);
+    }
+    throw new Error(delErr.message);
+  }
   if (items.length === 0) return;
 
   const { error } = await supabase.from('tools').insert(
@@ -486,11 +571,16 @@ export async function adminSaveTools(items: ToolItem[]) {
       color: /^#[0-9A-Fa-f]{6}$/.test(tool.color) ? tool.color : '#5B7CFA',
     }))
   );
-  if (error) throw new Error(error.message);
+  if (error) {
+    if (isSchemaOrAccessError(error)) {
+      return localSaveTools(items);
+    }
+    throw new Error(error.message);
+  }
 }
 
 export async function adminSaveDocument(doc: DocumentItem) {
-  if (!supabase) throw new Error('Supabase is not configured.');
+  if (!supabase) return localSaveDocument(doc);
   const { error } = await supabase.from('documents').upsert(
     {
       doc_key: doc.docKey,
@@ -504,134 +594,173 @@ export async function adminSaveDocument(doc: DocumentItem) {
     },
     { onConflict: 'doc_key' }
   );
-  if (error) throw new Error(error.message);
+  if (error) {
+    if (isSchemaOrAccessError(error)) {
+      return localSaveDocument(doc);
+    }
+    throw new Error(error.message);
+  }
 }
 
 export async function adminSaveProject(project: ProjectRecord, wasPublished: boolean): Promise<ProjectRecord> {
-  if (!supabase) throw new Error('Supabase is not configured.');
+  if (!supabase) return localSaveProject(project);
 
   const next = { ...project, screenshots: project.screenshots.map((s) => ({ ...s })) };
 
-  // Promote private draft files to portfolio-public on publish, or move back to private on unpublish
-  if (next.isPublished && !wasPublished) {
-    if (next.coverImagePath?.startsWith('draft-')) {
-      const moved = await moveFileBetweenBuckets(DRAFTS_BUCKET, PUBLIC_BUCKET, next.coverImagePath, 'projects');
-      next.coverImagePath = moved.path;
-      next.coverImageUrl = moved.url;
-    }
-    if (next.caseStudyPdfPath?.startsWith('draft-')) {
-      const moved = await moveFileBetweenBuckets(DRAFTS_BUCKET, PUBLIC_BUCKET, next.caseStudyPdfPath, 'projects');
-      next.caseStudyPdfPath = moved.path;
-      next.caseStudyPdfUrl = moved.url;
-    }
-    for (const s of next.screenshots) {
-      if (s.filePath?.startsWith('draft-')) {
-        const moved = await moveFileBetweenBuckets(DRAFTS_BUCKET, PUBLIC_BUCKET, s.filePath, 'screenshots');
-        s.filePath = moved.path;
-        s.imageUrl = moved.url;
+  try {
+    // Promote private draft files to portfolio-public on publish, or move back to private on unpublish
+    if (next.isPublished && !wasPublished) {
+      if (next.coverImagePath?.startsWith('draft-')) {
+        const moved = await moveFileBetweenBuckets(DRAFTS_BUCKET, PUBLIC_BUCKET, next.coverImagePath, 'projects');
+        next.coverImagePath = moved.path;
+        next.coverImageUrl = moved.url;
+      }
+      if (next.caseStudyPdfPath?.startsWith('draft-')) {
+        const moved = await moveFileBetweenBuckets(DRAFTS_BUCKET, PUBLIC_BUCKET, next.caseStudyPdfPath, 'projects');
+        next.caseStudyPdfPath = moved.path;
+        next.caseStudyPdfUrl = moved.url;
+      }
+      for (const s of next.screenshots) {
+        if (s.filePath?.startsWith('draft-')) {
+          const moved = await moveFileBetweenBuckets(DRAFTS_BUCKET, PUBLIC_BUCKET, s.filePath, 'screenshots');
+          s.filePath = moved.path;
+          s.imageUrl = moved.url;
+        }
+      }
+    } else if (!next.isPublished && wasPublished) {
+      if (next.coverImagePath && !next.coverImagePath.startsWith('draft-')) {
+        const moved = await moveFileBetweenBuckets(PUBLIC_BUCKET, DRAFTS_BUCKET, next.coverImagePath, 'draft-projects');
+        next.coverImagePath = moved.path;
+        next.coverImageUrl = moved.url;
+      }
+      if (next.caseStudyPdfPath && !next.caseStudyPdfPath.startsWith('draft-')) {
+        const moved = await moveFileBetweenBuckets(PUBLIC_BUCKET, DRAFTS_BUCKET, next.caseStudyPdfPath, 'draft-projects');
+        next.caseStudyPdfPath = moved.path;
+        next.caseStudyPdfUrl = moved.url;
+      }
+      for (const s of next.screenshots) {
+        if (s.filePath && !s.filePath.startsWith('draft-')) {
+          const moved = await moveFileBetweenBuckets(PUBLIC_BUCKET, DRAFTS_BUCKET, s.filePath, 'draft-screenshots');
+          s.filePath = moved.path;
+          s.imageUrl = moved.url;
+        }
       }
     }
-  } else if (!next.isPublished && wasPublished) {
-    if (next.coverImagePath && !next.coverImagePath.startsWith('draft-')) {
-      const moved = await moveFileBetweenBuckets(PUBLIC_BUCKET, DRAFTS_BUCKET, next.coverImagePath, 'draft-projects');
-      next.coverImagePath = moved.path;
-      next.coverImageUrl = moved.url;
-    }
-    if (next.caseStudyPdfPath && !next.caseStudyPdfPath.startsWith('draft-')) {
-      const moved = await moveFileBetweenBuckets(PUBLIC_BUCKET, DRAFTS_BUCKET, next.caseStudyPdfPath, 'draft-projects');
-      next.caseStudyPdfPath = moved.path;
-      next.caseStudyPdfUrl = moved.url;
-    }
-    for (const s of next.screenshots) {
-      if (s.filePath && !s.filePath.startsWith('draft-')) {
-        const moved = await moveFileBetweenBuckets(PUBLIC_BUCKET, DRAFTS_BUCKET, s.filePath, 'draft-screenshots');
-        s.filePath = moved.path;
-        s.imageUrl = moved.url;
+
+    const payload = {
+      slug: next.slug.trim(),
+      sort_order: next.sortOrder,
+      is_published: next.isPublished,
+      label: next.label,
+      date_label: next.dateLabel.trim(),
+      title: next.title.trim(),
+      short_title: next.shortTitle.trim() || next.title.trim(),
+      one_line_summary: next.oneLineSummary.trim(),
+      tool_tags: next.toolTags,
+      categories: next.categories,
+      cover_variant: next.coverVariant,
+      cover_image_path: next.coverImagePath,
+      cover_image_url: next.coverImagePath?.startsWith('draft-')
+        ? ''
+        : sanitizeImageSrc(next.coverImageUrl) || null,
+      cover_image_alt: next.coverImageAlt.trim(),
+      role: next.role.trim(),
+      tools: next.tools,
+      objective: next.objective.trim(),
+      challenge: next.challenge.trim(),
+      biggest_challenge_overcome: next.biggestChallengeOvercome.trim(),
+      approach: next.approach.trim(),
+      key_figures: next.keyFigures,
+      key_figures_note: next.keyFiguresNote.trim(),
+      responsibilities: next.responsibilities,
+      deliverables_heading: next.deliverablesHeading.trim() || 'Deliverables',
+      deliverables: next.deliverables,
+      limits: next.limits,
+      case_study_pdf_path: next.caseStudyPdfPath,
+      case_study_pdf_url: next.caseStudyPdfPath?.startsWith('draft-')
+        ? ''
+        : sanitizeHref(next.caseStudyPdfUrl, '') || null,
+      case_study_pdf_filename: next.caseStudyPdfFilename,
+      walkthrough_title: next.walkthroughTitle.trim() || 'Visual walkthrough',
+      walkthrough_subtitle: next.walkthroughSubtitle.trim(),
+    };
+
+    let savedId = next.id;
+    if (savedId.startsWith('new-') || savedId.startsWith('builtin-') || savedId.startsWith('proj-')) {
+      const { data, error } = await supabase.from('projects').insert(payload).select('id').single();
+      if (error) {
+        if (isSchemaOrAccessError(error)) {
+          return localSaveProject(project);
+        }
+        throw new Error(error.message);
+      }
+      savedId = String(data.id);
+    } else {
+      const { error } = await supabase.from('projects').update(payload).eq('id', savedId);
+      if (error) {
+        if (isSchemaOrAccessError(error)) {
+          return localSaveProject(project);
+        }
+        throw new Error(error.message);
       }
     }
+
+    // Replace screenshots cleanly for this project
+    const { error: delShotErr } = await supabase
+      .from('project_screenshots')
+      .delete()
+      .eq('project_id', savedId);
+    if (delShotErr) {
+      if (isSchemaOrAccessError(delShotErr)) {
+        return localSaveProject(project);
+      }
+      throw new Error(delShotErr.message);
+    }
+
+    if (next.screenshots.length > 0) {
+      const { error: insShotErr } = await supabase.from('project_screenshots').insert(
+        next.screenshots.map((shot, idx) => ({
+          project_id: savedId,
+          sort_order: idx,
+          section_key: shot.sectionKey || 'general',
+          file_path: shot.filePath,
+          image_url: shot.filePath?.startsWith('draft-')
+            ? `/${shot.filePath}`
+            : sanitizeImageSrc(shot.imageUrl),
+          alt: shot.alt.trim() || shot.caption.trim().slice(0, 120),
+          caption: shot.caption.trim(),
+          note: shot.note.trim(),
+        }))
+      );
+      if (insShotErr) {
+        if (isSchemaOrAccessError(insShotErr)) {
+          return localSaveProject(project);
+        }
+        throw new Error(insShotErr.message);
+      }
+    }
+
+    return { ...next, id: savedId };
+  } catch (err) {
+    if (isSchemaOrAccessError(err)) {
+      return localSaveProject(project);
+    }
+    throw err;
   }
-
-  const payload = {
-    slug: next.slug.trim(),
-    sort_order: next.sortOrder,
-    is_published: next.isPublished,
-    label: next.label,
-    date_label: next.dateLabel.trim(),
-    title: next.title.trim(),
-    short_title: next.shortTitle.trim() || next.title.trim(),
-    one_line_summary: next.oneLineSummary.trim(),
-    tool_tags: next.toolTags,
-    categories: next.categories,
-    cover_variant: next.coverVariant,
-    cover_image_path: next.coverImagePath,
-    cover_image_url: next.coverImagePath?.startsWith('draft-')
-      ? ''
-      : sanitizeImageSrc(next.coverImageUrl) || null,
-    cover_image_alt: next.coverImageAlt.trim(),
-    role: next.role.trim(),
-    tools: next.tools,
-    objective: next.objective.trim(),
-    challenge: next.challenge.trim(),
-    biggest_challenge_overcome: next.biggestChallengeOvercome.trim(),
-    approach: next.approach.trim(),
-    key_figures: next.keyFigures,
-    key_figures_note: next.keyFiguresNote.trim(),
-    responsibilities: next.responsibilities,
-    deliverables_heading: next.deliverablesHeading.trim() || 'Deliverables',
-    deliverables: next.deliverables,
-    limits: next.limits,
-    case_study_pdf_path: next.caseStudyPdfPath,
-    case_study_pdf_url: next.caseStudyPdfPath?.startsWith('draft-')
-      ? ''
-      : sanitizeHref(next.caseStudyPdfUrl, '') || null,
-    case_study_pdf_filename: next.caseStudyPdfFilename,
-    walkthrough_title: next.walkthroughTitle.trim() || 'Visual walkthrough',
-    walkthrough_subtitle: next.walkthroughSubtitle.trim(),
-  };
-
-  let savedId = next.id;
-  if (savedId.startsWith('new-')) {
-    const { data, error } = await supabase.from('projects').insert(payload).select('id').single();
-    if (error) throw new Error(error.message);
-    savedId = String(data.id);
-  } else {
-    const { error } = await supabase.from('projects').update(payload).eq('id', savedId);
-    if (error) throw new Error(error.message);
-  }
-
-  // Replace screenshots cleanly for this project
-  const { error: delShotErr } = await supabase
-    .from('project_screenshots')
-    .delete()
-    .eq('project_id', savedId);
-  if (delShotErr) throw new Error(delShotErr.message);
-
-  if (next.screenshots.length > 0) {
-    const { error: insShotErr } = await supabase.from('project_screenshots').insert(
-      next.screenshots.map((shot, idx) => ({
-        project_id: savedId,
-        sort_order: idx,
-        section_key: shot.sectionKey || 'general',
-        file_path: shot.filePath,
-        image_url: shot.filePath?.startsWith('draft-')
-          ? `/${shot.filePath}`
-          : sanitizeImageSrc(shot.imageUrl),
-        alt: shot.alt.trim() || shot.caption.trim().slice(0, 120),
-        caption: shot.caption.trim(),
-        note: shot.note.trim(),
-      }))
-    );
-    if (insShotErr) throw new Error(insShotErr.message);
-  }
-
-  return { ...next, id: savedId };
 }
 
 export async function adminDeleteProject(project: ProjectRecord) {
-  if (!supabase) throw new Error('Supabase is not configured.');
+  if (!supabase || project.id.startsWith('builtin-') || project.id.startsWith('proj-')) {
+    return localDeleteProject(project);
+  }
   if (!project.id.startsWith('new-')) {
     const { error } = await supabase.from('projects').delete().eq('id', project.id);
-    if (error) throw new Error(error.message);
+    if (error) {
+      if (isSchemaOrAccessError(error)) {
+        return localDeleteProject(project);
+      }
+      throw new Error(error.message);
+    }
   }
 
   const bucket: 'public' | 'drafts' = project.isPublished ? 'public' : 'drafts';
@@ -643,11 +772,18 @@ export async function adminDeleteProject(project: ProjectRecord) {
 }
 
 export async function adminReorderProjects(projects: ProjectRecord[]) {
-  if (!supabase) throw new Error('Supabase is not configured.');
+  if (!supabase || projects.some((p) => p.id.startsWith('builtin-') || p.id.startsWith('proj-'))) {
+    return localReorderProjects(projects);
+  }
   for (let i = 0; i < projects.length; i++) {
     const p = projects[i];
     if (p.id.startsWith('new-')) continue;
     const { error } = await supabase.from('projects').update({ sort_order: i }).eq('id', p.id);
-    if (error) throw new Error(error.message);
+    if (error) {
+      if (isSchemaOrAccessError(error)) {
+        return localReorderProjects(projects);
+      }
+      throw new Error(error.message);
+    }
   }
 }

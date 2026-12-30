@@ -108,10 +108,11 @@ export interface ProjectRecord {
   walkthroughTitle: string;
   walkthroughSubtitle: string;
   screenshots: ProjectScreenshotRecord[];
+  isCustomized?: boolean;
 }
 
 export interface PortfolioContent {
-  source: 'fallback' | 'supabase';
+  source: 'fallback' | 'local' | 'supabase';
   profile: SiteProfile;
   experience: ExperienceItem[];
   tools: ToolItem[];
