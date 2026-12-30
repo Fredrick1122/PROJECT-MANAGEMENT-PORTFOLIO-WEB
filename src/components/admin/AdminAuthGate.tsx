@@ -1,5 +1,5 @@
 import { useState, useEffect, type FormEvent } from 'react';
-import { Lock, ArrowLeft, Eye, EyeOff, AlertCircle, ShieldCheck } from 'lucide-react';
+import { Lock, ArrowLeft, Eye, EyeOff, AlertCircle, ShieldCheck, KeyRound } from 'lucide-react';
 
 export type AdminAuthSource = 'env' | 'setup';
 
@@ -8,7 +8,20 @@ interface AdminAuthGateProps {
   onUnlocked: (token: string, source: AdminAuthSource) => void;
 }
 
-type GateStage = 'checking' | 'setup' | 'login' | 'error';
+type GateStage = 'checking' | 'setup' | 'env-required' | 'login' | 'error';
+
+async function readJsonSafe<T>(res: Response): Promise<{ ok: true; data: T } | { ok: false; isHtml: boolean }> {
+  const contentType = (res.headers.get('content-type') || '').toLowerCase();
+  if (!contentType.includes('application/json')) {
+    return { ok: false, isHtml: contentType.includes('text/html') };
+  }
+  try {
+    const data = (await res.json()) as T;
+    return { ok: true, data };
+  } catch {
+    return { ok: false, isHtml: false };
+  }
+}
 
 export function AdminAuthGate({ onNavigateHome, onUnlocked }: AdminAuthGateProps) {
   const [stage, setStage] = useState<GateStage>('checking');
@@ -27,11 +40,30 @@ export function AdminAuthGate({ onNavigateHome, onUnlocked }: AdminAuthGateProps
         headers: { Accept: 'application/json' },
         cache: 'no-store',
       });
-      if (!res.ok) {
-        throw new Error('Could not reach the authentication server.');
+      const parsed = await readJsonSafe<{
+        configured?: boolean;
+        source?: string;
+        requiresEnvSetup?: boolean;
+      }>(res);
+
+      if (!parsed.ok) {
+        if (parsed.isHtml || res.status === 404) {
+          setStage('env-required');
+          return;
+        }
+        throw new Error('Could not reach the authentication server. Please redeploy and try again.');
       }
-      const data = (await res.json()) as { configured?: boolean; source?: string };
-      setStage(data.configured ? 'login' : 'setup');
+
+      if (!res.ok) {
+        throw new Error('Could not check admin lock status. Please try again.');
+      }
+
+      if (parsed.data.requiresEnvSetup) {
+        setStage('env-required');
+        return;
+      }
+
+      setStage(parsed.data.configured ? 'login' : 'setup');
     } catch (err) {
       setError(
         err instanceof Error
@@ -60,11 +92,28 @@ export function AdminAuthGate({ onNavigateHome, onUnlocked }: AdminAuthGateProps
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({ password }),
       });
-      const data = (await res.json()) as {
+      const parsed = await readJsonSafe<{
         token?: string;
         source?: AdminAuthSource;
         error?: string;
-      };
+        requiresEnvSetup?: boolean;
+      }>(res);
+
+      if (!parsed.ok) {
+        setError(
+          parsed.isHtml
+            ? 'The admin authentication service is not active on this deployment yet.'
+            : 'Unexpected response from the server. Please try again.'
+        );
+        return;
+      }
+
+      const data = parsed.data;
+      if (data.requiresEnvSetup) {
+        setPassword('');
+        setStage('env-required');
+        return;
+      }
       if (res.status === 409) {
         setPassword('');
         setStage('setup');
@@ -101,11 +150,29 @@ export function AdminAuthGate({ onNavigateHome, onUnlocked }: AdminAuthGateProps
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({ password, confirmPassword }),
       });
-      const data = (await res.json()) as {
+      const parsed = await readJsonSafe<{
         token?: string;
         source?: AdminAuthSource;
         error?: string;
-      };
+        requiresEnvSetup?: boolean;
+      }>(res);
+
+      if (!parsed.ok) {
+        setError(
+          parsed.isHtml
+            ? 'The admin authentication service is not active on this deployment yet.'
+            : 'Unexpected response from the server. Please try again.'
+        );
+        return;
+      }
+
+      const data = parsed.data;
+      if (data.requiresEnvSetup) {
+        setPassword('');
+        setConfirmPassword('');
+        setStage('env-required');
+        return;
+      }
       if (res.status === 409) {
         setPassword('');
         setConfirmPassword('');
@@ -158,6 +225,42 @@ export function AdminAuthGate({ onNavigateHome, onUnlocked }: AdminAuthGateProps
                 <Lock className="w-5 h-5 text-link animate-pulse" aria-hidden="true" />
               </div>
               <p className="text-sm text-ink-muted">Checking admin access…</p>
+            </div>
+          )}
+
+          {stage === 'env-required' && (
+            <div className="space-y-5">
+              <div className="flex items-start gap-3">
+                <div className="w-11 h-11 rounded-xl border border-highlight/50 bg-[#0E1230] flex items-center justify-center shrink-0">
+                  <KeyRound className="w-5 h-5 text-highlight" aria-hidden="true" />
+                </div>
+                <div>
+                  <h1 className="text-xl font-bold text-ink">Set your admin password</h1>
+                  <p className="mt-1 text-sm text-ink-muted">
+                    One quick step is needed to activate password login on your live Vercel site.
+                  </p>
+                </div>
+              </div>
+
+              <ol className="space-y-2.5 text-sm text-ink-muted list-decimal list-inside bg-[#0E1230] border border-border rounded-xl p-4">
+                <li>
+                  Open your <strong className="text-ink">Vercel project → Settings → Environment Variables</strong>.
+                </li>
+                <li>
+                  Add <strong className="text-link">ADMIN_PASSWORD</strong> with your chosen password.
+                </li>
+                <li>
+                  <strong className="text-ink">Redeploy</strong> the site, then tap Try again below.
+                </li>
+              </ol>
+
+              <button
+                type="button"
+                onClick={() => void checkStatus()}
+                className="w-full px-4 py-2.5 min-h-[44px] rounded-[8px] bg-gradient-to-r from-[#5B7CFA] to-[#3DD9EB] text-[#0E1230] text-sm font-semibold hover:opacity-90 cursor-pointer"
+              >
+                Try again
+              </button>
             </div>
           )}
 

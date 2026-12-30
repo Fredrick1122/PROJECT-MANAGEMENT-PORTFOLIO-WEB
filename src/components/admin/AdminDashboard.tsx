@@ -337,6 +337,11 @@ export function AdminDashboard({
           confirmPassword: confirmNewPassword,
         }),
       });
+      const contentType = (res.headers.get('content-type') || '').toLowerCase();
+      if (!contentType.includes('application/json')) {
+        setPasswordError('Could not update password right now. Please try again.');
+        return;
+      }
       const result = (await res.json()) as { token?: string; error?: string };
       if (res.status === 401 && result.error?.toLowerCase().includes('session expired')) {
         onSessionTokenChange(null);
