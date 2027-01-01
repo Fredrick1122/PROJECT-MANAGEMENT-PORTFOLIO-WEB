@@ -1,9 +1,12 @@
 @import "tailwindcss";
 
-:root {
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
   --rn-bg-top: #0e1230;
   --rn-bg-bottom: #171d4d;
   --rn-surface: #1f2760;
+  --rn-surface-deep: #171d4d;
   --rn-border: #333d7e;
   --rn-divider: #2c346b;
   --rn-ink: #f5f7ff;
@@ -11,23 +14,45 @@
   --rn-accent-from: #5b7cfa;
   --rn-accent-to: #3dd9eb;
   --rn-link: #3dd9eb;
+  --rn-secondary: #3dd9eb;
   --rn-gold: #f2c45a;
+  --rn-focus-ring: rgba(61, 217, 235, 0.35);
+  --rn-selection: rgba(91, 124, 250, 0.35);
 }
 
-@theme {
-  /* Refined Navy semantic tokens */
-  --color-bg: #0e1230;
-  --color-surface: #1f2760;
-  --color-surface-deep: #171d4d;
-  --color-ink: #f5f7ff;
-  --color-ink-muted: #c9cfea;
-  --color-primary: #5b7cfa;
-  --color-primary-hover: #3dd9eb;
-  --color-link: #3dd9eb;
-  --color-secondary: #3dd9eb;
-  --color-highlight: #f2c45a;
-  --color-border: #333d7e;
-  --color-divider: #2c346b;
+:root[data-theme="light"] {
+  color-scheme: light;
+  --rn-bg-top: #f5f7ff;
+  --rn-bg-bottom: #e8ecfa;
+  --rn-surface: #ffffff;
+  --rn-surface-deep: #e8ecfa;
+  --rn-border: #c9cfea;
+  --rn-divider: #c9cfea;
+  --rn-ink: #0e1230;
+  --rn-ink-muted: #333d7e;
+  --rn-accent-from: #5b7cfa;
+  --rn-accent-to: #3dd9eb;
+  --rn-link: #2847c8;
+  --rn-secondary: #2847c8;
+  --rn-gold: #9a6b0a;
+  --rn-focus-ring: rgba(91, 124, 250, 0.35);
+  --rn-selection: rgba(91, 124, 250, 0.22);
+}
+
+@theme inline {
+  /* Refined Navy brand tokens (switch automatically with data-theme) */
+  --color-bg: var(--rn-bg-top);
+  --color-surface: var(--rn-surface);
+  --color-surface-deep: var(--rn-surface-deep);
+  --color-ink: var(--rn-ink);
+  --color-ink-muted: var(--rn-ink-muted);
+  --color-primary: var(--rn-accent-from);
+  --color-primary-hover: var(--rn-accent-to);
+  --color-link: var(--rn-link);
+  --color-secondary: var(--rn-secondary);
+  --color-highlight: var(--rn-gold);
+  --color-border: var(--rn-border);
+  --color-divider: var(--rn-divider);
 
   --font-sans: "Manrope", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
@@ -35,7 +60,6 @@
 @layer base {
   html {
     scroll-behavior: auto;
-    color-scheme: dark;
     font-family: var(--font-sans);
     background-color: var(--rn-bg-top);
     color: var(--rn-ink);
@@ -52,10 +76,11 @@
     background-attachment: fixed;
     color: var(--rn-ink);
     text-rendering: optimizeLegibility;
+    transition: background-color 180ms ease, color 180ms ease;
   }
 
   ::selection {
-    background-color: rgba(91, 124, 250, 0.35);
+    background-color: var(--rn-selection);
     color: var(--rn-ink);
   }
 
@@ -68,14 +93,13 @@
   textarea,
   select {
     accent-color: var(--rn-accent-from);
-    color-scheme: dark;
   }
 
   input:focus-visible,
   textarea:focus-visible,
   select:focus-visible {
     border-color: var(--rn-link);
-    outline: 2px solid rgba(61, 217, 235, 0.35);
+    outline: 2px solid var(--rn-focus-ring);
     outline-offset: 0;
   }
 

@@ -109,7 +109,7 @@ export function SignsAndWondersPage({ onNavigate }: SignsAndWondersPageProps) {
                   controls
                   preload="metadata"
                   poster={PROJECT_CRUSADE.screenshots[0].src}
-                  className="w-full max-h-[520px] block bg-[#0E1230]"
+                  className="w-full max-h-[520px] block bg-bg"
                 >
                   <source src={PROJECT_CRUSADE.videoFile} type="video/mp4" />
                   Your browser does not support embedded video playback.

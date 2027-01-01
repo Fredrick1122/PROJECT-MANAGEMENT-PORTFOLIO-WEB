@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { ArrowLeft } from 'lucide-react';
 import { ContentProvider, usePortfolioContent } from './context/ContentContext';
+import { ThemeProvider } from './context/ThemeContext';
 import { useAppRoute } from './hooks/useAppRoute';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
@@ -174,8 +175,10 @@ function AppShell() {
 
 export default function App() {
   return (
-    <ContentProvider>
-      <AppShell />
-    </ContentProvider>
+    <ThemeProvider>
+      <ContentProvider>
+        <AppShell />
+      </ContentProvider>
+    </ThemeProvider>
   );
 }

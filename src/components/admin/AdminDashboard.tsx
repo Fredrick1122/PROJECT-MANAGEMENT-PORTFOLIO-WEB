@@ -30,6 +30,7 @@ import { formatBytes } from '../../lib/security';
 import type { PortfolioContent, ProjectRecord, SiteProfile, ExperienceItem, ToolItem } from '../../types/content';
 import { AdminProjectEditor } from './AdminProjectEditor';
 import type { AdminAuthSource } from './AdminAuthGate';
+import { ThemeToggle } from '../ThemeToggle';
 
 interface AdminDashboardProps {
   onNavigateHome: () => void;
@@ -369,7 +370,7 @@ export function AdminDashboard({
 
   return (
     <div className="min-h-screen text-ink flex flex-col">
-      <header className="sticky top-0 z-40 bg-[#0E1230] border-b border-divider">
+      <header className="sticky top-0 z-40 bg-bg border-b border-divider transition-colors">
         <div className="max-w-[1200px] mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <span className="text-base font-semibold text-ink">Admin Dashboard</span>
@@ -381,6 +382,7 @@ export function AdminDashboard({
           </div>
 
           <div className="flex items-center gap-2.5">
+            <ThemeToggle compact />
             {authSource === 'setup' && (
               <button
                 type="button"
@@ -819,7 +821,7 @@ export function AdminDashboard({
             {passwordError && (
               <div
                 role="alert"
-                className="flex items-start gap-2 rounded-[10px] border border-highlight/60 bg-[#0E1230] px-3 py-2 text-sm text-highlight"
+                className="flex items-start gap-2 rounded-[10px] border border-highlight/60 bg-bg px-3 py-2 text-sm text-highlight"
               >
                 <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
                 <span>{passwordError}</span>

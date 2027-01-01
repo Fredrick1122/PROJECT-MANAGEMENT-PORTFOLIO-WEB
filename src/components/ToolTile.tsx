@@ -15,7 +15,7 @@ export function ToolTile({ name, logo, fallbackInitials, color, className = '' }
 
   return (
     <div className={`bg-surface rounded-xl border border-border p-6 flex flex-col items-center justify-center gap-3.5 text-center ${className}`}>
-      <div className="w-12 h-12 flex items-center justify-center rounded-lg bg-[#FFFFFF] p-1">
+      <div className="w-12 h-12 flex items-center justify-center rounded-lg bg-[#FFFFFF] border border-border/70 p-1">
         {failed || !safeLogo ? (
           <span
             className="w-9 h-9 rounded-md flex items-center justify-center text-xs font-bold text-[#0E1230]"

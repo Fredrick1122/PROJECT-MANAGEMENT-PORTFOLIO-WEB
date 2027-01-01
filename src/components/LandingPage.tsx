@@ -352,7 +352,7 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
               <button
                 type="button"
                 onClick={() => setCertLightboxIndex(0)}
-                className="group relative mt-4 block w-full rounded-[8px] overflow-hidden bg-ink border border-border cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-secondary"
+                className="group relative mt-4 block w-full rounded-[8px] overflow-hidden bg-[#FFFFFF] border border-border cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-secondary"
                 aria-label="View PMP certificate full screen"
               >
                 <img

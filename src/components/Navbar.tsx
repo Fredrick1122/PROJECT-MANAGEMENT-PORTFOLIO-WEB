@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Menu, X, Download } from 'lucide-react';
 import { usePortfolioContent } from '../context/ContentContext';
 import { sanitizeHref } from '../lib/security';
+import { ThemeToggle } from './ThemeToggle';
 
 interface NavbarProps {
   isLanding: boolean;
@@ -71,7 +72,7 @@ export function Navbar({ isLanding, onNavigate }: NavbarProps) {
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-[#0E1230]/95 backdrop-blur-sm border-b border-divider">
+    <header className="sticky top-0 z-40 bg-bg/95 backdrop-blur-sm border-b border-divider transition-colors">
       <div className="max-w-[1200px] mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
         <a
           href="/"
@@ -125,6 +126,8 @@ export function Navbar({ isLanding, onNavigate }: NavbarProps) {
             </a>
           )}
 
+          <ThemeToggle />
+
           <a
             href="/#contact"
             onClick={(e) => handleLinkClick(e, 'contact')}
@@ -135,6 +138,7 @@ export function Navbar({ isLanding, onNavigate }: NavbarProps) {
         </div>
 
         <div className="md:hidden flex items-center gap-2">
+          <ThemeToggle compact />
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
@@ -152,7 +156,7 @@ export function Navbar({ isLanding, onNavigate }: NavbarProps) {
         <nav
           id="mobile-navigation"
           aria-label="Mobile navigation"
-          className="md:hidden bg-[#0E1230] border-t border-divider px-5 pt-3 pb-5"
+          className="md:hidden bg-bg border-t border-divider px-5 pt-3 pb-5"
         >
           <ul className="flex flex-col gap-1">
             {NAV_LINKS.map((item) => {

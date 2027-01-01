@@ -1,5 +1,6 @@
 import { useState, useEffect, type FormEvent } from 'react';
 import { Lock, ArrowLeft, Eye, EyeOff, AlertCircle, ShieldCheck, KeyRound } from 'lucide-react';
+import { ThemeToggle } from '../ThemeToggle';
 
 export type AdminAuthSource = 'env' | 'setup';
 
@@ -196,20 +197,23 @@ export function AdminAuthGate({ onNavigateHome, onUnlocked }: AdminAuthGateProps
 
   return (
     <div className="min-h-screen flex flex-col text-ink">
-      <header className="relative bg-[#0E1230] border-b border-divider">
+      <header className="relative bg-bg border-b border-divider transition-colors">
         <div className="max-w-[1200px] mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
           <div className="flex items-center gap-2.5">
             <Lock className="w-4 h-4 text-link shrink-0" aria-hidden="true" />
             <span className="text-base font-semibold text-ink">Admin Access</span>
           </div>
-          <button
-            type="button"
-            onClick={onNavigateHome}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-[8px] border border-[#5B7CFA] bg-transparent text-ink text-sm font-semibold hover:bg-[#5B7CFA]/15 cursor-pointer"
-          >
-            <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-            <span>Back to portfolio</span>
-          </button>
+          <div className="flex items-center gap-2.5">
+            <ThemeToggle compact />
+            <button
+              type="button"
+              onClick={onNavigateHome}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-[8px] border border-[#5B7CFA] bg-transparent text-ink text-sm font-semibold hover:bg-[#5B7CFA]/15 cursor-pointer"
+            >
+              <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+              <span>Back to portfolio</span>
+            </button>
+          </div>
         </div>
         <div
           className="absolute inset-x-0 bottom-0 h-[3px] bg-gradient-to-r from-[#5B7CFA] to-[#3DD9EB]"
@@ -218,10 +222,10 @@ export function AdminAuthGate({ onNavigateHome, onUnlocked }: AdminAuthGateProps
       </header>
 
       <main className="flex-1 flex items-center justify-center px-5 py-12">
-        <div className="w-full max-w-md bg-surface border border-border rounded-2xl p-6 sm:p-8 shadow-xl shadow-[#0E1230]/40">
+        <div className="w-full max-w-md bg-surface border border-border rounded-2xl p-6 sm:p-8 shadow-xl shadow-border/30">
           {stage === 'checking' && (
             <div className="py-8 text-center space-y-3">
-              <div className="w-11 h-11 rounded-full border border-border bg-[#0E1230] flex items-center justify-center mx-auto">
+              <div className="w-11 h-11 rounded-full border border-border bg-bg flex items-center justify-center mx-auto">
                 <Lock className="w-5 h-5 text-link animate-pulse" aria-hidden="true" />
               </div>
               <p className="text-sm text-ink-muted">Checking admin access…</p>
@@ -231,7 +235,7 @@ export function AdminAuthGate({ onNavigateHome, onUnlocked }: AdminAuthGateProps
           {stage === 'env-required' && (
             <div className="space-y-5">
               <div className="flex items-start gap-3">
-                <div className="w-11 h-11 rounded-xl border border-highlight/50 bg-[#0E1230] flex items-center justify-center shrink-0">
+                <div className="w-11 h-11 rounded-xl border border-highlight/50 bg-bg flex items-center justify-center shrink-0">
                   <KeyRound className="w-5 h-5 text-highlight" aria-hidden="true" />
                 </div>
                 <div>
@@ -242,7 +246,7 @@ export function AdminAuthGate({ onNavigateHome, onUnlocked }: AdminAuthGateProps
                 </div>
               </div>
 
-              <ol className="space-y-2.5 text-sm text-ink-muted list-decimal list-inside bg-[#0E1230] border border-border rounded-xl p-4">
+              <ol className="space-y-2.5 text-sm text-ink-muted list-decimal list-inside bg-bg border border-border rounded-xl p-4">
                 <li>
                   Open your <strong className="text-ink">Vercel project → Settings → Environment Variables</strong>.
                 </li>
@@ -266,7 +270,7 @@ export function AdminAuthGate({ onNavigateHome, onUnlocked }: AdminAuthGateProps
 
           {stage === 'error' && (
             <div className="space-y-5 text-center">
-              <div className="w-12 h-12 rounded-xl border border-highlight/50 bg-[#0E1230] flex items-center justify-center mx-auto">
+              <div className="w-12 h-12 rounded-xl border border-highlight/50 bg-bg flex items-center justify-center mx-auto">
                 <AlertCircle className="w-6 h-6 text-highlight" aria-hidden="true" />
               </div>
               <div>
@@ -288,7 +292,7 @@ export function AdminAuthGate({ onNavigateHome, onUnlocked }: AdminAuthGateProps
           {stage === 'setup' && (
             <form onSubmit={handleSetup} className="space-y-5" noValidate>
               <div className="flex items-start gap-3">
-                <div className="w-11 h-11 rounded-xl border border-border bg-[#0E1230] flex items-center justify-center shrink-0">
+                <div className="w-11 h-11 rounded-xl border border-border bg-bg flex items-center justify-center shrink-0">
                   <ShieldCheck className="w-5 h-5 text-link" aria-hidden="true" />
                 </div>
                 <div>
@@ -302,7 +306,7 @@ export function AdminAuthGate({ onNavigateHome, onUnlocked }: AdminAuthGateProps
               {error && (
                 <div
                   role="alert"
-                  className="flex items-start gap-2.5 rounded-[10px] border border-highlight/60 bg-[#0E1230] px-3.5 py-2.5 text-sm text-highlight"
+                  className="flex items-start gap-2.5 rounded-[10px] border border-highlight/60 bg-bg px-3.5 py-2.5 text-sm text-highlight"
                 >
                   <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
                   <span>{error}</span>
@@ -367,7 +371,7 @@ export function AdminAuthGate({ onNavigateHome, onUnlocked }: AdminAuthGateProps
           {stage === 'login' && (
             <form onSubmit={handleLogin} className="space-y-5" noValidate>
               <div className="flex items-start gap-3">
-                <div className="w-11 h-11 rounded-xl border border-border bg-[#0E1230] flex items-center justify-center shrink-0">
+                <div className="w-11 h-11 rounded-xl border border-border bg-bg flex items-center justify-center shrink-0">
                   <Lock className="w-5 h-5 text-link" aria-hidden="true" />
                 </div>
                 <div>
@@ -381,7 +385,7 @@ export function AdminAuthGate({ onNavigateHome, onUnlocked }: AdminAuthGateProps
               {error && (
                 <div
                   role="alert"
-                  className="flex items-start gap-2.5 rounded-[10px] border border-highlight/60 bg-[#0E1230] px-3.5 py-2.5 text-sm text-highlight"
+                  className="flex items-start gap-2.5 rounded-[10px] border border-highlight/60 bg-bg px-3.5 py-2.5 text-sm text-highlight"
                 >
                   <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
                   <span>{error}</span>

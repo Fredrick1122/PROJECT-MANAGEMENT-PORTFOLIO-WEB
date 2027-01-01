@@ -23,7 +23,7 @@ export function HowIDeliverSection() {
           <div className="relative grid grid-cols-5 gap-6">
             {DELIVERY_STEPS.map((item) => (
               <div key={item.title} className="flex flex-col">
-                <div className="w-10 h-10 rounded-full bg-surface text-ink border-2 border-[#0E1230] ring-2 ring-[#3DD9EB] flex items-center justify-center text-xs font-bold tabular-nums">
+                <div className="w-10 h-10 rounded-full bg-surface text-ink border-2 border-bg ring-2 ring-secondary flex items-center justify-center text-xs font-bold tabular-nums">
                   {item.step}
                 </div>
                 <h3 className="mt-5 text-lg font-semibold tracking-tight text-ink leading-snug">
@@ -47,7 +47,7 @@ export function HowIDeliverSection() {
           <div className="space-y-8">
             {DELIVERY_STEPS.map((item) => (
               <div key={item.title} className="relative">
-                <div className="absolute -left-14 top-0 w-10 h-10 rounded-full bg-surface text-ink border-2 border-[#0E1230] ring-2 ring-[#3DD9EB] flex items-center justify-center text-xs font-bold tabular-nums">
+                <div className="absolute -left-14 top-0 w-10 h-10 rounded-full bg-surface text-ink border-2 border-bg ring-2 ring-secondary flex items-center justify-center text-xs font-bold tabular-nums">
                   {item.step}
                 </div>
                 <h3 className="text-lg font-semibold tracking-tight text-ink leading-snug">
